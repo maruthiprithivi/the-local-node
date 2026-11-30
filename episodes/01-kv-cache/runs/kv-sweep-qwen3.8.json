@@ -1,0 +1,106 @@
+{
+  "model": "qwen3.8:latest",
+  "source": "ollama",
+  "os": "Linux",
+  "kv_cache_type": "f16",
+  "shape": {
+    "layers": 16,
+    "kv_layers": 16,
+    "blocks": 65,
+    "attention_heads": 24,
+    "kv_heads": 4,
+    "head_dim": 256,
+    "bytes_per_value": 2.0
+  },
+  "notes": [
+    "Process RSS is omitted on Linux. Resident memory does not include CUDA allocations, so it stays flat and is not the GPU figure.",
+    "Unloaded other resident models before the sweep: llama3.2:1b.",
+    "nvidia-smi memory.used was not a number. 7 of 7 rows record compute-apps memory for the runner serving this model."
+  ],
+  "rows": [
+    {
+      "num_ctx": 512,
+      "predicted_kv_bytes": 33554432,
+      "measured_runtime_bytes": 17267614022,
+      "measured_vram_bytes": 17267614022,
+      "gpu_memory_bytes": 18681430016,
+      "gpu_attribution": "new-pid",
+      "process_rss_bytes": null,
+      "ttft_ms": 132.3,
+      "load_ms": 7127.2,
+      "notes": "nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 678554. Approach: new runner PID after this load (678554)."
+    },
+    {
+      "num_ctx": 1024,
+      "predicted_kv_bytes": 67108864,
+      "measured_runtime_bytes": 17267614022,
+      "measured_vram_bytes": 17267614022,
+      "gpu_memory_bytes": 18681430016,
+      "gpu_attribution": "new-pid",
+      "process_rss_bytes": null,
+      "ttft_ms": 132.8,
+      "load_ms": 6927.8,
+      "notes": "nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 678850. Approach: new runner PID after this load (678850)."
+    },
+    {
+      "num_ctx": 2048,
+      "predicted_kv_bytes": 134217728,
+      "measured_runtime_bytes": 17267614022,
+      "measured_vram_bytes": 17267614022,
+      "gpu_memory_bytes": 18681430016,
+      "gpu_attribution": "new-pid",
+      "process_rss_bytes": null,
+      "ttft_ms": 132.1,
+      "load_ms": 7095.3,
+      "notes": "nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 679142. Approach: new runner PID after this load (679142)."
+    },
+    {
+      "num_ctx": 4096,
+      "predicted_kv_bytes": 268435456,
+      "measured_runtime_bytes": 17278099782,
+      "measured_vram_bytes": 17278099782,
+      "gpu_memory_bytes": 18828230656,
+      "gpu_attribution": "new-pid",
+      "process_rss_bytes": null,
+      "ttft_ms": 132.4,
+      "load_ms": 7402.1,
+      "notes": "nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 679442. Approach: new runner PID after this load (679442)."
+    },
+    {
+      "num_ctx": 8192,
+      "predicted_kv_bytes": 536870912,
+      "measured_runtime_bytes": 17435396668,
+      "measured_vram_bytes": 17435396668,
+      "gpu_memory_bytes": 19394461696,
+      "gpu_attribution": "new-pid",
+      "process_rss_bytes": null,
+      "ttft_ms": 132.6,
+      "load_ms": 7405.1,
+      "notes": "nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 679783. Approach: new runner PID after this load (679783)."
+    },
+    {
+      "num_ctx": 16384,
+      "predicted_kv_bytes": 1073741824,
+      "measured_runtime_bytes": 17435396668,
+      "measured_vram_bytes": 17435396668,
+      "gpu_memory_bytes": 19948109824,
+      "gpu_attribution": "new-pid",
+      "process_rss_bytes": null,
+      "ttft_ms": 134.2,
+      "load_ms": 7218.2,
+      "notes": "nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 680089. Approach: new runner PID after this load (680089)."
+    },
+    {
+      "num_ctx": 32768,
+      "predicted_kv_bytes": 2147483648,
+      "measured_runtime_bytes": 17536059964,
+      "measured_vram_bytes": 17536059964,
+      "gpu_memory_bytes": 21156069376,
+      "gpu_attribution": "new-pid",
+      "process_rss_bytes": null,
+      "ttft_ms": 131.9,
+      "load_ms": 7220.9,
+      "notes": "nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 680425. Approach: new runner PID after this load (680425)."
+    }
+  ]
+}

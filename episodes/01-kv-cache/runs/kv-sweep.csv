@@ -1,0 +1,6 @@
+num_ctx,predicted_kv_bytes,measured_runtime_bytes,measured_vram_bytes,gpu_memory_bytes,gpu_attribution,process_rss_bytes,ttft_ms,load_ms,notes
+512,16777216,1393473617,1393473617,1593835520,new-pid,,10.7,2326.6,nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 677779. Approach: new runner PID after this load (677779).
+1024,33554432,1410775121,1410775121,1610612736,new-pid,,9.0,2320.4,nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 677946. Approach: new runner PID after this load (677946).
+2048,67108864,1445378129,1445378129,1645215744,new-pid,,9.6,2347.7,nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 678078. Approach: new runner PID after this load (678078).
+4096,134217728,1514584145,1514584145,1714421760,new-pid,,10.7,2322.1,nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 678261. Approach: new runner PID after this load (678261).
+8192,268435456,1724309831,1724309831,1924136960,new-pid,,10.7,2316.7,nvidia-smi memory.used was not a number. GPU memory is compute-apps for pid 678389. Approach: new runner PID after this load (678389).

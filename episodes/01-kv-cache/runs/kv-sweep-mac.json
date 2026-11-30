@@ -1,0 +1,83 @@
+{
+  "model": "llama3.2:1b",
+  "source": "ollama",
+  "os": "Darwin",
+  "kv_cache_type": "f16",
+  "shape": {
+    "layers": 16,
+    "kv_layers": 16,
+    "blocks": 16,
+    "attention_heads": 32,
+    "kv_heads": 8,
+    "head_dim": 64,
+    "bytes_per_value": 2.0
+  },
+  "notes": [
+    "macOS reports unified memory through Ollama's size. There is no separate GPU counter.",
+    "Process RSS sums the Ollama server and runners Ollama spawned, not the app window and not a standalone llama-server.",
+    "No other models were resident, so none were unloaded.",
+    "No separate GPU counter was read, so the GPU column is empty."
+  ],
+  "rows": [
+    {
+      "num_ctx": 512,
+      "predicted_kv_bytes": 16777216,
+      "measured_runtime_bytes": 1389279313,
+      "measured_vram_bytes": 1389279313,
+      "gpu_memory_bytes": null,
+      "gpu_attribution": "unavailable",
+      "process_rss_bytes": 207880192,
+      "ttft_ms": 9.3,
+      "load_ms": 846.5,
+      "notes": ""
+    },
+    {
+      "num_ctx": 1024,
+      "predicted_kv_bytes": 33554432,
+      "measured_runtime_bytes": 1406580817,
+      "measured_vram_bytes": 1406580817,
+      "gpu_memory_bytes": null,
+      "gpu_attribution": "unavailable",
+      "process_rss_bytes": 226164736,
+      "ttft_ms": 17.7,
+      "load_ms": 848.0,
+      "notes": ""
+    },
+    {
+      "num_ctx": 2048,
+      "predicted_kv_bytes": 67108864,
+      "measured_runtime_bytes": 1441183825,
+      "measured_vram_bytes": 1441183825,
+      "gpu_memory_bytes": null,
+      "gpu_attribution": "unavailable",
+      "process_rss_bytes": 272990208,
+      "ttft_ms": 8.7,
+      "load_ms": 847.1,
+      "notes": ""
+    },
+    {
+      "num_ctx": 4096,
+      "predicted_kv_bytes": 134217728,
+      "measured_runtime_bytes": 1510389841,
+      "measured_vram_bytes": 1510389841,
+      "gpu_memory_bytes": null,
+      "gpu_attribution": "unavailable",
+      "process_rss_bytes": 327925760,
+      "ttft_ms": 8.5,
+      "load_ms": 844.0,
+      "notes": ""
+    },
+    {
+      "num_ctx": 8192,
+      "predicted_kv_bytes": 268435456,
+      "measured_runtime_bytes": 1715921223,
+      "measured_vram_bytes": 1715921223,
+      "gpu_memory_bytes": null,
+      "gpu_attribution": "unavailable",
+      "process_rss_bytes": 465240064,
+      "ttft_ms": 8.8,
+      "load_ms": 845.5,
+      "notes": ""
+    }
+  ]
+}
