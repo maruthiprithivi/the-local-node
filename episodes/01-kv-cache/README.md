@@ -103,7 +103,7 @@ A name that looks like 7B or larger is refused until you pass that same flag:
 python measure_kv.py --model qwen2.5:7b --pull --contexts 1024,4096,8192
 ```
 
-The script writes `runs/kv-sweep.json` and `runs/kv-sweep.csv`. Those files are local run output and are not part of the repo. Each row has:
+The script writes `runs/kv-sweep.json` and `runs/kv-sweep.csv`. The six run files behind this episode's figures are in `runs/`: `kv-sweep.json`, `kv-sweep.csv`, `kv-sweep-mac.json`, `kv-sweep-mac.csv`, `kv-sweep-qwen3.8.json` and `kv-sweep-qwen3.8.csv`. Each row has:
 
 | column | what it is |
 | --- | --- |
