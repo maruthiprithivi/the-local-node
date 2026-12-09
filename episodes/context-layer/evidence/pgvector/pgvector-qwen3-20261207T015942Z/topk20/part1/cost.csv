@@ -1,0 +1,19 @@
+run,config,workload,wall_s,container_cpu_usec,container_mem_peak_bytes_cumulative,container_io_write_bytes,load_before_pct,load_after_pct
+pgvector-qwen3-20261207T015942Z-topk20-syn-1,topk20,"workload/jml.yaml (synthetic, Nov 14 workload)",1.735,1751611,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,700416,72,73
+pgvector-qwen3-20261207T015942Z-topk20-syn-2,topk20,"workload/jml.yaml (synthetic, Nov 14 workload)",1.565,1723972,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,1306624,73,73
+pgvector-qwen3-20261207T015942Z-topk20-syn-3,topk20,"workload/jml.yaml (synthetic, Nov 14 workload)",1.581,1735960,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,1261568,73,72
+pgvector-qwen3-20261207T015942Z-topk20-syn-4,topk20,"workload/jml.yaml (synthetic, Nov 14 workload)",1.566,1643897,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,520192,72,72
+pgvector-qwen3-20261207T015942Z-topk20-syn-5,topk20,"workload/jml.yaml (synthetic, Nov 14 workload)",1.567,1771932,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,901120,72,72
+pgvector-qwen3-20261207T015942Z-topk20-hr-7,topk20,fixtures/hr-idp-seed7/workload.yaml,1.884,1939912,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7696384,72,72
+pgvector-qwen3-20261207T015942Z-topk20-hr-11,topk20,fixtures/hr-idp-seed11/workload.yaml,1.936,2219974,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7282688,72,72
+pgvector-qwen3-20261207T015942Z-topk20-hr-13,topk20,fixtures/hr-idp-seed13/workload.yaml,1.882,2091966,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7639040,72,72
+pgvector-qwen3-20261207T015942Z-topk20-hr-17,topk20,fixtures/hr-idp-seed17/workload.yaml,1.880,1955856,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7868416,72,72
+pgvector-qwen3-20261207T015942Z-topk20-hr-19,topk20,fixtures/hr-idp-seed19/workload.yaml,1.888,3199757,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7028736,72,72
+pgvector-qwen3-20261207T015942Z-topk20-fleet-7,topk20,fixtures/fleet-seed7/workload.yaml,1.686,1671817,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2670592,72,72
+pgvector-qwen3-20261207T015942Z-topk20-fleet-11,topk20,fixtures/fleet-seed11/workload.yaml,1.663,1819979,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2453504,72,71
+pgvector-qwen3-20261207T015942Z-topk20-fleet-13,topk20,fixtures/fleet-seed13/workload.yaml,1.652,1675909,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2891776,71,71
+pgvector-qwen3-20261207T015942Z-topk20-fleet-17,topk20,fixtures/fleet-seed17/workload.yaml,1.645,4591937,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,3047424,71,73
+pgvector-qwen3-20261207T015942Z-topk20-fleet-19,topk20,fixtures/fleet-seed19/workload.yaml,1.661,3591926,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2318336,73,77
+pgvector-qwen3-20261207T015942Z-topk20-scale-1000,topk20,scale 1000 people,3.162,7275808,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,80998400,77,77
+pgvector-qwen3-20261207T015942Z-topk20-scale-5000,topk20,scale 5000 people,10.014,25764241,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,1041588224,77,78
+pgvector-qwen3-20261207T015942Z-topk20-scale-15000,topk20,scale 15000 people,28.284,85761923,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,3839025152,78,75

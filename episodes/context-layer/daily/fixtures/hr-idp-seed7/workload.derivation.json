@@ -1,0 +1,32 @@
+{
+ "by_tag": {
+  "abstain": 1,
+  "as_of": 7,
+  "authorized": 11,
+  "leaver_asks": 2,
+  "namesake": 2,
+  "no_longer": 7,
+  "orphaned": 2,
+  "role": 7,
+  "unauthorized": 8
+ },
+ "duplicates_dropped": 29,
+ "entities": 40,
+ "events": 85,
+ "failed_events_excluded": 3,
+ "probes": 54,
+ "skipped_empty_events": 0,
+ "stuck_workers": [
+  "W10003",
+  "W10025"
+ ],
+ "traps": 47,
+ "verify_against_truth": {
+  "checkpoints_skipped_overlapping": 10,
+  "final_differences": [],
+  "final_state_match": 40,
+  "settled_checkpoints": 75,
+  "settled_checkpoints_match": 75,
+  "workers": 40
+ }
+}

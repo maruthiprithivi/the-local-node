@@ -1,0 +1,35 @@
+{
+ "attempt": 0,
+ "counts": {
+  "contract_end": 4,
+  "duplicates": 29,
+  "failed": 3,
+  "failed_removes": 3,
+  "hr_rows": 84,
+  "idp_events": 399,
+  "job_change": 11,
+  "mgr_reassign": 15,
+  "namesake_pair": [
+   "W10029",
+   "W10030"
+  ],
+  "rehire": 1,
+  "retried": 1,
+  "stuck": 2,
+  "stuck_workers": [
+   "W10003",
+   "W10025"
+  ],
+  "termination": 6,
+  "transfer": 7
+ },
+ "days": 90,
+ "people": 40,
+ "seed": 7,
+ "sha256": {
+  "hr_feed.csv": "579007c450c198f14acb935ea4622503faf1517b7d187137102259d8210007da",
+  "idp_audit.jsonl": "b718f66705358edaefbeff0f3ad6189af81ca01971812d1902b1867c9e78bccc",
+  "truth.json": "12d78ccdbb36b9eaf50ed2d51942e3d64db79585e860c29949909cbf390200bb"
+ },
+ "start": "2026-09-01"
+}

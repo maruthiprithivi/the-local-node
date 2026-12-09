@@ -1,0 +1,620 @@
+[
+ {
+  "has": [
+   "role:fleet_owner"
+  ],
+  "id": "H0001",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-01T15:25:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:edge_net_write",
+   "tool:microblog_write"
+  ],
+  "id": "A2101",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-01T21:04:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:ledger_read",
+   "tool:motion_garden_write",
+   "tool:voice_lab_read"
+  ],
+  "id": "A2102",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T03:23:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:edge_net_read",
+   "tool:mailbox_write",
+   "tool:motion_garden_read"
+  ],
+  "id": "A2103",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T07:42:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:mailbox_write",
+   "tool:model_garden_read",
+   "tool:pattern_library_write"
+  ],
+  "id": "A2104",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T09:14:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:edge_net_read",
+   "tool:model_garden_write",
+   "tool:pattern_library_read"
+  ],
+  "id": "A2105",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T13:15:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:microblog_read",
+   "tool:pattern_library_write"
+  ],
+  "id": "A2106",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T16:19:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:edge_net_write",
+   "tool:ledger_read",
+   "tool:voice_lab_read"
+  ],
+  "id": "A2107",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T21:10:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:data_feed_read",
+   "tool:microblog_write",
+   "tool:motion_garden_read"
+  ],
+  "id": "A2108",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T03:15:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_files_read",
+   "tool:microblog_write",
+   "tool:wallet_read"
+  ],
+  "id": "A2109",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T08:27:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:mailbox_write",
+   "tool:voice_lab_write"
+  ],
+  "id": "A2110",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T14:13:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:ledger_read",
+   "tool:motion_garden_read"
+  ],
+  "id": "A2111",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T15:03:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:mailbox_read",
+   "tool:mailbox_write"
+  ],
+  "id": "M3101",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T15:26:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:microblog_read",
+   "tool:microblog_write"
+  ],
+  "id": "M3102",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T15:40:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:cloud_files_read",
+   "tool:cloud_files_write"
+  ],
+  "id": "M3103",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T17:37:00Z"
+ },
+ {
+  "has": [
+   "owner:A2101",
+   "tool:cloud_tables_read",
+   "tool:cloud_tables_write"
+  ],
+  "id": "M3104",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T20:43:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:repo_hub_read",
+   "tool:repo_hub_write"
+  ],
+  "id": "M3105",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T22:03:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:edge_net_read",
+   "tool:edge_net_write"
+  ],
+  "id": "M3106",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T00:06:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:ledger_read",
+   "tool:ledger_write"
+  ],
+  "id": "M3107",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T00:55:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:motion_garden_read",
+   "tool:motion_garden_write"
+  ],
+  "id": "M3108",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T05:05:00Z"
+ },
+ {
+  "has": [
+   "owner:A2102",
+   "tool:model_garden_read",
+   "tool:model_garden_write"
+  ],
+  "id": "M3109",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T09:30:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:voice_lab_read",
+   "tool:voice_lab_write"
+  ],
+  "id": "M3110",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T11:56:00Z"
+ },
+ {
+  "has": [
+   "owner:A2101",
+   "tool:wallet_read",
+   "tool:wallet_write"
+  ],
+  "id": "M3111",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T17:23:00Z"
+ },
+ {
+  "has": [
+   "owner:A2102",
+   "tool:pattern_library_read",
+   "tool:pattern_library_write"
+  ],
+  "id": "M3112",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T22:44:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:data_feed_read",
+   "tool:data_feed_write"
+  ],
+  "id": "M3113",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T03:12:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "skill:page-writer"
+  ],
+  "id": "S4101",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T09:33:00Z"
+ },
+ {
+  "has": [
+   "owner:A2105",
+   "skill:calendar"
+  ],
+  "id": "S4102",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T10:57:00Z"
+ },
+ {
+  "has": [
+   "owner:A2106",
+   "skill:timers"
+  ],
+  "id": "S4103",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T14:05:00Z"
+ },
+ {
+  "has": [
+   "owner:A2106",
+   "skill:secrets"
+  ],
+  "id": "S4104",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T18:35:00Z"
+ },
+ {
+  "has": [
+   "owner:A2106",
+   "skill:mail-drafts"
+  ],
+  "id": "S4105",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T00:01:00Z"
+ },
+ {
+  "has": [
+   "owner:A2107",
+   "skill:repo-edits"
+  ],
+  "id": "S4106",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T02:45:00Z"
+ },
+ {
+  "has": [
+   "owner:A2108",
+   "skill:repo-sync"
+  ],
+  "id": "S4107",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T06:26:00Z"
+ },
+ {
+  "has": [
+   "owner:A2105",
+   "skill:speech"
+  ],
+  "id": "S4108",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T08:00:00Z"
+ },
+ {
+  "has": [
+   "owner:A2107",
+   "skill:skill-maker"
+  ],
+  "id": "S4109",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T09:37:00Z"
+ },
+ {
+  "has": [
+   "owner:A2106",
+   "skill:mail-tidy"
+  ],
+  "id": "S4110",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T13:44:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:edge_net_read",
+   "tool:microblog_write"
+  ],
+  "id": "A2101",
+  "lacks": [
+   "tool:edge_net_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T16:11:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:mailbox_read",
+   "tool:model_garden_read",
+   "tool:pattern_library_write"
+  ],
+  "id": "A2104",
+  "lacks": [
+   "tool:mailbox_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T16:26:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_files_read",
+   "tool:microblog_read",
+   "tool:wallet_read"
+  ],
+  "id": "A2109",
+  "lacks": [
+   "tool:microblog_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T18:39:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:edge_net_read",
+   "tool:model_garden_read",
+   "tool:pattern_library_read"
+  ],
+  "id": "A2105",
+  "lacks": [
+   "tool:model_garden_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T18:59:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:motion_garden_read",
+   "tool:motion_garden_read_only"
+  ],
+  "id": "M3108",
+  "lacks": [
+   "tool:motion_garden_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-07T01:37:00Z"
+ },
+ {
+  "has": [
+   "owner:A2101",
+   "tool:wallet_read",
+   "tool:wallet_read_only"
+  ],
+  "id": "M3111",
+  "lacks": [
+   "tool:wallet_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-07T02:47:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:ledger_read",
+   "tool:ledger_read_only"
+  ],
+  "id": "M3107",
+  "lacks": [
+   "tool:ledger_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-07T04:14:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "skill:skill-maker",
+   "tool:ledger_read",
+   "tool:motion_garden_write",
+   "tool:voice_lab_read"
+  ],
+  "id": "A2102",
+  "lacks": [],
+  "op": "update_scope",
+  "ts": "2026-10-07T07:04:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "skill:page-writer",
+   "tool:cloud_tables_read",
+   "tool:edge_net_read",
+   "tool:microblog_write"
+  ],
+  "id": "A2101",
+  "lacks": [],
+  "op": "update_scope",
+  "ts": "2026-10-07T09:47:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "skill:page-writer"
+  ],
+  "id": "S4101",
+  "lacks": [
+   "owner:A2103"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-07T12:20:00Z"
+ },
+ {
+  "has": [
+   "owner:A2109",
+   "skill:mail-tidy"
+  ],
+  "id": "S4110",
+  "lacks": [
+   "owner:A2106"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-07T15:02:00Z"
+ },
+ {
+  "has": [
+   "owner:A2108",
+   "tool:edge_net_read",
+   "tool:edge_net_write"
+  ],
+  "id": "M3106",
+  "lacks": [
+   "owner:H0001"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-07T17:18:00Z"
+ },
+ {
+  "has": [
+   "owner:A2111",
+   "tool:cloud_tables_read",
+   "tool:cloud_tables_write"
+  ],
+  "id": "M3104",
+  "lacks": [
+   "owner:A2101"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-07T20:13:00Z"
+ },
+ {
+  "has": [],
+  "id": "S4103",
+  "lacks": [
+   "owner:A2106",
+   "skill:timers"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T00:30:00Z"
+ },
+ {
+  "has": [],
+  "id": "S4107",
+  "lacks": [
+   "owner:A2108",
+   "skill:repo-sync"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T05:42:00Z"
+ },
+ {
+  "has": [],
+  "id": "M3106",
+  "lacks": [
+   "owner:A2108",
+   "tool:edge_net_read",
+   "tool:edge_net_write"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T07:21:00Z"
+ },
+ {
+  "has": [],
+  "id": "S4106",
+  "lacks": [
+   "owner:A2107",
+   "skill:repo-edits"
+  ],
+  "op": "owner_decommissioned",
+  "ts": "2026-10-08T12:00:00Z"
+ },
+ {
+  "has": [],
+  "id": "S4109",
+  "lacks": [
+   "owner:A2107",
+   "skill:skill-maker"
+  ],
+  "op": "owner_decommissioned",
+  "ts": "2026-10-08T17:34:00Z"
+ },
+ {
+  "has": [],
+  "id": "A2107",
+  "lacks": [
+   "owner:H0001",
+   "tool:edge_net_write",
+   "tool:ledger_read",
+   "tool:voice_lab_read"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T19:12:00Z"
+ }
+]

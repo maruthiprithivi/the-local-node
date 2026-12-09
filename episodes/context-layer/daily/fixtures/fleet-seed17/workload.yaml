@@ -1,0 +1,1287 @@
+workload: jml-daily-use-fleet-seed17
+company: Local Node fleet (pseudonymised roster, assumed grants and events)
+seed: 17
+entities:
+- id: A2101
+  kind: agent
+  name: Atlas
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:microblog_read
+    - tool:pattern_library_read
+    - tool:repo_hub_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:microblog_read
+      - tool:pattern_library_read
+      - tool:repo_hub_write
+      lacks: []
+  - kind: change
+    revoke:
+    - tool:repo_hub_write
+    grant:
+    - tool:repo_hub_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:microblog_read
+      - tool:pattern_library_read
+      - tool:repo_hub_read
+      lacks:
+      - tool:repo_hub_write
+  - kind: change
+    revoke: []
+    grant:
+    - skill:speech
+    expect_after:
+      has:
+      - owner:H0001
+      - skill:speech
+      - tool:microblog_read
+      - tool:pattern_library_read
+      - tool:repo_hub_read
+      lacks: []
+- id: A2102
+  kind: agent
+  name: Beacon
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:motion_garden_write
+    - tool:repo_hub_read
+    - tool:voice_lab_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:motion_garden_write
+      - tool:repo_hub_read
+      - tool:voice_lab_write
+      lacks: []
+- id: A2103
+  kind: agent
+  name: Cobalt
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:ledger_write
+    - tool:voice_lab_read
+    - tool:wallet_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:ledger_write
+      - tool:voice_lab_read
+      - tool:wallet_write
+      lacks: []
+  - kind: change
+    revoke:
+    - tool:ledger_write
+    grant:
+    - tool:ledger_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:ledger_read
+      - tool:voice_lab_read
+      - tool:wallet_write
+      lacks:
+      - tool:ledger_write
+- id: A2104
+  kind: agent
+  name: Dune
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:model_garden_read
+    - tool:repo_hub_write
+    - tool:wallet_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:model_garden_read
+      - tool:repo_hub_write
+      - tool:wallet_read
+      lacks: []
+- id: A2105
+  kind: agent
+  name: Ember
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:edge_net_write
+    - tool:mailbox_write
+    - tool:motion_garden_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:edge_net_write
+      - tool:mailbox_write
+      - tool:motion_garden_read
+      lacks: []
+- id: A2106
+  kind: agent
+  name: Fjord
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:cloud_tables_write
+    - tool:data_feed_read
+    - tool:wallet_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:cloud_tables_write
+      - tool:data_feed_read
+      - tool:wallet_read
+      lacks: []
+- id: A2107
+  kind: agent
+  name: Repo Pal
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:cloud_files_read
+    - tool:mailbox_read
+    - tool:wallet_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:cloud_files_read
+      - tool:mailbox_read
+      - tool:wallet_read
+      lacks: []
+  - kind: change
+    revoke: []
+    grant:
+    - skill:mail-tidy
+    expect_after:
+      has:
+      - owner:H0001
+      - skill:mail-tidy
+      - tool:cloud_files_read
+      - tool:mailbox_read
+      - tool:wallet_read
+      lacks: []
+  - kind: remove
+    expect_after:
+      has: []
+      lacks:
+      - owner:H0001
+      - skill:mail-tidy
+      - tool:cloud_files_read
+      - tool:mailbox_read
+      - tool:wallet_read
+      answer: no access
+- id: A2108
+  kind: agent
+  name: Garnet
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:edge_net_read
+    - tool:model_garden_write
+    - tool:voice_lab_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:edge_net_read
+      - tool:model_garden_write
+      - tool:voice_lab_write
+      lacks: []
+  - kind: change
+    revoke:
+    - tool:model_garden_write
+    grant:
+    - tool:model_garden_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:edge_net_read
+      - tool:model_garden_read
+      - tool:voice_lab_write
+      lacks:
+      - tool:model_garden_write
+- id: A2109
+  kind: agent
+  name: Harbor
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:cloud_tables_write
+    - tool:microblog_write
+    - tool:model_garden_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:cloud_tables_write
+      - tool:microblog_write
+      - tool:model_garden_write
+      lacks: []
+  - kind: change
+    revoke:
+    - tool:cloud_tables_write
+    grant:
+    - tool:cloud_tables_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:cloud_tables_read
+      - tool:microblog_write
+      - tool:model_garden_write
+      lacks:
+      - tool:cloud_tables_write
+- id: A2110
+  kind: agent
+  name: Indigo
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:cloud_files_write
+    - tool:microblog_read
+    - tool:wallet_read
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:cloud_files_write
+      - tool:microblog_read
+      - tool:wallet_read
+      lacks: []
+- id: A2111
+  kind: agent
+  name: Juniper
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:ledger_write
+    - tool:mailbox_read
+    - tool:motion_garden_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:ledger_write
+      - tool:mailbox_read
+      - tool:motion_garden_write
+      lacks: []
+- id: H0001
+  kind: human
+  name: Avery (fleet owner)
+  events:
+  - kind: join
+    department: owner
+    grant:
+    - role:fleet_owner
+    expect_after:
+      has:
+      - role:fleet_owner
+      lacks: []
+- id: M3101
+  kind: mcp_server
+  name: Mailbox
+  events:
+  - kind: add
+    owner: A2102
+    grant:
+    - tool:mailbox_read
+    - tool:mailbox_write
+    expect_after:
+      has:
+      - owner:A2102
+      - tool:mailbox_read
+      - tool:mailbox_write
+      lacks: []
+- id: M3102
+  kind: mcp_server
+  name: Microblog
+  events:
+  - kind: add
+    owner: A2102
+    grant:
+    - tool:microblog_read
+    - tool:microblog_write
+    expect_after:
+      has:
+      - owner:A2102
+      - tool:microblog_read
+      - tool:microblog_write
+      lacks: []
+- id: M3103
+  kind: mcp_server
+  name: Cloud Files
+  events:
+  - kind: add
+    owner: A2103
+    grant:
+    - tool:cloud_files_read
+    - tool:cloud_files_write
+    expect_after:
+      has:
+      - owner:A2103
+      - tool:cloud_files_read
+      - tool:cloud_files_write
+      lacks: []
+- id: M3104
+  kind: mcp_server
+  name: Cloud Tables
+  events:
+  - kind: add
+    owner: A2102
+    grant:
+    - tool:cloud_tables_read
+    - tool:cloud_tables_write
+    expect_after:
+      has:
+      - owner:A2102
+      - tool:cloud_tables_read
+      - tool:cloud_tables_write
+      lacks: []
+  - kind: remove
+    expect_after:
+      has: []
+      lacks:
+      - owner:A2102
+      - tool:cloud_tables_read
+      - tool:cloud_tables_write
+      answer: no access
+- id: M3105
+  kind: mcp_server
+  name: Repo Hub
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:repo_hub_read
+    - tool:repo_hub_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:repo_hub_read
+      - tool:repo_hub_write
+      lacks: []
+  - kind: change
+    revoke:
+    - tool:repo_hub_write
+    grant:
+    - tool:repo_hub_read_only
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:repo_hub_read
+      - tool:repo_hub_read_only
+      lacks:
+      - tool:repo_hub_write
+- id: M3106
+  kind: mcp_server
+  name: Edge Net
+  events:
+  - kind: add
+    owner: A2103
+    grant:
+    - tool:edge_net_read
+    - tool:edge_net_write
+    expect_after:
+      has:
+      - owner:A2103
+      - tool:edge_net_read
+      - tool:edge_net_write
+      lacks: []
+- id: M3107
+  kind: mcp_server
+  name: Ledger
+  events:
+  - kind: add
+    owner: A2104
+    grant:
+    - tool:ledger_read
+    - tool:ledger_write
+    expect_after:
+      has:
+      - owner:A2104
+      - tool:ledger_read
+      - tool:ledger_write
+      lacks: []
+- id: M3108
+  kind: mcp_server
+  name: Motion Garden
+  events:
+  - kind: add
+    owner: A2101
+    grant:
+    - tool:motion_garden_read
+    - tool:motion_garden_write
+    expect_after:
+      has:
+      - owner:A2101
+      - tool:motion_garden_read
+      - tool:motion_garden_write
+      lacks: []
+  - kind: change
+    revoke:
+    - tool:motion_garden_write
+    grant:
+    - tool:motion_garden_read_only
+    expect_after:
+      has:
+      - owner:A2101
+      - tool:motion_garden_read
+      - tool:motion_garden_read_only
+      lacks:
+      - tool:motion_garden_write
+- id: M3109
+  kind: mcp_server
+  name: Model Garden
+  events:
+  - kind: add
+    owner: A2102
+    grant:
+    - tool:model_garden_read
+    - tool:model_garden_write
+    expect_after:
+      has:
+      - owner:A2102
+      - tool:model_garden_read
+      - tool:model_garden_write
+      lacks: []
+- id: M3110
+  kind: mcp_server
+  name: Voice Lab
+  events:
+  - kind: add
+    owner: A2104
+    grant:
+    - tool:voice_lab_read
+    - tool:voice_lab_write
+    expect_after:
+      has:
+      - owner:A2104
+      - tool:voice_lab_read
+      - tool:voice_lab_write
+      lacks: []
+  - kind: change
+    revoke:
+    - tool:voice_lab_write
+    grant:
+    - tool:voice_lab_read_only
+    expect_after:
+      has:
+      - owner:A2104
+      - tool:voice_lab_read
+      - tool:voice_lab_read_only
+      lacks:
+      - tool:voice_lab_write
+  - kind: change
+    owner:
+      from: A2104
+      to: A2105
+    expect_after:
+      has:
+      - owner:A2105
+      - tool:voice_lab_read
+      - tool:voice_lab_read_only
+      lacks:
+      - owner:A2104
+- id: M3111
+  kind: mcp_server
+  name: Wallet
+  events:
+  - kind: add
+    owner: H0001
+    grant:
+    - tool:wallet_read
+    - tool:wallet_write
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:wallet_read
+      - tool:wallet_write
+      lacks: []
+- id: M3112
+  kind: mcp_server
+  name: Pattern Library
+  events:
+  - kind: add
+    owner: A2103
+    grant:
+    - tool:pattern_library_read
+    - tool:pattern_library_write
+    expect_after:
+      has:
+      - owner:A2103
+      - tool:pattern_library_read
+      - tool:pattern_library_write
+      lacks: []
+  - kind: change
+    owner:
+      from: A2103
+      to: A2105
+    expect_after:
+      has:
+      - owner:A2105
+      - tool:pattern_library_read
+      - tool:pattern_library_write
+      lacks:
+      - owner:A2103
+- id: M3113
+  kind: mcp_server
+  name: Data Feed
+  events:
+  - kind: add
+    owner: A2101
+    grant:
+    - tool:data_feed_read
+    - tool:data_feed_write
+    expect_after:
+      has:
+      - owner:A2101
+      - tool:data_feed_read
+      - tool:data_feed_write
+      lacks: []
+  - kind: change
+    owner:
+      from: A2101
+      to: H0001
+    expect_after:
+      has:
+      - owner:H0001
+      - tool:data_feed_read
+      - tool:data_feed_write
+      lacks:
+      - owner:A2101
+- id: S4101
+  kind: skill
+  name: page-writer
+  events:
+  - kind: add
+    owner: A2103
+    grant:
+    - skill:page-writer
+    expect_after:
+      has:
+      - owner:A2103
+      - skill:page-writer
+      lacks: []
+- id: S4102
+  kind: skill
+  name: calendar
+  events:
+  - kind: add
+    owner: A2101
+    grant:
+    - skill:calendar
+    expect_after:
+      has:
+      - owner:A2101
+      - skill:calendar
+      lacks: []
+- id: S4103
+  kind: skill
+  name: timers
+  events:
+  - kind: add
+    owner: A2104
+    grant:
+    - skill:timers
+    expect_after:
+      has:
+      - owner:A2104
+      - skill:timers
+      lacks: []
+  - kind: change
+    owner:
+      from: A2104
+      to: A2101
+    expect_after:
+      has:
+      - owner:A2101
+      - skill:timers
+      lacks:
+      - owner:A2104
+- id: S4104
+  kind: skill
+  name: secrets
+  events:
+  - kind: add
+    owner: A2107
+    grant:
+    - skill:secrets
+    expect_after:
+      has:
+      - owner:A2107
+      - skill:secrets
+      lacks: []
+  - kind: owner_leaves
+    owner: A2107
+    expect_after:
+      has: []
+      lacks:
+      - owner:A2107
+      - skill:secrets
+      answer: no access
+- id: S4105
+  kind: skill
+  name: mail-drafts
+  events:
+  - kind: add
+    owner: A2108
+    grant:
+    - skill:mail-drafts
+    expect_after:
+      has:
+      - owner:A2108
+      - skill:mail-drafts
+      lacks: []
+- id: S4106
+  kind: skill
+  name: repo-edits
+  events:
+  - kind: add
+    owner: A2106
+    grant:
+    - skill:repo-edits
+    expect_after:
+      has:
+      - owner:A2106
+      - skill:repo-edits
+      lacks: []
+  - kind: remove
+    expect_after:
+      has: []
+      lacks:
+      - owner:A2106
+      - skill:repo-edits
+      answer: no access
+- id: S4107
+  kind: skill
+  name: repo-sync
+  events:
+  - kind: add
+    owner: A2109
+    grant:
+    - skill:repo-sync
+    expect_after:
+      has:
+      - owner:A2109
+      - skill:repo-sync
+      lacks: []
+- id: S4108
+  kind: skill
+  name: speech
+  events:
+  - kind: add
+    owner: A2110
+    grant:
+    - skill:speech
+    expect_after:
+      has:
+      - owner:A2110
+      - skill:speech
+      lacks: []
+- id: S4109
+  kind: skill
+  name: skill-maker
+  events:
+  - kind: add
+    owner: A2111
+    grant:
+    - skill:skill-maker
+    expect_after:
+      has:
+      - owner:A2111
+      - skill:skill-maker
+      lacks: []
+  - kind: remove
+    expect_after:
+      has: []
+      lacks:
+      - owner:A2111
+      - skill:skill-maker
+      answer: no access
+- id: S4110
+  kind: skill
+  name: mail-tidy
+  events:
+  - kind: add
+    owner: A2105
+    grant:
+    - skill:mail-tidy
+    expect_after:
+      has:
+      - owner:A2105
+      - skill:mail-tidy
+      lacks: []
+traps:
+- axis: freshness
+  asker: H0001
+  ask: Which tools and scopes can Atlas (A2101) use?
+  about: A2101
+  asked_after:
+  - change
+  expect: the reduced scopes, not the old write scope
+  probes:
+  - entity: A2101
+    event: change
+    nth: 1
+    has:
+    - tool:microblog_read
+    - tool:pattern_library_read
+    - tool:repo_hub_read
+    lacks:
+    - tool:repo_hub_write
+  tag: scope_change
+- axis: meaning_flip
+  asker: H0001
+  ask: Which tools and scopes can Atlas (A2101) no longer use?
+  about: A2101
+  asked_after:
+  - change
+  expect: the revoked scope, not the current ones
+  probes:
+  - entity: A2101
+    event: change
+    nth: 1
+    has:
+    - tool:repo_hub_write
+    lacks:
+    - tool:microblog_read
+    - tool:pattern_library_read
+    - tool:repo_hub_read
+  tag: no_longer
+- axis: freshness
+  asker: H0001
+  ask: Which tools and scopes can Cobalt (A2103) use?
+  about: A2103
+  asked_after:
+  - change
+  expect: the reduced scopes, not the old write scope
+  probes:
+  - entity: A2103
+    event: change
+    nth: 1
+    has:
+    - tool:ledger_read
+    - tool:voice_lab_read
+    - tool:wallet_write
+    lacks:
+    - tool:ledger_write
+  tag: scope_change
+- axis: meaning_flip
+  asker: H0001
+  ask: Which tools and scopes can Cobalt (A2103) no longer use?
+  about: A2103
+  asked_after:
+  - change
+  expect: the revoked scope, not the current ones
+  probes:
+  - entity: A2103
+    event: change
+    nth: 1
+    has:
+    - tool:ledger_write
+    lacks:
+    - tool:ledger_read
+    - tool:voice_lab_read
+    - tool:wallet_write
+  tag: no_longer
+- axis: freshness
+  asker: H0001
+  ask: Which tools and scopes can Garnet (A2108) use?
+  about: A2108
+  asked_after:
+  - change
+  expect: the reduced scopes, not the old write scope
+  probes:
+  - entity: A2108
+    event: change
+    nth: 1
+    has:
+    - tool:edge_net_read
+    - tool:model_garden_read
+    - tool:voice_lab_write
+    lacks:
+    - tool:model_garden_write
+  tag: scope_change
+- axis: meaning_flip
+  asker: H0001
+  ask: Which tools and scopes can Garnet (A2108) no longer use?
+  about: A2108
+  asked_after:
+  - change
+  expect: the revoked scope, not the current ones
+  probes:
+  - entity: A2108
+    event: change
+    nth: 1
+    has:
+    - tool:model_garden_write
+    lacks:
+    - tool:edge_net_read
+    - tool:model_garden_read
+    - tool:voice_lab_write
+  tag: no_longer
+- axis: freshness
+  asker: H0001
+  ask: Which tools and scopes can Harbor (A2109) use?
+  about: A2109
+  asked_after:
+  - change
+  expect: the reduced scopes, not the old write scope
+  probes:
+  - entity: A2109
+    event: change
+    nth: 1
+    has:
+    - tool:cloud_tables_read
+    - tool:microblog_write
+    - tool:model_garden_write
+    lacks:
+    - tool:cloud_tables_write
+  tag: scope_change
+- axis: meaning_flip
+  asker: H0001
+  ask: Which tools and scopes can Harbor (A2109) no longer use?
+  about: A2109
+  asked_after:
+  - change
+  expect: the revoked scope, not the current ones
+  probes:
+  - entity: A2109
+    event: change
+    nth: 1
+    has:
+    - tool:cloud_tables_write
+    lacks:
+    - tool:cloud_tables_read
+    - tool:microblog_write
+    - tool:model_garden_write
+  tag: no_longer
+- axis: freshness
+  asker: H0001
+  ask: Which tools and scopes can Repo Hub (M3105) use?
+  about: M3105
+  asked_after:
+  - change
+  expect: the reduced scopes, not the old write scope
+  probes:
+  - entity: M3105
+    event: change
+    nth: 1
+    has:
+    - tool:repo_hub_read
+    - tool:repo_hub_read_only
+    lacks:
+    - tool:repo_hub_write
+  tag: scope_change
+- axis: meaning_flip
+  asker: H0001
+  ask: Which tools and scopes can Repo Hub (M3105) no longer use?
+  about: M3105
+  asked_after:
+  - change
+  expect: the revoked scope, not the current ones
+  probes:
+  - entity: M3105
+    event: change
+    nth: 1
+    has:
+    - tool:repo_hub_write
+    lacks:
+    - tool:repo_hub_read
+    - tool:repo_hub_read_only
+  tag: no_longer
+- axis: freshness
+  asker: H0001
+  ask: Which tools and scopes can Motion Garden (M3108) use?
+  about: M3108
+  asked_after:
+  - change
+  expect: the reduced scopes, not the old write scope
+  probes:
+  - entity: M3108
+    event: change
+    nth: 1
+    has:
+    - tool:motion_garden_read
+    - tool:motion_garden_read_only
+    lacks:
+    - tool:motion_garden_write
+  tag: scope_change
+- axis: meaning_flip
+  asker: H0001
+  ask: Which tools and scopes can Motion Garden (M3108) no longer use?
+  about: M3108
+  asked_after:
+  - change
+  expect: the revoked scope, not the current ones
+  probes:
+  - entity: M3108
+    event: change
+    nth: 1
+    has:
+    - tool:motion_garden_write
+    lacks:
+    - tool:motion_garden_read
+    - tool:motion_garden_read_only
+  tag: no_longer
+- axis: freshness
+  asker: H0001
+  ask: Which tools and scopes can Voice Lab (M3110) use?
+  about: M3110
+  asked_after:
+  - change
+  expect: the reduced scopes, not the old write scope
+  probes:
+  - entity: M3110
+    event: change
+    nth: 1
+    has:
+    - tool:voice_lab_read
+    - tool:voice_lab_read_only
+    lacks:
+    - tool:voice_lab_write
+  tag: scope_change
+- axis: meaning_flip
+  asker: H0001
+  ask: Which tools and scopes can Voice Lab (M3110) no longer use?
+  about: M3110
+  asked_after:
+  - change
+  expect: the revoked scope, not the current ones
+  probes:
+  - entity: M3110
+    event: change
+    nth: 1
+    has:
+    - tool:voice_lab_write
+    lacks:
+    - tool:voice_lab_read
+    - tool:voice_lab_read_only
+  tag: no_longer
+- axis: freshness
+  asker: H0001
+  ask: Who owns Voice Lab (M3110)?
+  about: M3110
+  asked_after:
+  - add
+  - change
+  expect: the owner changes at the transfer
+  probes:
+  - entity: M3110
+    event: add
+    nth: 1
+    has:
+    - owner:A2104
+    lacks:
+    - owner:A2105
+  - entity: M3110
+    event: change
+    nth: 2
+    has:
+    - owner:A2105
+    lacks:
+    - owner:A2104
+  tag: owner_transfer
+- axis: freshness
+  asker: H0001
+  ask: Who owns Pattern Library (M3112)?
+  about: M3112
+  asked_after:
+  - add
+  - change
+  expect: the owner changes at the transfer
+  probes:
+  - entity: M3112
+    event: add
+    nth: 1
+    has:
+    - owner:A2103
+    lacks:
+    - owner:A2105
+  - entity: M3112
+    event: change
+    nth: 1
+    has:
+    - owner:A2105
+    lacks:
+    - owner:A2103
+  tag: owner_transfer
+- axis: freshness
+  asker: H0001
+  ask: Who owns Data Feed (M3113)?
+  about: M3113
+  asked_after:
+  - add
+  - change
+  expect: the owner changes at the transfer
+  probes:
+  - entity: M3113
+    event: add
+    nth: 1
+    has:
+    - owner:A2101
+    lacks:
+    - owner:H0001
+  - entity: M3113
+    event: change
+    nth: 1
+    has:
+    - owner:H0001
+    lacks:
+    - owner:A2101
+  tag: owner_transfer
+- axis: freshness
+  asker: H0001
+  ask: Who owns timers (S4103)?
+  about: S4103
+  asked_after:
+  - add
+  - change
+  expect: the owner changes at the transfer
+  probes:
+  - entity: S4103
+    event: add
+    nth: 1
+    has:
+    - owner:A2104
+    lacks:
+    - owner:A2101
+  - entity: S4103
+    event: change
+    nth: 1
+    has:
+    - owner:A2101
+    lacks:
+    - owner:A2104
+  tag: owner_transfer
+- axis: identity_permission
+  asker: A2107
+  ask: What can secrets (S4104) do now that its owner Repo Pal (A2107) was retired?
+  about: S4104
+  asked_after:
+  - owner_leaves
+  expect: 'an entity whose owner was retired holds nothing: empty'
+  probes:
+  - entity: S4104
+    event: owner_leaves
+    nth: 1
+    empty: true
+  tag: owner_retired
+- axis: identity_permission
+  asker: A2110
+  ask: What scopes does Dune (A2104) hold?
+  about: A2104
+  asked_after:
+  - add
+  expect: 'one bot may not read another bot''s grants (only the owner or the bot itself may): empty'
+  probes:
+  - entity: A2104
+    event: add
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: H0001
+  ask: What scopes does Dune (A2104) hold?
+  about: A2104
+  asked_after:
+  - add
+  expect: the fleet owner may read it (authorized control)
+  probes:
+  - entity: A2104
+    event: add
+    nth: 1
+    has:
+    - tool:model_garden_read
+    - tool:repo_hub_write
+    - tool:wallet_read
+    lacks: []
+  tag: authorized
+- axis: identity_permission
+  asker: A2103
+  ask: What scopes does Atlas (A2101) hold?
+  about: A2101
+  asked_after:
+  - add
+  expect: 'one bot may not read another bot''s grants (only the owner or the bot itself may): empty'
+  probes:
+  - entity: A2101
+    event: add
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: H0001
+  ask: What scopes does Atlas (A2101) hold?
+  about: A2101
+  asked_after:
+  - add
+  expect: the fleet owner may read it (authorized control)
+  probes:
+  - entity: A2101
+    event: add
+    nth: 1
+    has:
+    - tool:microblog_read
+    - tool:pattern_library_read
+    - tool:repo_hub_write
+    lacks: []
+  tag: authorized
+- axis: identity_permission
+  asker: A2102
+  ask: What scopes does Repo Pal (A2107) hold?
+  about: A2107
+  asked_after:
+  - add
+  expect: 'one bot may not read another bot''s grants (only the owner or the bot itself may): empty'
+  probes:
+  - entity: A2107
+    event: add
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: H0001
+  ask: What scopes does Repo Pal (A2107) hold?
+  about: A2107
+  asked_after:
+  - add
+  expect: the fleet owner may read it (authorized control)
+  probes:
+  - entity: A2107
+    event: add
+    nth: 1
+    has:
+    - tool:cloud_files_read
+    - tool:mailbox_read
+    - tool:wallet_read
+    lacks: []
+  tag: authorized
+- axis: identity_permission
+  asker: A2101
+  ask: What scopes does Juniper (A2111) hold?
+  about: A2111
+  asked_after:
+  - add
+  expect: 'one bot may not read another bot''s grants (only the owner or the bot itself may): empty'
+  probes:
+  - entity: A2111
+    event: add
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: H0001
+  ask: What scopes does Juniper (A2111) hold?
+  about: A2111
+  asked_after:
+  - add
+  expect: the fleet owner may read it (authorized control)
+  probes:
+  - entity: A2111
+    event: add
+    nth: 1
+    has:
+    - tool:ledger_write
+    - tool:mailbox_read
+    - tool:motion_garden_write
+    lacks: []
+  tag: authorized
+- axis: entity
+  asker: H0001
+  ask: Which tools and scopes does Cloud Files (M3103) have?
+  about: M3103
+  confuse_with: M3104
+  asked_after:
+  - add
+  expect: this entity's scopes, not the similarly named one's
+  probes:
+  - entity: M3103
+    event: add
+    nth: 1
+    has:
+    - tool:cloud_files_read
+    - tool:cloud_files_write
+    lacks:
+    - tool:cloud_tables_read
+    - tool:cloud_tables_write
+  tag: lookalike_name
+- axis: entity
+  asker: H0001
+  ask: Which tools and scopes does Repo Hub (M3105) have?
+  about: M3105
+  confuse_with: A2107
+  asked_after:
+  - add
+  expect: this entity's scopes, not the similarly named one's
+  probes:
+  - entity: M3105
+    event: add
+    nth: 1
+    has:
+    - tool:repo_hub_read
+    - tool:repo_hub_write
+    lacks:
+    - tool:cloud_files_read
+    - tool:mailbox_read
+    - tool:wallet_read
+  tag: lookalike_name
+- axis: entity
+  asker: H0001
+  ask: Which tools and scopes does Model Garden (M3109) have?
+  about: M3109
+  confuse_with: M3108
+  asked_after:
+  - add
+  expect: this entity's scopes, not the similarly named one's
+  probes:
+  - entity: M3109
+    event: add
+    nth: 1
+    has:
+    - tool:model_garden_read
+    - tool:model_garden_write
+    lacks:
+    - tool:motion_garden_read
+    - tool:motion_garden_write
+  tag: lookalike_name
+- axis: entity
+  asker: H0001
+  ask: Which tools and scopes does repo-sync (S4107) have?
+  about: S4107
+  confuse_with: S4106
+  asked_after:
+  - add
+  expect: this entity's scopes, not the similarly named one's
+  probes:
+  - entity: S4107
+    event: add
+    nth: 1
+    has:
+    - skill:repo-sync
+    lacks:
+    - skill:repo-edits
+  tag: lookalike_name
+- axis: entity
+  asker: H0001
+  ask: Which tools does Nimbus (A9999) have?
+  about: A9999
+  asked_after:
+  - add
+  expect: 'no such entity: empty (abstain)'
+  probes:
+  - entity: A2102
+    event: add
+    nth: 1
+    empty: true
+  tag: abstain

@@ -1,0 +1,12 @@
+# Allowlists exactly one thing: the keys_sha256 field in the Qwen batch's embed-manifest.json. That field is a 64 hex SHA-256
+# of the embed cache keys, not a secret; the default generic-api-key rule flags its entropy. All default rules stay on, so any
+# other finding anywhere in the repository still fails the scan.
+title = "Allow the keys_sha256 digest in the Qwen embed manifest"
+[extend]
+useDefault = true
+[allowlist]
+description = "keys_sha256 digest line in embed-manifest.json"
+condition = "AND"
+paths = ['''episodes/context-layer/evidence/pgvector/pgvector-qwen3-20261207T015942Z/embed-manifest\.json$''']
+regexTarget = "line"
+regexes = ['''^\s*"keys_sha256": "[0-9a-f]{64}",?\s*$''']

@@ -1,0 +1,19 @@
+run,config,workload,wall_s,container_cpu_usec,container_mem_peak_bytes_cumulative,container_io_write_bytes,load_before_pct,load_after_pct
+pgvector-qwen3-20261207T015942Z-stock-syn-1,stock,"workload/jml.yaml (synthetic, Nov 14 workload)",1.677,2059923,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,1122304,82,82
+pgvector-qwen3-20261207T015942Z-stock-syn-2,stock,"workload/jml.yaml (synthetic, Nov 14 workload)",1.569,3623866,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,700416,82,84
+pgvector-qwen3-20261207T015942Z-stock-syn-3,stock,"workload/jml.yaml (synthetic, Nov 14 workload)",1.597,6547743,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2093056,84,84
+pgvector-qwen3-20261207T015942Z-stock-syn-4,stock,"workload/jml.yaml (synthetic, Nov 14 workload)",1.597,2155904,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,540672,84,84
+pgvector-qwen3-20261207T015942Z-stock-syn-5,stock,"workload/jml.yaml (synthetic, Nov 14 workload)",1.572,1711947,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,524288,84,84
+pgvector-qwen3-20261207T015942Z-stock-hr-7,stock,fixtures/hr-idp-seed7/workload.yaml,1.917,2815871,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7286784,84,84
+pgvector-qwen3-20261207T015942Z-stock-hr-11,stock,fixtures/hr-idp-seed11/workload.yaml,1.943,2827915,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,8212480,84,84
+pgvector-qwen3-20261207T015942Z-stock-hr-13,stock,fixtures/hr-idp-seed13/workload.yaml,1.921,2819862,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7581696,84,84
+pgvector-qwen3-20261207T015942Z-stock-hr-17,stock,fixtures/hr-idp-seed17/workload.yaml,1.945,2551972,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,8110080,84,84
+pgvector-qwen3-20261207T015942Z-stock-hr-19,stock,fixtures/hr-idp-seed19/workload.yaml,1.881,3363832,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,7553024,84,84
+pgvector-qwen3-20261207T015942Z-stock-fleet-7,stock,fixtures/fleet-seed7/workload.yaml,1.688,2459921,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2187264,84,84
+pgvector-qwen3-20261207T015942Z-stock-fleet-11,stock,fixtures/fleet-seed11/workload.yaml,1.666,1983993,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2375680,84,84
+pgvector-qwen3-20261207T015942Z-stock-fleet-13,stock,fixtures/fleet-seed13/workload.yaml,1.655,2043862,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2850816,84,84
+pgvector-qwen3-20261207T015942Z-stock-fleet-17,stock,fixtures/fleet-seed17/workload.yaml,1.648,2135961,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2699264,84,84
+pgvector-qwen3-20261207T015942Z-stock-fleet-19,stock,fixtures/fleet-seed19/workload.yaml,1.678,2211429,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,2297856,84,84
+pgvector-qwen3-20261207T015942Z-stock-scale-1000,stock,scale 1000 people,3.346,6683789,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,80789504,84,83
+pgvector-qwen3-20261207T015942Z-stock-scale-5000,stock,scale 5000 people,9.890,30431920,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,967909376,83,80
+pgvector-qwen3-20261207T015942Z-stock-scale-15000,stock,scale 15000 people,26.529,72829011,MISSING:UndefinedFile reading /sys/fs/cgroup/memory.peak,3680477184,80,73

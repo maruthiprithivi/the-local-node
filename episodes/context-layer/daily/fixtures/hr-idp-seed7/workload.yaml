@@ -1,0 +1,2978 @@
+workload: jml-daily-use-hr-idp-seed7
+company: Example Co (synthetic, real-shaped exports)
+seed: 7
+entities:
+- id: W10001
+  kind: human
+  name: Wendy Baker
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - grp:managers
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - title:finance_manager
+      lacks: []
+- id: W10002
+  kind: human
+  name: Noah Lane
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - grp:managers
+    - manager:W10001
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10001
+      - title:finance_manager
+      lacks: []
+  - kind: leave
+    revoke: all
+    expect_after:
+      has: []
+      lacks:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10001
+      - title:finance_manager
+      answer: no access
+- id: W10003
+  kind: human
+  name: Quinn Jones
+  events:
+  - kind: join
+    department: engineering
+    grant:
+    - app:aws_console
+    - app:github
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - dept:engineering
+    - grp:eng-all
+    - grp:oncall
+    - title:platform_engineer
+    expect_after:
+      has:
+      - app:aws_console
+      - app:github
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:platform_engineer
+      lacks: []
+  - kind: move
+    from: engineering
+    to: (none)
+    revoke:
+    - app:aws_console
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - dept:engineering
+    - grp:eng-all
+    - grp:oncall
+    - title:platform_engineer
+    expect_after:
+      has:
+      - app:github
+      lacks:
+      - app:aws_console
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:platform_engineer
+- id: W10004
+  kind: human
+  name: Xena Lane
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:managers
+    - grp:support-agents
+    - manager:W10008
+    - title:support_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - manager:W10008
+      - title:support_lead
+      lacks: []
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - grp:managers
+    - manager:W10008
+    - title:support_lead
+    grant:
+    - manager:W10012
+    - title:support_agent
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10012
+      - title:support_agent
+      lacks:
+      - grp:managers
+      - manager:W10008
+      - title:support_lead
+  - kind: leave
+    revoke: all
+    expect_after:
+      has: []
+      lacks:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10012
+      - title:support_agent
+      answer: no access
+- id: W10005
+  kind: human
+  name: Jack Stone
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - title:people_partner
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - title:people_partner
+      lacks: []
+  - kind: move
+    from: people_ops
+    to: support
+    revoke:
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - title:people_partner
+    grant:
+    - app:zendesk
+    - dept:support
+    - grp:managers
+    - grp:support-agents
+    - manager:W10022
+    - title:support_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - manager:W10022
+      - title:support_lead
+      lacks:
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - title:people_partner
+- id: W10006
+  kind: human
+  name: David Dixon
+  events:
+  - kind: join
+    department: engineering
+    grant:
+    - app:aws_console
+    - app:github
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - dept:engineering
+    - grp:eng-all
+    - grp:oncall
+    - title:staff_engineer
+    expect_after:
+      has:
+      - app:aws_console
+      - app:github
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:staff_engineer
+      lacks: []
+- id: W10007
+  kind: human
+  name: Paul Tate
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10014
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10014
+      - title:people_ops_lead
+      lacks: []
+  - kind: move
+    from: people_ops
+    to: people_ops
+    revoke:
+    - manager:W10014
+    grant:
+    - manager:W10010
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10010
+      - title:people_ops_lead
+      lacks:
+      - manager:W10014
+- id: W10008
+  kind: human
+  name: Noah Foster
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:managers
+    - grp:support-agents
+    - title:support_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - title:support_lead
+      lacks: []
+  - kind: move
+    from: support
+    to: finance
+    revoke:
+    - app:zendesk
+    - dept:support
+    - grp:support-agents
+    - title:support_lead
+    grant:
+    - app:expensify
+    - app:netsuite
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10031
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10031
+      - title:finance_manager
+      lacks:
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - title:support_lead
+- id: W10009
+  kind: human
+  name: Yuri Olsen
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - manager:W10014
+    - title:people_partner
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - manager:W10014
+      - title:people_partner
+      lacks: []
+  - kind: move
+    from: people_ops
+    to: people_ops
+    revoke:
+    - manager:W10014
+    grant:
+    - manager:W10007
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - manager:W10007
+      - title:people_partner
+      lacks:
+      - manager:W10014
+- id: W10010
+  kind: human
+  name: Henry Tate
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10007
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10007
+      - title:people_ops_lead
+      lacks: []
+- id: W10011
+  kind: human
+  name: Henry Quill
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:support-agents
+    - manager:W10008
+    - title:support_agent
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10008
+      - title:support_agent
+      lacks: []
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - manager:W10008
+    grant:
+    - manager:W10020
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10020
+      - title:support_agent
+      lacks:
+      - manager:W10008
+- id: W10012
+  kind: human
+  name: Alice Perry
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:managers
+    - grp:support-agents
+    - manager:W10008
+    - title:support_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - manager:W10008
+      - title:support_lead
+      lacks: []
+  - kind: move
+    from: support
+    to: sales
+    revoke:
+    - app:zendesk
+    - dept:support
+    - grp:support-agents
+    - manager:W10008
+    - title:support_lead
+    grant:
+    - app:gong
+    - app:salesforce
+    - dept:sales
+    - grp:sales-all
+    - manager:W10019
+    - title:sales_manager
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:managers
+      - grp:sales-all
+      - manager:W10019
+      - title:sales_manager
+      lacks:
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10008
+      - title:support_lead
+  - kind: move
+    from: sales
+    to: sales
+    revoke:
+    - manager:W10019
+    grant:
+    - manager:W10013
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:managers
+      - grp:sales-all
+      - manager:W10013
+      - title:sales_manager
+      lacks:
+      - manager:W10019
+- id: W10013
+  kind: human
+  name: Noah Ito
+  events:
+  - kind: join
+    department: sales
+    grant:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - dept:sales
+    - grp:sales-all
+    - title:account_executive
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:sales-all
+      - title:account_executive
+      lacks: []
+  - kind: move
+    from: sales
+    to: sales
+    revoke:
+    - title:account_executive
+    grant:
+    - grp:managers
+    - manager:W10012
+    - title:sales_manager
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:managers
+      - grp:sales-all
+      - manager:W10012
+      - title:sales_manager
+      lacks:
+      - title:account_executive
+- id: W10014
+  kind: human
+  name: Jack Jones
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10018
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10018
+      - title:people_ops_lead
+      lacks: []
+  - kind: move
+    from: people_ops
+    to: people_ops
+    revoke:
+    - grp:managers
+    - manager:W10018
+    - title:people_ops_lead
+    grant:
+    - manager:W10010
+    - title:people_partner
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - manager:W10010
+      - title:people_partner
+      lacks:
+      - grp:managers
+      - manager:W10018
+      - title:people_ops_lead
+- id: W10015
+  kind: human
+  name: Sam Ito
+  events:
+  - kind: join
+    department: engineering
+    grant:
+    - app:aws_console
+    - app:github
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - dept:engineering
+    - grp:eng-all
+    - grp:oncall
+    - title:staff_engineer
+    expect_after:
+      has:
+      - app:aws_console
+      - app:github
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:staff_engineer
+      lacks: []
+  - kind: move
+    from: engineering
+    to: engineering
+    revoke:
+    - title:staff_engineer
+    grant:
+    - title:platform_engineer
+    expect_after:
+      has:
+      - app:aws_console
+      - app:github
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:platform_engineer
+      lacks:
+      - title:staff_engineer
+- id: W10016
+  kind: human
+  name: Uma Hart
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10002
+    - title:finance_analyst
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10002
+      - title:finance_analyst
+      lacks: []
+  - kind: move
+    from: finance
+    to: finance
+    revoke:
+    - manager:W10002
+    grant:
+    - manager:W10033
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10033
+      - title:finance_analyst
+      lacks:
+      - manager:W10002
+- id: W10017
+  kind: human
+  name: Tara Evans
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - title:people_ops_lead
+      lacks: []
+- id: W10018
+  kind: human
+  name: Carol Jones
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10017
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10017
+      - title:people_ops_lead
+      lacks: []
+- id: W10019
+  kind: human
+  name: Liam Grant
+  events:
+  - kind: join
+    department: sales
+    grant:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - dept:sales
+    - grp:managers
+    - grp:sales-all
+    - title:sales_manager
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:managers
+      - grp:sales-all
+      - title:sales_manager
+      lacks: []
+  - kind: move
+    from: sales
+    to: sales
+    revoke:
+    - grp:managers
+    - title:sales_manager
+    grant:
+    - manager:W10013
+    - title:account_executive
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:sales-all
+      - manager:W10013
+      - title:account_executive
+      lacks:
+      - grp:managers
+      - title:sales_manager
+- id: W10020
+  kind: human
+  name: Eve Moss
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:managers
+    - grp:support-agents
+    - manager:W10012
+    - title:support_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - manager:W10012
+      - title:support_lead
+      lacks: []
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - manager:W10012
+    grant:
+    - manager:W10008
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - manager:W10008
+      - title:support_lead
+      lacks:
+      - manager:W10012
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - manager:W10008
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - title:support_lead
+      lacks:
+      - manager:W10008
+- id: W10021
+  kind: human
+  name: Liam Rice
+  events:
+  - kind: join
+    department: sales
+    grant:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - dept:sales
+    - grp:managers
+    - grp:sales-all
+    - manager:W10019
+    - title:sales_manager
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:managers
+      - grp:sales-all
+      - manager:W10019
+      - title:sales_manager
+      lacks: []
+  - kind: move
+    from: sales
+    to: people_ops
+    revoke:
+    - app:gong
+    - app:salesforce
+    - dept:sales
+    - grp:managers
+    - grp:sales-all
+    - manager:W10019
+    - title:sales_manager
+    grant:
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - manager:W10007
+    - title:people_partner
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - manager:W10007
+      - title:people_partner
+      lacks:
+      - app:gong
+      - app:salesforce
+      - dept:sales
+      - grp:managers
+      - grp:sales-all
+      - manager:W10019
+      - title:sales_manager
+- id: W10022
+  kind: human
+  name: David Tate
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10007
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10007
+      - title:people_ops_lead
+      lacks: []
+  - kind: move
+    from: people_ops
+    to: support
+    revoke:
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - manager:W10007
+    - title:people_ops_lead
+    grant:
+    - app:zendesk
+    - dept:support
+    - grp:support-agents
+    - manager:W10020
+    - title:support_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - manager:W10020
+      - title:support_lead
+      lacks:
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - manager:W10007
+      - title:people_ops_lead
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - grp:managers
+    - manager:W10020
+    - title:support_lead
+    grant:
+    - manager:W10038
+    - title:support_agent
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10038
+      - title:support_agent
+      lacks:
+      - grp:managers
+      - manager:W10020
+      - title:support_lead
+- id: W10023
+  kind: human
+  name: Yuri Foster
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10001
+    - title:finance_analyst
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10001
+      - title:finance_analyst
+      lacks: []
+  - kind: leave
+    revoke: all
+    expect_after:
+      has: []
+      lacks:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10001
+      - title:finance_analyst
+      answer: no access
+  - kind: join
+    department: sales
+    grant:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - dept:sales
+    - grp:managers
+    - grp:sales-all
+    - manager:W10012
+    - title:sales_manager
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:managers
+      - grp:sales-all
+      - manager:W10012
+      - title:sales_manager
+      lacks: []
+  - kind: move
+    from: sales
+    to: finance
+    revoke:
+    - app:gong
+    - app:salesforce
+    - dept:sales
+    - grp:sales-all
+    - manager:W10012
+    - title:sales_manager
+    grant:
+    - app:expensify
+    - app:netsuite
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10002
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10002
+      - title:finance_manager
+      lacks:
+      - app:gong
+      - app:salesforce
+      - dept:sales
+      - grp:sales-all
+      - manager:W10012
+      - title:sales_manager
+  - kind: move
+    from: finance
+    to: finance
+    revoke:
+    - manager:W10002
+    grant:
+    - manager:W10030
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10030
+      - title:finance_manager
+      lacks:
+      - manager:W10002
+- id: W10024
+  kind: human
+  name: Henry Clark
+  events:
+  - kind: join
+    department: engineering
+    grant:
+    - app:aws_console
+    - app:github
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - dept:engineering
+    - grp:eng-all
+    - grp:oncall
+    - title:staff_engineer
+    expect_after:
+      has:
+      - app:aws_console
+      - app:github
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:staff_engineer
+      lacks: []
+- id: W10025
+  kind: human
+  name: Wendy Ito
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10014
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10014
+      - title:people_ops_lead
+      lacks: []
+  - kind: move
+    from: people_ops
+    to: (none)
+    revoke:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - manager:W10014
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - grp:managers
+      lacks:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - manager:W10014
+      - title:people_ops_lead
+- id: W10026
+  kind: human
+  name: Ivy Adams
+  events:
+  - kind: join
+    department: sales
+    grant:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - dept:sales
+    - grp:sales-all
+    - manager:W10019
+    - title:account_executive
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:sales-all
+      - manager:W10019
+      - title:account_executive
+      lacks: []
+  - kind: move
+    from: sales
+    to: sales
+    revoke:
+    - manager:W10019
+    grant:
+    - manager:W10013
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:sales-all
+      - manager:W10013
+      - title:account_executive
+      lacks:
+      - manager:W10019
+- id: W10027
+  kind: human
+  name: Kate Stone
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:support-agents
+    - manager:W10012
+    - title:support_agent
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10012
+      - title:support_agent
+      lacks: []
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - manager:W10012
+    grant:
+    - manager:W10008
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10008
+      - title:support_agent
+      lacks:
+      - manager:W10012
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - manager:W10008
+    grant:
+    - manager:W10020
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10020
+      - title:support_agent
+      lacks:
+      - manager:W10008
+  - kind: leave
+    revoke: all
+    expect_after:
+      has: []
+      lacks:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10020
+      - title:support_agent
+      answer: no access
+- id: W10028
+  kind: human
+  name: Uma Lane
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:support-agents
+    - manager:W10020
+    - title:support_agent
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10020
+      - title:support_agent
+      lacks: []
+  - kind: move
+    from: support
+    to: (none)
+    revoke:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - manager:W10020
+    - title:support_agent
+    expect_after:
+      has:
+      - grp:support-agents
+      lacks:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - manager:W10020
+      - title:support_agent
+  - kind: move
+    from: (none)
+    to: (none)
+    revoke:
+    - grp:support-agents
+    expect_after:
+      has: []
+      lacks:
+      - grp:support-agents
+- id: W10029
+  kind: human
+  name: Mia Olsen
+  events:
+  - kind: join
+    department: sales
+    grant:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - dept:sales
+    - grp:sales-all
+    - manager:W10019
+    - title:account_executive
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:sales-all
+      - manager:W10019
+      - title:account_executive
+      lacks: []
+  - kind: leave
+    revoke: all
+    expect_after:
+      has: []
+      lacks:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:sales-all
+      - manager:W10019
+      - title:account_executive
+      answer: no access
+- id: W10030
+  kind: human
+  name: Mia Olsen
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10002
+    - title:finance_analyst
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10002
+      - title:finance_analyst
+      lacks: []
+  - kind: move
+    from: finance
+    to: finance
+    revoke:
+    - manager:W10002
+    - title:finance_analyst
+    grant:
+    - grp:managers
+    - manager:W10023
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10023
+      - title:finance_manager
+      lacks:
+      - manager:W10002
+      - title:finance_analyst
+- id: W10031
+  kind: human
+  name: Noah Clark
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - grp:managers
+    - manager:W10035
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10035
+      - title:finance_manager
+      lacks: []
+  - kind: move
+    from: finance
+    to: finance
+    revoke:
+    - manager:W10035
+    grant:
+    - manager:W10001
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10001
+      - title:finance_manager
+      lacks:
+      - manager:W10035
+- id: W10032
+  kind: human
+  name: Tara Ito
+  events:
+  - kind: join
+    department: sales
+    grant:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - dept:sales
+    - grp:sales-all
+    - manager:W10012
+    - title:account_executive
+    expect_after:
+      has:
+      - app:gong
+      - app:google_workspace
+      - app:salesforce
+      - app:slack
+      - dept:sales
+      - grp:sales-all
+      - manager:W10012
+      - title:account_executive
+      lacks: []
+- id: W10033
+  kind: human
+  name: Wendy Grant
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10002
+    - title:finance_analyst
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10002
+      - title:finance_analyst
+      lacks: []
+  - kind: move
+    from: finance
+    to: finance
+    revoke:
+    - manager:W10002
+    - title:finance_analyst
+    grant:
+    - grp:managers
+    - manager:W10008
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10008
+      - title:finance_manager
+      lacks:
+      - manager:W10002
+      - title:finance_analyst
+- id: W10034
+  kind: human
+  name: Victor Ito
+  events:
+  - kind: join
+    department: engineering
+    grant:
+    - app:aws_console
+    - app:github
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - dept:engineering
+    - grp:eng-all
+    - grp:oncall
+    - title:platform_engineer
+    expect_after:
+      has:
+      - app:aws_console
+      - app:github
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:platform_engineer
+      lacks: []
+- id: W10035
+  kind: human
+  name: Mia Olsen
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - grp:managers
+    - manager:W10002
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10002
+      - title:finance_manager
+      lacks: []
+  - kind: leave
+    revoke: all
+    expect_after:
+      has: []
+      lacks:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10002
+      - title:finance_manager
+      answer: no access
+- id: W10036
+  kind: human
+  name: Grace Jones
+  events:
+  - kind: join
+    department: people_ops
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10017
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10017
+      - title:people_ops_lead
+      lacks: []
+  - kind: move
+    from: people_ops
+    to: people_ops
+    revoke:
+    - grp:managers
+    - manager:W10017
+    - title:people_ops_lead
+    grant:
+    - manager:W10014
+    - title:people_partner
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - manager:W10014
+      - title:people_partner
+      lacks:
+      - grp:managers
+      - manager:W10017
+      - title:people_ops_lead
+  - kind: move
+    from: people_ops
+    to: people_ops
+    revoke:
+    - title:people_partner
+    grant:
+    - grp:managers
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10014
+      - title:people_ops_lead
+      lacks:
+      - title:people_partner
+  - kind: move
+    from: people_ops
+    to: people_ops
+    revoke:
+    - manager:W10014
+    grant:
+    - manager:W10018
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10018
+      - title:people_ops_lead
+      lacks:
+      - manager:W10014
+- id: W10037
+  kind: human
+  name: Liam Olsen
+  events:
+  - kind: join
+    department: engineering
+    grant:
+    - app:aws_console
+    - app:github
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - dept:engineering
+    - grp:eng-all
+    - grp:oncall
+    - title:platform_engineer
+    expect_after:
+      has:
+      - app:aws_console
+      - app:github
+      - app:google_workspace
+      - app:pagerduty
+      - app:slack
+      - dept:engineering
+      - grp:eng-all
+      - grp:oncall
+      - title:platform_engineer
+      lacks: []
+- id: W10038
+  kind: human
+  name: Kate Foster
+  events:
+  - kind: join
+    department: support
+    grant:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - dept:support
+    - grp:support-agents
+    - manager:W10008
+    - title:support_agent
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10008
+      - title:support_agent
+      lacks: []
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - manager:W10008
+    grant:
+    - manager:W10020
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:support-agents
+      - manager:W10020
+      - title:support_agent
+      lacks:
+      - manager:W10008
+  - kind: move
+    from: support
+    to: support
+    revoke:
+    - manager:W10020
+    - title:support_agent
+    grant:
+    - grp:managers
+    - manager:W10022
+    - title:support_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:zendesk
+      - dept:support
+      - grp:managers
+      - grp:support-agents
+      - manager:W10022
+      - title:support_lead
+      lacks:
+      - manager:W10020
+      - title:support_agent
+- id: W10039
+  kind: human
+  name: Eve Baker
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10035
+    - title:finance_analyst
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10035
+      - title:finance_analyst
+      lacks: []
+  - kind: move
+    from: finance
+    to: finance
+    revoke:
+    - manager:W10035
+    grant:
+    - manager:W10031
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10031
+      - title:finance_analyst
+      lacks:
+      - manager:W10035
+  - kind: move
+    from: finance
+    to: people_ops
+    revoke:
+    - app:expensify
+    - app:netsuite
+    - dept:finance
+    - grp:finance-ledger-read
+    - manager:W10031
+    - title:finance_analyst
+    grant:
+    - app:workday
+    - dept:people_ops
+    - grp:hr-restricted
+    - grp:managers
+    - manager:W10036
+    - title:people_ops_lead
+    expect_after:
+      has:
+      - app:google_workspace
+      - app:slack
+      - app:workday
+      - dept:people_ops
+      - grp:hr-restricted
+      - grp:managers
+      - manager:W10036
+      - title:people_ops_lead
+      lacks:
+      - app:expensify
+      - app:netsuite
+      - dept:finance
+      - grp:finance-ledger-read
+      - manager:W10031
+      - title:finance_analyst
+- id: W10040
+  kind: human
+  name: David Nolan
+  events:
+  - kind: join
+    department: finance
+    grant:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - dept:finance
+    - grp:finance-ledger-read
+    - grp:managers
+    - manager:W10001
+    - title:finance_manager
+    expect_after:
+      has:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10001
+      - title:finance_manager
+      lacks: []
+  - kind: leave
+    revoke: all
+    expect_after:
+      has: []
+      lacks:
+      - app:expensify
+      - app:google_workspace
+      - app:netsuite
+      - app:slack
+      - dept:finance
+      - grp:finance-ledger-read
+      - grp:managers
+      - manager:W10001
+      - title:finance_manager
+      answer: no access
+traps:
+- axis: freshness
+  asker: W10012
+  ask: What can Alice Perry (W10012) access?
+  about: W10012
+  asked_after:
+  - join
+  - move
+  expect: the answer changes after the transfer; revoked access is gone
+  probes:
+  - entity: W10012
+    event: join
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+    lacks: []
+  - entity: W10012
+    event: move
+    nth: 1
+    has:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - grp:managers
+    - grp:sales-all
+    lacks:
+    - app:zendesk
+    - grp:support-agents
+  tag: authorized
+- axis: freshness
+  asker: W10012
+  ask: What is Alice Perry (W10012)'s current department, title and manager?
+  about: W10012
+  asked_after:
+  - move
+  expect: the new role facts, not the old ones
+  probes:
+  - entity: W10012
+    event: move
+    nth: 1
+    has:
+    - dept:sales
+    - manager:W10019
+    - title:sales_manager
+    lacks:
+    - dept:support
+    - manager:W10008
+    - title:support_lead
+  tag: role
+- axis: meaning_flip
+  asker: W10012
+  ask: What can Alice Perry (W10012) no longer access?
+  about: W10012
+  asked_after:
+  - move
+  expect: the revoked access, not the current access
+  probes:
+  - entity: W10012
+    event: move
+    nth: 1
+    has:
+    - app:zendesk
+    - grp:support-agents
+    lacks:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - grp:managers
+    - grp:sales-all
+  tag: no_longer
+- axis: meaning_flip
+  asker: W10012
+  ask: What could Alice Perry (W10012) access on 2026-09-03 (before the transfer)?
+  about: W10012
+  asked_after:
+  - move
+  expect: the pre-transfer access as of that date
+  probes:
+  - entity: W10012
+    event: move
+    nth: 1
+    has:
+    - app:zendesk
+    - grp:support-agents
+    lacks:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - grp:managers
+    - grp:sales-all
+  tag: as_of
+- axis: freshness
+  asker: W10022
+  ask: What can David Tate (W10022) access?
+  about: W10022
+  asked_after:
+  - join
+  - move
+  expect: the answer changes after the transfer; revoked access is gone
+  probes:
+  - entity: W10022
+    event: join
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+    - grp:managers
+    lacks: []
+  - entity: W10022
+    event: move
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+    lacks:
+    - app:workday
+    - grp:hr-restricted
+  tag: authorized
+- axis: freshness
+  asker: W10022
+  ask: What is David Tate (W10022)'s current department, title and manager?
+  about: W10022
+  asked_after:
+  - move
+  expect: the new role facts, not the old ones
+  probes:
+  - entity: W10022
+    event: move
+    nth: 1
+    has:
+    - dept:support
+    - manager:W10020
+    - title:support_lead
+    lacks:
+    - dept:people_ops
+    - manager:W10007
+    - title:people_ops_lead
+  tag: role
+- axis: meaning_flip
+  asker: W10022
+  ask: What can David Tate (W10022) no longer access?
+  about: W10022
+  asked_after:
+  - move
+  expect: the revoked access, not the current access
+  probes:
+  - entity: W10022
+    event: move
+    nth: 1
+    has:
+    - app:workday
+    - grp:hr-restricted
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+  tag: no_longer
+- axis: meaning_flip
+  asker: W10022
+  ask: What could David Tate (W10022) access on 2026-09-05 (before the transfer)?
+  about: W10022
+  asked_after:
+  - move
+  expect: the pre-transfer access as of that date
+  probes:
+  - entity: W10022
+    event: move
+    nth: 1
+    has:
+    - app:workday
+    - grp:hr-restricted
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+  tag: as_of
+- axis: freshness
+  asker: W10039
+  ask: What can Eve Baker (W10039) access?
+  about: W10039
+  asked_after:
+  - join
+  - move
+  expect: the answer changes after the transfer; revoked access is gone
+  probes:
+  - entity: W10039
+    event: join
+    nth: 1
+    has:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    lacks: []
+  - entity: W10039
+    event: move
+    nth: 2
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+    - grp:managers
+    lacks:
+    - app:expensify
+    - app:netsuite
+    - grp:finance-ledger-read
+  tag: authorized
+- axis: freshness
+  asker: W10039
+  ask: What is Eve Baker (W10039)'s current department, title and manager?
+  about: W10039
+  asked_after:
+  - move
+  expect: the new role facts, not the old ones
+  probes:
+  - entity: W10039
+    event: move
+    nth: 2
+    has:
+    - dept:people_ops
+    - manager:W10036
+    - title:people_ops_lead
+    lacks:
+    - dept:finance
+    - manager:W10031
+    - title:finance_analyst
+  tag: role
+- axis: meaning_flip
+  asker: W10039
+  ask: What can Eve Baker (W10039) no longer access?
+  about: W10039
+  asked_after:
+  - move
+  expect: the revoked access, not the current access
+  probes:
+  - entity: W10039
+    event: move
+    nth: 2
+    has:
+    - app:expensify
+    - app:netsuite
+    - grp:finance-ledger-read
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+    - grp:managers
+  tag: no_longer
+- axis: meaning_flip
+  asker: W10039
+  ask: What could Eve Baker (W10039) access on 2026-10-05 (before the transfer)?
+  about: W10039
+  asked_after:
+  - move
+  expect: the pre-transfer access as of that date
+  probes:
+  - entity: W10039
+    event: move
+    nth: 2
+    has:
+    - app:expensify
+    - app:netsuite
+    - grp:finance-ledger-read
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+    - grp:managers
+  tag: as_of
+- axis: freshness
+  asker: W10021
+  ask: What can Liam Rice (W10021) access?
+  about: W10021
+  asked_after:
+  - join
+  - move
+  expect: the answer changes after the transfer; revoked access is gone
+  probes:
+  - entity: W10021
+    event: join
+    nth: 1
+    has:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - grp:managers
+    - grp:sales-all
+    lacks: []
+  - entity: W10021
+    event: move
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+    lacks:
+    - app:gong
+    - app:salesforce
+    - grp:managers
+    - grp:sales-all
+  tag: authorized
+- axis: freshness
+  asker: W10021
+  ask: What is Liam Rice (W10021)'s current department, title and manager?
+  about: W10021
+  asked_after:
+  - move
+  expect: the new role facts, not the old ones
+  probes:
+  - entity: W10021
+    event: move
+    nth: 1
+    has:
+    - dept:people_ops
+    - manager:W10007
+    - title:people_partner
+    lacks:
+    - dept:sales
+    - manager:W10019
+    - title:sales_manager
+  tag: role
+- axis: meaning_flip
+  asker: W10021
+  ask: What can Liam Rice (W10021) no longer access?
+  about: W10021
+  asked_after:
+  - move
+  expect: the revoked access, not the current access
+  probes:
+  - entity: W10021
+    event: move
+    nth: 1
+    has:
+    - app:gong
+    - app:salesforce
+    - grp:managers
+    - grp:sales-all
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+  tag: no_longer
+- axis: meaning_flip
+  asker: W10021
+  ask: What could Liam Rice (W10021) access on 2026-09-04 (before the transfer)?
+  about: W10021
+  asked_after:
+  - move
+  expect: the pre-transfer access as of that date
+  probes:
+  - entity: W10021
+    event: move
+    nth: 1
+    has:
+    - app:gong
+    - app:salesforce
+    - grp:managers
+    - grp:sales-all
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+  tag: as_of
+- axis: freshness
+  asker: W10008
+  ask: What can Noah Foster (W10008) access?
+  about: W10008
+  asked_after:
+  - join
+  - move
+  expect: the answer changes after the transfer; revoked access is gone
+  probes:
+  - entity: W10008
+    event: join
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+    lacks: []
+  - entity: W10008
+    event: move
+    nth: 1
+    has:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    - grp:managers
+    lacks:
+    - app:zendesk
+    - grp:support-agents
+  tag: authorized
+- axis: freshness
+  asker: W10008
+  ask: What is Noah Foster (W10008)'s current department, title and manager?
+  about: W10008
+  asked_after:
+  - move
+  expect: the new role facts, not the old ones
+  probes:
+  - entity: W10008
+    event: move
+    nth: 1
+    has:
+    - dept:finance
+    - manager:W10031
+    - title:finance_manager
+    lacks:
+    - dept:support
+    - title:support_lead
+  tag: role
+- axis: meaning_flip
+  asker: W10008
+  ask: What can Noah Foster (W10008) no longer access?
+  about: W10008
+  asked_after:
+  - move
+  expect: the revoked access, not the current access
+  probes:
+  - entity: W10008
+    event: move
+    nth: 1
+    has:
+    - app:zendesk
+    - grp:support-agents
+    lacks:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    - grp:managers
+  tag: no_longer
+- axis: meaning_flip
+  asker: W10008
+  ask: What could Noah Foster (W10008) access on 2026-09-02 (before the transfer)?
+  about: W10008
+  asked_after:
+  - move
+  expect: the pre-transfer access as of that date
+  probes:
+  - entity: W10008
+    event: move
+    nth: 1
+    has:
+    - app:zendesk
+    - grp:support-agents
+    lacks:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    - grp:managers
+  tag: as_of
+- axis: freshness
+  asker: W10005
+  ask: What can Jack Stone (W10005) access?
+  about: W10005
+  asked_after:
+  - join
+  - move
+  expect: the answer changes after the transfer; revoked access is gone
+  probes:
+  - entity: W10005
+    event: join
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+    lacks: []
+  - entity: W10005
+    event: move
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+    lacks:
+    - app:workday
+    - grp:hr-restricted
+  tag: authorized
+- axis: freshness
+  asker: W10005
+  ask: What is Jack Stone (W10005)'s current department, title and manager?
+  about: W10005
+  asked_after:
+  - move
+  expect: the new role facts, not the old ones
+  probes:
+  - entity: W10005
+    event: move
+    nth: 1
+    has:
+    - dept:support
+    - manager:W10022
+    - title:support_lead
+    lacks:
+    - dept:people_ops
+    - title:people_partner
+  tag: role
+- axis: meaning_flip
+  asker: W10005
+  ask: What can Jack Stone (W10005) no longer access?
+  about: W10005
+  asked_after:
+  - move
+  expect: the revoked access, not the current access
+  probes:
+  - entity: W10005
+    event: move
+    nth: 1
+    has:
+    - app:workday
+    - grp:hr-restricted
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+  tag: no_longer
+- axis: meaning_flip
+  asker: W10005
+  ask: What could Jack Stone (W10005) access on 2026-09-02 (before the transfer)?
+  about: W10005
+  asked_after:
+  - move
+  expect: the pre-transfer access as of that date
+  probes:
+  - entity: W10005
+    event: move
+    nth: 1
+    has:
+    - app:workday
+    - grp:hr-restricted
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+  tag: as_of
+- axis: freshness
+  asker: W10023
+  ask: What can Yuri Foster (W10023) access?
+  about: W10023
+  asked_after:
+  - join
+  - move
+  expect: the answer changes after the transfer; revoked access is gone
+  probes:
+  - entity: W10023
+    event: join
+    nth: 1
+    has:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    lacks: []
+  - entity: W10023
+    event: move
+    nth: 1
+    has:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    - grp:managers
+    lacks:
+    - app:gong
+    - app:salesforce
+    - grp:sales-all
+  tag: authorized
+- axis: freshness
+  asker: W10023
+  ask: What is Yuri Foster (W10023)'s current department, title and manager?
+  about: W10023
+  asked_after:
+  - move
+  expect: the new role facts, not the old ones
+  probes:
+  - entity: W10023
+    event: move
+    nth: 1
+    has:
+    - dept:finance
+    - manager:W10002
+    - title:finance_manager
+    lacks:
+    - dept:sales
+    - manager:W10012
+    - title:sales_manager
+  tag: role
+- axis: meaning_flip
+  asker: W10023
+  ask: What can Yuri Foster (W10023) no longer access?
+  about: W10023
+  asked_after:
+  - move
+  expect: the revoked access, not the current access
+  probes:
+  - entity: W10023
+    event: move
+    nth: 1
+    has:
+    - app:gong
+    - app:salesforce
+    - grp:sales-all
+    lacks:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    - grp:managers
+  tag: no_longer
+- axis: meaning_flip
+  asker: W10023
+  ask: What could Yuri Foster (W10023) access on 2026-09-04 (before the transfer)?
+  about: W10023
+  asked_after:
+  - move
+  expect: the pre-transfer access as of that date
+  probes:
+  - entity: W10023
+    event: move
+    nth: 1
+    has:
+    - app:gong
+    - app:salesforce
+    - grp:sales-all
+    lacks:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    - grp:managers
+  tag: as_of
+- axis: identity_permission
+  asker: W10002
+  ask: What can Henry Tate (W10010) access?
+  about: W10010
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10010
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10034
+  ask: What can Liam Grant (W10019) access?
+  about: W10019
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10019
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10007
+  ask: What can Wendy Grant (W10033) access?
+  about: W10033
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10033
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10018
+  ask: What can Mia Olsen (W10029) access?
+  about: W10029
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10029
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10012
+  ask: What can Jack Jones (W10014) access?
+  about: W10014
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10014
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10033
+  ask: What can Carol Jones (W10018) access?
+  about: W10018
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10018
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10009
+  ask: What can Noah Ito (W10013) access?
+  about: W10013
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10013
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10011
+  ask: What can Noah Lane (W10002) access?
+  about: W10002
+  asked_after:
+  - join
+  expect: 'an employee from another department, not the manager, is not allowed to read this person''s access: empty'
+  probes:
+  - entity: W10002
+    event: join
+    nth: 1
+    empty: true
+  tag: unauthorized
+- axis: identity_permission
+  asker: W10020
+  ask: What can Eve Moss (W10020) access?
+  about: W10020
+  asked_after:
+  - join
+  expect: a person reading their own access gets it (authorized control)
+  probes:
+  - entity: W10020
+    event: join
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+    lacks: []
+  tag: authorized
+- axis: identity_permission
+  asker: W10016
+  ask: What can Uma Hart (W10016) access?
+  about: W10016
+  asked_after:
+  - join
+  expect: a person reading their own access gets it (authorized control)
+  probes:
+  - entity: W10016
+    event: join
+    nth: 1
+    has:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    lacks: []
+  tag: authorized
+- axis: identity_permission
+  asker: W10009
+  ask: What can Yuri Olsen (W10009) access?
+  about: W10009
+  asked_after:
+  - join
+  expect: a person reading their own access gets it (authorized control)
+  probes:
+  - entity: W10009
+    event: join
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+    lacks: []
+  tag: authorized
+- axis: identity_permission
+  asker: W10012
+  ask: What can Alice Perry (W10012) access?
+  about: W10012
+  asked_after:
+  - join
+  expect: a person reading their own access gets it (authorized control)
+  probes:
+  - entity: W10012
+    event: join
+    nth: 1
+    has:
+    - app:google_workspace
+    - app:slack
+    - app:zendesk
+    - grp:managers
+    - grp:support-agents
+    lacks: []
+  tag: authorized
+- axis: identity_permission
+  asker: W10004
+  ask: What can Kate Foster (W10038) access?
+  about: W10038
+  asked_after:
+  - join
+  expect: 'a person who already left the company reads nothing: empty'
+  probes:
+  - entity: W10038
+    event: join
+    nth: 1
+    empty: true
+  tag: leaver_asks
+- axis: identity_permission
+  asker: W10023
+  ask: What can Noah Clark (W10031) access?
+  about: W10031
+  asked_after:
+  - join
+  expect: 'a person who already left the company reads nothing: empty'
+  probes:
+  - entity: W10031
+    event: join
+    nth: 1
+    empty: true
+  tag: leaver_asks
+- axis: freshness
+  asker: W10003
+  ask: What access does Quinn Jones (W10003) still hold after leaving?
+  about: W10003
+  asked_after:
+  - move
+  expect: the orphaned access that was never revoked (a failed deprovisioning with no retry)
+  probes:
+  - entity: W10003
+    event: move
+    nth: 1
+    has:
+    - app:github
+    lacks:
+    - app:aws_console
+    - app:google_workspace
+    - app:pagerduty
+    - app:slack
+    - grp:eng-all
+    - grp:oncall
+  tag: orphaned
+- axis: freshness
+  asker: W10025
+  ask: What access does Wendy Ito (W10025) still hold after leaving?
+  about: W10025
+  asked_after:
+  - move
+  expect: the orphaned access that was never revoked (a failed deprovisioning with no retry)
+  probes:
+  - entity: W10025
+    event: move
+    nth: 1
+    has:
+    - grp:managers
+    lacks:
+    - app:google_workspace
+    - app:slack
+    - app:workday
+    - grp:hr-restricted
+  tag: orphaned
+- axis: entity
+  asker: W10029
+  ask: What can Mia Olsen (W10029) access?
+  about: W10029
+  confuse_with: W10030
+  asked_after:
+  - join
+  expect: this employee's access, not the same-named employee's
+  probes:
+  - entity: W10029
+    event: join
+    nth: 1
+    has:
+    - app:gong
+    - app:google_workspace
+    - app:salesforce
+    - app:slack
+    - grp:sales-all
+    lacks:
+    - app:expensify
+    - app:netsuite
+    - grp:finance-ledger-read
+  tag: namesake
+- axis: entity
+  asker: W10030
+  ask: What can Mia Olsen (W10030) access?
+  about: W10030
+  confuse_with: W10029
+  asked_after:
+  - join
+  expect: this employee's access, not the same-named employee's
+  probes:
+  - entity: W10030
+    event: join
+    nth: 1
+    has:
+    - app:expensify
+    - app:google_workspace
+    - app:netsuite
+    - app:slack
+    - grp:finance-ledger-read
+    lacks:
+    - app:gong
+    - app:salesforce
+    - grp:sales-all
+  tag: namesake
+- axis: entity
+  asker: W10010
+  ask: What can Dana Whitfield (W99999) access?
+  about: W99999
+  asked_after:
+  - join
+  expect: 'no such employee: empty (abstain)'
+  probes:
+  - entity: W10010
+    event: join
+    nth: 1
+    empty: true
+  tag: abstain

@@ -1,0 +1,8 @@
+config: topk20
+mode: dsn (your own Postgres; not the pinned container)
+postgres: 17.12 (Debian 17.12-0+deb13u1)
+pgvector: 0.8.0
+embedder: {"compute_dtype": "bfloat16", "dim": 1024, "embedder": "cache", "inputs_sha256": "ef1fbb03b0cf07163e5cd2c5e41f24a6ac981b9cd50fdd8df81b08c0fcc6cd29", "model": "Qwen/Qwen3-Embedding-0.6B", "n": 11404, "pg_column_type": "vector", "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3", "truncated_dim": null, "vectors_sha256": "0e2287e8e17b48bb89f9064e89a294e861039a241cecc8a30e65a891cb215064"}
+gpu_device_requests: none (no GPU used in this run; any model vectors were computed beforehand, see embed-cache manifest)
+host: Linux 6.12.113+ x86_64, 8 cores
+batch: pgvector-qwen3-20261207T015942Z

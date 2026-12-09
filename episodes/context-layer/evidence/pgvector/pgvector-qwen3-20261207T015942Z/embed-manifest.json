@@ -1,0 +1,39 @@
+{
+ "argv_dim": null,
+ "batch_size": 128,
+ "cgroup_memory_peak_bytes": 6443905024,
+ "compute_dtype": "bfloat16",
+ "cuda": "12.6",
+ "device": "NVIDIA GeForce RTX 4080 SUPER",
+ "dim": 1024,
+ "embed_wall_s": 2.4,
+ "inputs_file": "inputs.jsonl",
+ "inputs_sha256": "ef1fbb03b0cf07163e5cd2c5e41f24a6ac981b9cd50fdd8df81b08c0fcc6cd29",
+ "keys_sha256": "b22c83b28b6545ca7f5598f64f69047287e1aef36fa3eb4bbacef9e615d8ba27",
+ "model": "Qwen/Qwen3-Embedding-0.6B",
+ "n": 11404,
+ "n_documents": 10783,
+ "n_queries": 621,
+ "native_dim": 1024,
+ "native_dtype_check": null,
+ "normalize": "L2 (float32, redone after the model)",
+ "padding_side": "left",
+ "peak_gpu_memory": {
+  "max_allocated_bytes": 1378335744,
+  "max_reserved_bytes": 1499463680
+ },
+ "peak_rss_bytes_after_main_pass": 2194665472,
+ "peak_rss_bytes_process": 2194665472,
+ "pooling": "last token",
+ "prompts": {
+  "document": "",
+  "query": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+ },
+ "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+ "sentence_transformers": "6.3.0",
+ "torch": "2.14.1+cu126",
+ "total_wall_s": 5.971,
+ "transformers": "5.26.0",
+ "truncated_dim": null,
+ "vectors_sha256": "0e2287e8e17b48bb89f9064e89a294e861039a241cecc8a30e65a891cb215064"
+}

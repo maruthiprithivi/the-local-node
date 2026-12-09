@@ -1,0 +1,60 @@
+{
+ "after_load": {
+  "index_bytes": 10313728,
+  "live_rows": 41878,
+  "payload_bytes": 13395664,
+  "table_bytes": 14319616,
+  "total_bytes": 24633344
+ },
+ "ask_exec_ms_p50": 0.013,
+ "ask_exec_ms_p95": 0.023,
+ "ask_plan_ms_p50": 0.015,
+ "bulk_load_wall_s": 6.008,
+ "bytes_per_row_payload": 319.9,
+ "bytes_per_row_total": 588.2,
+ "config": "hnsw",
+ "config_label": "pgvector 0.8.0 + HNSW (vector_cosine_ops, m=16, ef_construction=64 defaults, ef_search 40 default) on top of the stock schema",
+ "empty_schema": {
+  "index_bytes": 40960,
+  "live_rows": 0,
+  "payload_bytes": 0,
+  "table_bytes": 8192,
+  "total_bytes": 49152
+ },
+ "final_storage": {
+  "after_vacuum_full": {
+   "index_bytes": 20439040,
+   "live_rows": 41878,
+   "payload_bytes": 13395664,
+   "table_bytes": 13844480,
+   "total_bytes": 34283520
+  },
+  "before_vacuum_full": {
+   "index_bytes": 10313728,
+   "live_rows": 41878,
+   "payload_bytes": 13395664,
+   "table_bytes": 14319616,
+   "total_bytes": 24633344
+  },
+  "config": "hnsw",
+  "config_label": "pgvector 0.8.0 + HNSW (vector_cosine_ops, m=16, ef_construction=64 defaults, ef_search 40 default) on top of the stock schema",
+  "database_bytes": 43005619,
+  "pg_stat": {
+   "autovacuum_count": 0,
+   "n_dead_tup": 0,
+   "n_live_tup": 41878,
+   "n_tup_del": 0,
+   "n_tup_ins": 41878
+  }
+ },
+ "people": 5000,
+ "pg_version": "17.12 (Debian 17.12-0+deb13u1)",
+ "plan_leaf_nodes": {
+  "Index Scan memory_entity": 100
+ },
+ "probes": 100,
+ "recall_min": 1.0,
+ "recall_one_person_k20_mean": 1.0,
+ "rows": 41878,
+ "seed": 7
+}

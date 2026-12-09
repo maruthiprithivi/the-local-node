@@ -1,0 +1,26 @@
+{
+ "by_tag": {
+  "abstain": 1,
+  "authorized": 4,
+  "lookalike_name": 4,
+  "no_longer": 7,
+  "owner_retired": 1,
+  "owner_transfer": 4,
+  "scope_change": 7,
+  "unauthorized": 4
+ },
+ "duplicates": 4,
+ "entities": 35,
+ "events": 53,
+ "final_state_match": "35/35",
+ "probes": 36,
+ "registry_lines": 57,
+ "retired_agent": "A2107",
+ "seed": 17,
+ "sha256": {
+  "registry_audit.jsonl": "2c0bd218774a9a4498629c6c626a49d34d67f1ab6beecb4e75030cd6ee360cd9",
+  "truth.json": "4d1684084ebee60b383ba8e74ef92e2b0adcfb9f5b0c30b9dc9639e95fb8e675",
+  "workload.yaml": "6b79c02f5cd8de575f17e6a6e5884e297a28604ea45fd22b62982221800f5264"
+ },
+ "traps": 32
+}

@@ -1,0 +1,74 @@
+{
+ "after_load": {
+  "index_bytes": 9535488,
+  "live_rows": 126005,
+  "payload_bytes": 524162648,
+  "table_bytes": 707371008,
+  "total_bytes": 716906496
+ },
+ "ask_exec_ms_p50": 0.094,
+ "ask_exec_ms_p95": 0.261,
+ "ask_plan_ms_p50": 0.0305,
+ "bulk_load_wall_s": 18.133,
+ "bytes_per_row_payload": 4159.9,
+ "bytes_per_row_total": 5689.5,
+ "config": "topk20",
+ "config_label": "pgvector 0.8.0 stock schema, but ask() returns the 20 nearest facts instead of 5 (a named change, made only after the daily-use logs proved top-5 cuts answers off)",
+ "embed_prep_s": 1.73,
+ "embedder": {
+  "compute_dtype": "bfloat16",
+  "dim": 1024,
+  "embedder": "cache",
+  "inputs_sha256": "ef1fbb03b0cf07163e5cd2c5e41f24a6ac981b9cd50fdd8df81b08c0fcc6cd29",
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "n": 11404,
+  "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+  "truncated_dim": null,
+  "vectors_sha256": "0e2287e8e17b48bb89f9064e89a294e861039a241cecc8a30e65a891cb215064"
+ },
+ "empty_schema": {
+  "index_bytes": 24576,
+  "live_rows": 0,
+  "payload_bytes": 0,
+  "table_bytes": 8192,
+  "total_bytes": 32768
+ },
+ "final_storage": {
+  "after_vacuum_full": {
+   "index_bytes": 9568256,
+   "live_rows": 126005,
+   "payload_bytes": 524162648,
+   "table_bytes": 706772992,
+   "total_bytes": 716341248
+  },
+  "before_vacuum_full": {
+   "index_bytes": 9535488,
+   "live_rows": 126005,
+   "payload_bytes": 524162648,
+   "table_bytes": 707371008,
+   "total_bytes": 716906496
+  },
+  "config": "topk20",
+  "config_label": "pgvector 0.8.0 stock schema, but ask() returns the 20 nearest facts instead of 5 (a named change, made only after the daily-use logs proved top-5 cuts answers off)",
+  "database_bytes": 724997811,
+  "pg_stat": {
+   "autovacuum_count": 0,
+   "n_dead_tup": 0,
+   "n_live_tup": 126005,
+   "n_tup_del": 0,
+   "n_tup_ins": 126005
+  }
+ },
+ "people": 15000,
+ "pg_column_type": "vector",
+ "pg_version": "17.12 (Debian 17.12-0+deb13u1)",
+ "plan_leaf_nodes": {
+  "Index Scan memory_entity": 100
+ },
+ "probes": 100,
+ "recall_min": 1.0,
+ "recall_one_person_k20_mean": 1.0,
+ "rows": 126005,
+ "seed": 7,
+ "vector_dim": 1024
+}

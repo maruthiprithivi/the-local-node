@@ -1,0 +1,60 @@
+{
+ "after_load": {
+  "index_bytes": 696320,
+  "live_rows": 8468,
+  "payload_bytes": 2708480,
+  "table_bytes": 3309568,
+  "total_bytes": 4005888
+ },
+ "ask_exec_ms_p50": 0.012,
+ "ask_exec_ms_p95": 0.022,
+ "ask_plan_ms_p50": 0.015,
+ "bulk_load_wall_s": 0.164,
+ "bytes_per_row_payload": 319.8,
+ "bytes_per_row_total": 473.1,
+ "config": "stock",
+ "config_label": "pgvector 0.8.0 stock schema: exact scan, btree pkey + unique(entity_id,fact) + entity_id index, no ANN index",
+ "empty_schema": {
+  "index_bytes": 24576,
+  "live_rows": 0,
+  "payload_bytes": 0,
+  "table_bytes": 8192,
+  "total_bytes": 32768
+ },
+ "final_storage": {
+  "after_vacuum_full": {
+   "index_bytes": 696320,
+   "live_rows": 8468,
+   "payload_bytes": 2708480,
+   "table_bytes": 2809856,
+   "total_bytes": 3506176
+  },
+  "before_vacuum_full": {
+   "index_bytes": 696320,
+   "live_rows": 8468,
+   "payload_bytes": 2708480,
+   "table_bytes": 3309568,
+   "total_bytes": 4005888
+  },
+  "config": "stock",
+  "config_label": "pgvector 0.8.0 stock schema: exact scan, btree pkey + unique(entity_id,fact) + entity_id index, no ANN index",
+  "database_bytes": 11728563,
+  "pg_stat": {
+   "autovacuum_count": 0,
+   "n_dead_tup": 0,
+   "n_live_tup": 16936,
+   "n_tup_del": 0,
+   "n_tup_ins": 8468
+  }
+ },
+ "people": 1000,
+ "pg_version": "17.12 (Debian 17.12-0+deb13u1)",
+ "plan_leaf_nodes": {
+  "Index Scan memory_entity": 100
+ },
+ "probes": 100,
+ "recall_min": 1.0,
+ "recall_one_person_k20_mean": 1.0,
+ "rows": 8468,
+ "seed": 7
+}

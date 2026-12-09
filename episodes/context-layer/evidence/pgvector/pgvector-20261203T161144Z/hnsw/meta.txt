@@ -1,0 +1,7 @@
+config: hnsw
+mode: dsn (your own Postgres; not the pinned container)
+postgres: 17.12 (Debian 17.12-0+deb13u1)
+pgvector: 0.8.0
+gpu_device_requests: none (no GPU used)
+host: Linux 6.12.113+ x86_64, 8 cores
+batch: pgvector-20261203T161144Z

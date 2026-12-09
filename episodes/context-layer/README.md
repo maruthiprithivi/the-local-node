@@ -109,8 +109,8 @@ Caveats that go with any number from this baseline:
 - The `entity` trap hands the adapter the entity ID, so it tests ID keyed lookup, not name resolution. A harder
   name resolution variant is a follow up.
 - `tokens_added` is an approximation (regex pieces of the rendered answer), not a model tokenizer.
-- The embeddings are deterministic hashes, not a language model, so ranking is not semantic; with at most five
-  facts per entity every fact is returned. This baseline measures the access control and lifecycle behaviour of a
+- By default the embeddings are deterministic hashes, not a language model, so ranking is not semantic; with at most five
+  facts per entity every fact is returned. A real embedding model can be swapped in (`CTXLAYER_EMBEDDER=cache`, see `tools/EMBED_CHECKLIST.md`). This baseline measures the access control and lifecycle behaviour of a
   plain vector store, not retrieval quality.
 - Durability across a crash and the pgvector crash case are not measured here.
 

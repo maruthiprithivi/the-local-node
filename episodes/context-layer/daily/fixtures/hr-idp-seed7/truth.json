@@ -1,0 +1,1803 @@
+{
+ "W10001": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "title:finance_manager"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "finance manager",
+   "ts": "2026-09-01T14:11:40Z",
+   "worker_id": "W10001"
+  }
+ ],
+ "W10002": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10001",
+    "title:finance_manager"
+   ],
+   "lacks": [],
+   "manager": "W10001",
+   "title": "finance manager",
+   "ts": "2026-09-01T17:51:55Z",
+   "worker_id": "W10002"
+  },
+  {
+   "dept": "finance",
+   "event": "termination",
+   "has": [],
+   "lacks": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10001",
+    "title:finance_manager"
+   ],
+   "manager": "W10001",
+   "title": "finance manager",
+   "ts": "2026-11-19T18:13:13Z",
+   "worker_id": "W10002"
+  }
+ ],
+ "W10003": [
+  {
+   "dept": "engineering",
+   "event": "hire",
+   "has": [
+    "app:aws_console",
+    "app:github",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:platform_engineer"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "platform engineer",
+   "ts": "2026-09-01T19:20:54Z",
+   "worker_id": "W10003"
+  },
+  {
+   "dept": "engineering",
+   "event": "contract_end",
+   "has": [
+    "app:github"
+   ],
+   "lacks": [
+    "app:aws_console",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:platform_engineer"
+   ],
+   "manager": "",
+   "title": "platform engineer",
+   "ts": "2026-10-11T18:00:51Z",
+   "worker_id": "W10003"
+  }
+ ],
+ "W10004": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "manager:W10008",
+    "title:support_lead"
+   ],
+   "lacks": [],
+   "manager": "W10008",
+   "title": "support lead",
+   "ts": "2026-09-02T16:16:21Z",
+   "worker_id": "W10004"
+  },
+  {
+   "dept": "support",
+   "event": "job_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10012",
+    "title:support_agent"
+   ],
+   "lacks": [
+    "grp:managers",
+    "manager:W10008",
+    "title:support_lead"
+   ],
+   "manager": "W10012",
+   "title": "support agent",
+   "ts": "2026-09-12T13:08:38Z",
+   "worker_id": "W10004"
+  },
+  {
+   "dept": "support",
+   "event": "termination",
+   "has": [],
+   "lacks": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10012",
+    "title:support_agent"
+   ],
+   "manager": "W10012",
+   "title": "support agent",
+   "ts": "2026-09-20T16:50:19Z",
+   "worker_id": "W10004"
+  }
+ ],
+ "W10005": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "title:people_partner"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "people partner",
+   "ts": "2026-09-01T17:15:48Z",
+   "worker_id": "W10005"
+  },
+  {
+   "dept": "support",
+   "event": "transfer",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "manager:W10022",
+    "title:support_lead"
+   ],
+   "lacks": [
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "title:people_partner"
+   ],
+   "manager": "W10022",
+   "title": "support lead",
+   "ts": "2026-11-28T14:24:20Z",
+   "worker_id": "W10005"
+  }
+ ],
+ "W10006": [
+  {
+   "dept": "engineering",
+   "event": "hire",
+   "has": [
+    "app:aws_console",
+    "app:github",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:staff_engineer"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "staff engineer",
+   "ts": "2026-09-04T15:46:49Z",
+   "worker_id": "W10006"
+  }
+ ],
+ "W10007": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10014",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "W10014",
+   "title": "people ops lead",
+   "ts": "2026-09-04T16:10:58Z",
+   "worker_id": "W10007"
+  },
+  {
+   "dept": "people_ops",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10010",
+    "title:people_ops_lead"
+   ],
+   "lacks": [
+    "manager:W10014"
+   ],
+   "manager": "W10010",
+   "title": "people ops lead",
+   "ts": "2026-11-27T17:37:31Z",
+   "worker_id": "W10007"
+  }
+ ],
+ "W10008": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "title:support_lead"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "support lead",
+   "ts": "2026-09-01T18:04:06Z",
+   "worker_id": "W10008"
+  },
+  {
+   "dept": "finance",
+   "event": "transfer",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10031",
+    "title:finance_manager"
+   ],
+   "lacks": [
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "title:support_lead"
+   ],
+   "manager": "W10031",
+   "title": "finance manager",
+   "ts": "2026-10-26T16:26:43Z",
+   "worker_id": "W10008"
+  }
+ ],
+ "W10009": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "manager:W10014",
+    "title:people_partner"
+   ],
+   "lacks": [],
+   "manager": "W10014",
+   "title": "people partner",
+   "ts": "2026-09-04T19:03:43Z",
+   "worker_id": "W10009"
+  },
+  {
+   "dept": "people_ops",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "manager:W10007",
+    "title:people_partner"
+   ],
+   "lacks": [
+    "manager:W10014"
+   ],
+   "manager": "W10007",
+   "title": "people partner",
+   "ts": "2026-11-27T15:17:18Z",
+   "worker_id": "W10009"
+  }
+ ],
+ "W10010": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10007",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "W10007",
+   "title": "people ops lead",
+   "ts": "2026-09-04T16:42:50Z",
+   "worker_id": "W10010"
+  }
+ ],
+ "W10011": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10008",
+    "title:support_agent"
+   ],
+   "lacks": [],
+   "manager": "W10008",
+   "title": "support agent",
+   "ts": "2026-09-01T16:04:06Z",
+   "worker_id": "W10011"
+  },
+  {
+   "dept": "support",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10020",
+    "title:support_agent"
+   ],
+   "lacks": [
+    "manager:W10008"
+   ],
+   "manager": "W10020",
+   "title": "support agent",
+   "ts": "2026-10-27T17:09:01Z",
+   "worker_id": "W10011"
+  }
+ ],
+ "W10012": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "manager:W10008",
+    "title:support_lead"
+   ],
+   "lacks": [],
+   "manager": "W10008",
+   "title": "support lead",
+   "ts": "2026-09-02T18:16:21Z",
+   "worker_id": "W10012"
+  },
+  {
+   "dept": "sales",
+   "event": "transfer",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:managers",
+    "grp:sales-all",
+    "manager:W10019",
+    "title:sales_manager"
+   ],
+   "lacks": [
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10008",
+    "title:support_lead"
+   ],
+   "manager": "W10019",
+   "title": "sales manager",
+   "ts": "2026-10-10T14:50:22Z",
+   "worker_id": "W10012"
+  },
+  {
+   "dept": "sales",
+   "event": "manager_change",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:managers",
+    "grp:sales-all",
+    "manager:W10013",
+    "title:sales_manager"
+   ],
+   "lacks": [
+    "manager:W10019"
+   ],
+   "manager": "W10013",
+   "title": "sales manager",
+   "ts": "2026-11-24T17:03:57Z",
+   "worker_id": "W10012"
+  }
+ ],
+ "W10013": [
+  {
+   "dept": "sales",
+   "event": "hire",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:sales-all",
+    "title:account_executive"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "account executive",
+   "ts": "2026-09-02T17:55:50Z",
+   "worker_id": "W10013"
+  },
+  {
+   "dept": "sales",
+   "event": "job_change",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:managers",
+    "grp:sales-all",
+    "manager:W10012",
+    "title:sales_manager"
+   ],
+   "lacks": [
+    "title:account_executive"
+   ],
+   "manager": "W10012",
+   "title": "sales manager",
+   "ts": "2026-10-30T10:19:58Z",
+   "worker_id": "W10013"
+  }
+ ],
+ "W10014": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10018",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "W10018",
+   "title": "people ops lead",
+   "ts": "2026-09-03T18:45:36Z",
+   "worker_id": "W10014"
+  },
+  {
+   "dept": "people_ops",
+   "event": "job_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "manager:W10010",
+    "title:people_partner"
+   ],
+   "lacks": [
+    "grp:managers",
+    "manager:W10018",
+    "title:people_ops_lead"
+   ],
+   "manager": "W10010",
+   "title": "people partner",
+   "ts": "2026-11-26T09:41:23Z",
+   "worker_id": "W10014"
+  }
+ ],
+ "W10015": [
+  {
+   "dept": "engineering",
+   "event": "hire",
+   "has": [
+    "app:aws_console",
+    "app:github",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:staff_engineer"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "staff engineer",
+   "ts": "2026-09-01T18:12:19Z",
+   "worker_id": "W10015"
+  },
+  {
+   "dept": "engineering",
+   "event": "job_change",
+   "has": [
+    "app:aws_console",
+    "app:github",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:platform_engineer"
+   ],
+   "lacks": [
+    "title:staff_engineer"
+   ],
+   "manager": "",
+   "title": "platform engineer",
+   "ts": "2026-09-23T14:54:36Z",
+   "worker_id": "W10015"
+  }
+ ],
+ "W10016": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10002",
+    "title:finance_analyst"
+   ],
+   "lacks": [],
+   "manager": "W10002",
+   "title": "finance analyst",
+   "ts": "2026-09-03T16:18:58Z",
+   "worker_id": "W10016"
+  },
+  {
+   "dept": "finance",
+   "event": "manager_change",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10033",
+    "title:finance_analyst"
+   ],
+   "lacks": [
+    "manager:W10002"
+   ],
+   "manager": "W10033",
+   "title": "finance analyst",
+   "ts": "2026-11-20T11:35:43Z",
+   "worker_id": "W10016"
+  }
+ ],
+ "W10017": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "people ops lead",
+   "ts": "2026-09-01T17:05:18Z",
+   "worker_id": "W10017"
+  }
+ ],
+ "W10018": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10017",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "W10017",
+   "title": "people ops lead",
+   "ts": "2026-09-01T16:40:43Z",
+   "worker_id": "W10018"
+  }
+ ],
+ "W10019": [
+  {
+   "dept": "sales",
+   "event": "hire",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:managers",
+    "grp:sales-all",
+    "title:sales_manager"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "sales manager",
+   "ts": "2026-09-02T17:21:37Z",
+   "worker_id": "W10019"
+  },
+  {
+   "dept": "sales",
+   "event": "job_change",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:sales-all",
+    "manager:W10013",
+    "title:account_executive"
+   ],
+   "lacks": [
+    "grp:managers",
+    "title:sales_manager"
+   ],
+   "manager": "W10013",
+   "title": "account executive",
+   "ts": "2026-11-23T17:09:09Z",
+   "worker_id": "W10019"
+  }
+ ],
+ "W10020": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "manager:W10012",
+    "title:support_lead"
+   ],
+   "lacks": [],
+   "manager": "W10012",
+   "title": "support lead",
+   "ts": "2026-09-02T15:54:21Z",
+   "worker_id": "W10020"
+  },
+  {
+   "dept": "support",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "manager:W10008",
+    "title:support_lead"
+   ],
+   "lacks": [
+    "manager:W10012"
+   ],
+   "manager": "W10008",
+   "title": "support lead",
+   "ts": "2026-10-11T09:46:24Z",
+   "worker_id": "W10020"
+  },
+  {
+   "dept": "support",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "title:support_lead"
+   ],
+   "lacks": [
+    "manager:W10008"
+   ],
+   "manager": "",
+   "title": "support lead",
+   "ts": "2026-10-27T10:58:02Z",
+   "worker_id": "W10020"
+  }
+ ],
+ "W10021": [
+  {
+   "dept": "sales",
+   "event": "hire",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:managers",
+    "grp:sales-all",
+    "manager:W10019",
+    "title:sales_manager"
+   ],
+   "lacks": [],
+   "manager": "W10019",
+   "title": "sales manager",
+   "ts": "2026-09-03T16:31:52Z",
+   "worker_id": "W10021"
+  },
+  {
+   "dept": "people_ops",
+   "event": "transfer",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "manager:W10007",
+    "title:people_partner"
+   ],
+   "lacks": [
+    "app:gong",
+    "app:salesforce",
+    "dept:sales",
+    "grp:managers",
+    "grp:sales-all",
+    "manager:W10019",
+    "title:sales_manager"
+   ],
+   "manager": "W10007",
+   "title": "people partner",
+   "ts": "2026-09-13T17:44:07Z",
+   "worker_id": "W10021"
+  }
+ ],
+ "W10022": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10007",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "W10007",
+   "title": "people ops lead",
+   "ts": "2026-09-04T14:36:26Z",
+   "worker_id": "W10022"
+  },
+  {
+   "dept": "support",
+   "event": "transfer",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "manager:W10020",
+    "title:support_lead"
+   ],
+   "lacks": [
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "manager:W10007",
+    "title:people_ops_lead"
+   ],
+   "manager": "W10020",
+   "title": "support lead",
+   "ts": "2026-11-03T17:02:39Z",
+   "worker_id": "W10022"
+  },
+  {
+   "dept": "support",
+   "event": "job_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10038",
+    "title:support_agent"
+   ],
+   "lacks": [
+    "grp:managers",
+    "manager:W10020",
+    "title:support_lead"
+   ],
+   "manager": "W10038",
+   "title": "support agent",
+   "ts": "2026-11-30T10:11:04Z",
+   "worker_id": "W10022"
+  }
+ ],
+ "W10023": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10001",
+    "title:finance_analyst"
+   ],
+   "lacks": [],
+   "manager": "W10001",
+   "title": "finance analyst",
+   "ts": "2026-09-03T16:26:07Z",
+   "worker_id": "W10023"
+  },
+  {
+   "dept": "finance",
+   "event": "termination",
+   "has": [],
+   "lacks": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10001",
+    "title:finance_analyst"
+   ],
+   "manager": "W10001",
+   "title": "finance analyst",
+   "ts": "2026-09-29T16:21:21Z",
+   "worker_id": "W10023"
+  },
+  {
+   "dept": "sales",
+   "event": "rehire",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:managers",
+    "grp:sales-all",
+    "manager:W10012",
+    "title:sales_manager"
+   ],
+   "lacks": [],
+   "manager": "W10012",
+   "title": "sales manager",
+   "ts": "2026-10-14T16:58:20Z",
+   "worker_id": "W10023"
+  },
+  {
+   "dept": "finance",
+   "event": "transfer",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10002",
+    "title:finance_manager"
+   ],
+   "lacks": [
+    "app:gong",
+    "app:salesforce",
+    "dept:sales",
+    "grp:sales-all",
+    "manager:W10012",
+    "title:sales_manager"
+   ],
+   "manager": "W10002",
+   "title": "finance manager",
+   "ts": "2026-10-26T13:55:37Z",
+   "worker_id": "W10023"
+  },
+  {
+   "dept": "finance",
+   "event": "manager_change",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10030",
+    "title:finance_manager"
+   ],
+   "lacks": [
+    "manager:W10002"
+   ],
+   "manager": "W10030",
+   "title": "finance manager",
+   "ts": "2026-11-21T11:29:28Z",
+   "worker_id": "W10023"
+  }
+ ],
+ "W10024": [
+  {
+   "dept": "engineering",
+   "event": "hire",
+   "has": [
+    "app:aws_console",
+    "app:github",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:staff_engineer"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "staff engineer",
+   "ts": "2026-09-04T13:46:34Z",
+   "worker_id": "W10024"
+  }
+ ],
+ "W10025": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10014",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "W10014",
+   "title": "people ops lead",
+   "ts": "2026-09-26T16:39:44Z",
+   "worker_id": "W10025"
+  },
+  {
+   "dept": "people_ops",
+   "event": "contract_end",
+   "has": [
+    "grp:managers"
+   ],
+   "lacks": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "manager:W10014",
+    "title:people_ops_lead"
+   ],
+   "manager": "W10014",
+   "title": "people ops lead",
+   "ts": "2026-10-28T16:50:47Z",
+   "worker_id": "W10025"
+  }
+ ],
+ "W10026": [
+  {
+   "dept": "sales",
+   "event": "hire",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:sales-all",
+    "manager:W10019",
+    "title:account_executive"
+   ],
+   "lacks": [],
+   "manager": "W10019",
+   "title": "account executive",
+   "ts": "2026-10-28T17:01:33Z",
+   "worker_id": "W10026"
+  },
+  {
+   "dept": "sales",
+   "event": "manager_change",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:sales-all",
+    "manager:W10013",
+    "title:account_executive"
+   ],
+   "lacks": [
+    "manager:W10019"
+   ],
+   "manager": "W10013",
+   "title": "account executive",
+   "ts": "2026-11-24T15:32:07Z",
+   "worker_id": "W10026"
+  }
+ ],
+ "W10027": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10012",
+    "title:support_agent"
+   ],
+   "lacks": [],
+   "manager": "W10012",
+   "title": "support agent",
+   "ts": "2026-10-01T18:15:28Z",
+   "worker_id": "W10027"
+  },
+  {
+   "dept": "support",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10008",
+    "title:support_agent"
+   ],
+   "lacks": [
+    "manager:W10012"
+   ],
+   "manager": "W10008",
+   "title": "support agent",
+   "ts": "2026-10-11T14:34:12Z",
+   "worker_id": "W10027"
+  },
+  {
+   "dept": "support",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10020",
+    "title:support_agent"
+   ],
+   "lacks": [
+    "manager:W10008"
+   ],
+   "manager": "W10020",
+   "title": "support agent",
+   "ts": "2026-10-27T10:55:36Z",
+   "worker_id": "W10027"
+  },
+  {
+   "dept": "support",
+   "event": "contract_end",
+   "has": [],
+   "lacks": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10020",
+    "title:support_agent"
+   ],
+   "manager": "W10020",
+   "title": "support agent",
+   "ts": "2026-11-12T16:20:53Z",
+   "worker_id": "W10027"
+  }
+ ],
+ "W10028": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10020",
+    "title:support_agent"
+   ],
+   "lacks": [],
+   "manager": "W10020",
+   "title": "support agent",
+   "ts": "2026-10-06T17:58:04Z",
+   "worker_id": "W10028"
+  },
+  {
+   "dept": "support",
+   "event": "termination",
+   "has": [
+    "grp:support-agents"
+   ],
+   "lacks": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "manager:W10020",
+    "title:support_agent"
+   ],
+   "manager": "W10020",
+   "title": "support agent",
+   "ts": "2026-11-12T16:50:50Z",
+   "worker_id": "W10028"
+  },
+  {
+   "dept": "support",
+   "event": "retry_revoke",
+   "has": [],
+   "lacks": [
+    "grp:support-agents"
+   ],
+   "manager": "W10020",
+   "title": "support agent",
+   "ts": "2026-11-14T09:02:54Z",
+   "worker_id": "W10028"
+  }
+ ],
+ "W10029": [
+  {
+   "dept": "sales",
+   "event": "hire",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:sales-all",
+    "manager:W10019",
+    "title:account_executive"
+   ],
+   "lacks": [],
+   "manager": "W10019",
+   "title": "account executive",
+   "ts": "2026-09-28T18:16:17Z",
+   "worker_id": "W10029"
+  },
+  {
+   "dept": "sales",
+   "event": "termination",
+   "has": [],
+   "lacks": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:sales-all",
+    "manager:W10019",
+    "title:account_executive"
+   ],
+   "manager": "W10019",
+   "title": "account executive",
+   "ts": "2026-11-14T14:19:00Z",
+   "worker_id": "W10029"
+  }
+ ],
+ "W10030": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10002",
+    "title:finance_analyst"
+   ],
+   "lacks": [],
+   "manager": "W10002",
+   "title": "finance analyst",
+   "ts": "2026-09-28T17:56:07Z",
+   "worker_id": "W10030"
+  },
+  {
+   "dept": "finance",
+   "event": "job_change",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10023",
+    "title:finance_manager"
+   ],
+   "lacks": [
+    "manager:W10002",
+    "title:finance_analyst"
+   ],
+   "manager": "W10023",
+   "title": "finance manager",
+   "ts": "2026-11-09T15:22:44Z",
+   "worker_id": "W10030"
+  }
+ ],
+ "W10031": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10035",
+    "title:finance_manager"
+   ],
+   "lacks": [],
+   "manager": "W10035",
+   "title": "finance manager",
+   "ts": "2026-10-04T18:13:11Z",
+   "worker_id": "W10031"
+  },
+  {
+   "dept": "finance",
+   "event": "manager_change",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10001",
+    "title:finance_manager"
+   ],
+   "lacks": [
+    "manager:W10035"
+   ],
+   "manager": "W10001",
+   "title": "finance manager",
+   "ts": "2026-10-15T15:23:54Z",
+   "worker_id": "W10031"
+  }
+ ],
+ "W10032": [
+  {
+   "dept": "sales",
+   "event": "hire",
+   "has": [
+    "app:gong",
+    "app:google_workspace",
+    "app:salesforce",
+    "app:slack",
+    "dept:sales",
+    "grp:sales-all",
+    "manager:W10012",
+    "title:account_executive"
+   ],
+   "lacks": [],
+   "manager": "W10012",
+   "title": "account executive",
+   "ts": "2026-11-01T18:13:13Z",
+   "worker_id": "W10032"
+  }
+ ],
+ "W10033": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10002",
+    "title:finance_analyst"
+   ],
+   "lacks": [],
+   "manager": "W10002",
+   "title": "finance analyst",
+   "ts": "2026-10-19T15:11:09Z",
+   "worker_id": "W10033"
+  },
+  {
+   "dept": "finance",
+   "event": "job_change",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10008",
+    "title:finance_manager"
+   ],
+   "lacks": [
+    "manager:W10002",
+    "title:finance_analyst"
+   ],
+   "manager": "W10008",
+   "title": "finance manager",
+   "ts": "2026-11-16T17:59:32Z",
+   "worker_id": "W10033"
+  }
+ ],
+ "W10034": [
+  {
+   "dept": "engineering",
+   "event": "hire",
+   "has": [
+    "app:aws_console",
+    "app:github",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:platform_engineer"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "platform engineer",
+   "ts": "2026-09-06T19:47:21Z",
+   "worker_id": "W10034"
+  }
+ ],
+ "W10035": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10002",
+    "title:finance_manager"
+   ],
+   "lacks": [],
+   "manager": "W10002",
+   "title": "finance manager",
+   "ts": "2026-09-13T18:18:20Z",
+   "worker_id": "W10035"
+  },
+  {
+   "dept": "finance",
+   "event": "contract_end",
+   "has": [],
+   "lacks": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10002",
+    "title:finance_manager"
+   ],
+   "manager": "W10002",
+   "title": "finance manager",
+   "ts": "2026-10-14T17:20:34Z",
+   "worker_id": "W10035"
+  }
+ ],
+ "W10036": [
+  {
+   "dept": "people_ops",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10017",
+    "title:people_ops_lead"
+   ],
+   "lacks": [],
+   "manager": "W10017",
+   "title": "people ops lead",
+   "ts": "2026-10-03T18:19:25Z",
+   "worker_id": "W10036"
+  },
+  {
+   "dept": "people_ops",
+   "event": "job_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "manager:W10014",
+    "title:people_partner"
+   ],
+   "lacks": [
+    "grp:managers",
+    "manager:W10017",
+    "title:people_ops_lead"
+   ],
+   "manager": "W10014",
+   "title": "people partner",
+   "ts": "2026-10-16T10:14:08Z",
+   "worker_id": "W10036"
+  },
+  {
+   "dept": "people_ops",
+   "event": "job_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10014",
+    "title:people_ops_lead"
+   ],
+   "lacks": [
+    "title:people_partner"
+   ],
+   "manager": "W10014",
+   "title": "people ops lead",
+   "ts": "2026-11-07T15:23:49Z",
+   "worker_id": "W10036"
+  },
+  {
+   "dept": "people_ops",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10018",
+    "title:people_ops_lead"
+   ],
+   "lacks": [
+    "manager:W10014"
+   ],
+   "manager": "W10018",
+   "title": "people ops lead",
+   "ts": "2026-11-26T17:38:17Z",
+   "worker_id": "W10036"
+  }
+ ],
+ "W10037": [
+  {
+   "dept": "engineering",
+   "event": "hire",
+   "has": [
+    "app:aws_console",
+    "app:github",
+    "app:google_workspace",
+    "app:pagerduty",
+    "app:slack",
+    "dept:engineering",
+    "grp:eng-all",
+    "grp:oncall",
+    "title:platform_engineer"
+   ],
+   "lacks": [],
+   "manager": "",
+   "title": "platform engineer",
+   "ts": "2026-09-10T19:16:43Z",
+   "worker_id": "W10037"
+  }
+ ],
+ "W10038": [
+  {
+   "dept": "support",
+   "event": "hire",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10008",
+    "title:support_agent"
+   ],
+   "lacks": [],
+   "manager": "W10008",
+   "title": "support agent",
+   "ts": "2026-10-09T17:03:32Z",
+   "worker_id": "W10038"
+  },
+  {
+   "dept": "support",
+   "event": "manager_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:support-agents",
+    "manager:W10020",
+    "title:support_agent"
+   ],
+   "lacks": [
+    "manager:W10008"
+   ],
+   "manager": "W10020",
+   "title": "support agent",
+   "ts": "2026-10-27T14:19:38Z",
+   "worker_id": "W10038"
+  },
+  {
+   "dept": "support",
+   "event": "job_change",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:zendesk",
+    "dept:support",
+    "grp:managers",
+    "grp:support-agents",
+    "manager:W10022",
+    "title:support_lead"
+   ],
+   "lacks": [
+    "manager:W10020",
+    "title:support_agent"
+   ],
+   "manager": "W10022",
+   "title": "support lead",
+   "ts": "2026-11-24T13:21:40Z",
+   "worker_id": "W10038"
+  }
+ ],
+ "W10039": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10035",
+    "title:finance_analyst"
+   ],
+   "lacks": [],
+   "manager": "W10035",
+   "title": "finance analyst",
+   "ts": "2026-10-04T17:46:28Z",
+   "worker_id": "W10039"
+  },
+  {
+   "dept": "finance",
+   "event": "manager_change",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10031",
+    "title:finance_analyst"
+   ],
+   "lacks": [
+    "manager:W10035"
+   ],
+   "manager": "W10031",
+   "title": "finance analyst",
+   "ts": "2026-10-15T12:38:11Z",
+   "worker_id": "W10039"
+  },
+  {
+   "dept": "people_ops",
+   "event": "transfer",
+   "has": [
+    "app:google_workspace",
+    "app:slack",
+    "app:workday",
+    "dept:people_ops",
+    "grp:hr-restricted",
+    "grp:managers",
+    "manager:W10036",
+    "title:people_ops_lead"
+   ],
+   "lacks": [
+    "app:expensify",
+    "app:netsuite",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "manager:W10031",
+    "title:finance_analyst"
+   ],
+   "manager": "W10036",
+   "title": "people ops lead",
+   "ts": "2026-11-10T16:55:37Z",
+   "worker_id": "W10039"
+  }
+ ],
+ "W10040": [
+  {
+   "dept": "finance",
+   "event": "hire",
+   "has": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10001",
+    "title:finance_manager"
+   ],
+   "lacks": [],
+   "manager": "W10001",
+   "title": "finance manager",
+   "ts": "2026-10-25T18:56:15Z",
+   "worker_id": "W10040"
+  },
+  {
+   "dept": "finance",
+   "event": "termination",
+   "has": [],
+   "lacks": [
+    "app:expensify",
+    "app:google_workspace",
+    "app:netsuite",
+    "app:slack",
+    "dept:finance",
+    "grp:finance-ledger-read",
+    "grp:managers",
+    "manager:W10001",
+    "title:finance_manager"
+   ],
+   "manager": "W10001",
+   "title": "finance manager",
+   "ts": "2026-11-13T17:27:37Z",
+   "worker_id": "W10040"
+  }
+ ]
+}

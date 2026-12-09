@@ -1,14 +1,17 @@
 # pgvector JML evidence (people, then agents / MCP servers / skills)
 
-Everything here is synthetic data from a real run against pgvector/pgvector:0.8.0-pg17 (pg 17.6, extension 0.8.0, arm64)
-in an isolated, loopback-only container with a random throwaway password, torn down after each batch.
+The Nov 14 batches are synthetic data from a real run against pgvector/pgvector:0.8.0-pg17 (pg 17.6, extension 0.8.0, arm64)
+in an isolated, loopback-only container with a random throwaway password, torn down after each batch. The 4 Dec re-audit batch
+pgvector-20261203T161144Z ran on a local Postgres 17.12 install with pgvector 0.8.0 and no container; see `REAUDIT-20261129.md`. The 7 Dec batch pgvector-qwen3-20261207T015942Z reran the same workload with a real embedding model and is compared with the 3 Dec batch in `REAUDIT-QWEN-20261207.md`.
 
 | batch | dev commit | what | runs |
 |---|---|---|---|
 | pgvector-20261114T002325Z | 7336bf5 | baseline: people traps (10 probes) plus agent/MCP rows already in the workload | 5 |
 | pgvector-20261114T022701Z | 48f2851 | full workload with 13 added non human trap asks, results split per subject kind | 5 |
+| pgvector-20261203T161144Z | see `REAUDIT-20261129.md` | re-audit: storage and cost, HR/IdP and pseudonymised fleet daily use, configs stock / topk20 / hnsw, 54 jobs, Postgres 17.12 + pgvector 0.8.0 (no container) on a single test host | 5 + 5 + 5 per config |
+| pgvector-qwen3-20261207T015942Z | see `REAUDIT-QWEN-20261207.md` | same workload and configs as the 3 Dec batch with a real embedder (Qwen/Qwen3-Embedding-0.6B, 1024 dims, bfloat16, vectors computed once and read from the embed cache), Postgres 17.12 + pgvector 0.8.0, 54 jobs | 5 + 5 + 5 per config |
 
-One command (from episodes/context-layer): `REMOTE=<ssh alias of a Docker host> N=5 ./tools/repro_pgvector.sh` (empty REMOTE = local Docker).
+See `REAUDIT-20261129.md` for results and "Gaps and how each was addressed". One command for the Nov 14 workload (from episodes/context-layer): `N=5 ./tools/repro_pgvector.sh` (local Docker; `REMOTE=<ssh alias>` runs the database on another Docker host). Rerun the 29 Nov batch on your own machine with `tools/repro_pgvector_batch.sh` (default: a throwaway Docker container per config; or `MODE=dsn` with your own Postgres + pgvector). See the header of that script for options.
 Raw per-run JSONL, CSVs (trap_probes, trap_axes, trap_axes_by_kind, readbacks, readbacks_by_kind, latency_ms) and charts sit in each batch folder.
 
 ## Results of the pgvector-20261114T022701Z batch (5 runs, all-run totals)

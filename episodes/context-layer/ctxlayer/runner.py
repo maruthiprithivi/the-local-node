@@ -47,6 +47,7 @@ def run(wl, backend, entity_filter=None, out="runs", run_id=None):
     run_id = run_id or new_run_id(backend.name, wl.seed)
     out = Path(out); out.mkdir(parents=True, exist_ok=True)
     path = out / f"{run_id}.jsonl"
+    run_t0, run_cpu0 = time.perf_counter(), time.process_time()
     with path.open("w") as f:
         for i, s in enumerate(steps, 1):
             rec = {"run_id": run_id, "backend": backend.name, "step": i, "action": s.action, "person": s.person, "text": s.text}
@@ -54,12 +55,20 @@ def run(wl, backend, entity_filter=None, out="runs", run_id=None):
             if s.action == "setup" and i == 1:
                 a.setup()
                 rec["setup_s"] = time.perf_counter() - t0
+                if hasattr(a, "measure"):
+                    rec["storage"] = a.measure()
             elif s.action == "write":
                 a.write(s.person, s.facts); rec["write_s"] = time.perf_counter() - t0
+                if hasattr(a, "measure"):
+                    rec["storage"] = a.measure()
             elif s.action == "revoke":
                 a.revoke(s.person, s.facts); rec["write_s"] = time.perf_counter() - t0
+                if hasattr(a, "measure"):
+                    rec["storage"] = a.measure()
             elif s.action == "forget":
                 a.forget(s.person); rec["write_s"] = time.perf_counter() - t0
+                if hasattr(a, "measure"):
+                    rec["storage"] = a.measure()
             elif s.action == "read_back":
                 got = set(a.read_back(s.person)); rec["read_s"] = time.perf_counter() - t0
                 rec["got"] = sorted(got)
@@ -69,14 +78,18 @@ def run(wl, backend, entity_filter=None, out="runs", run_id=None):
             elif s.action == "trap":
                 t, pr = s.trap, s.probe
                 ans = a.ask(t.asker, t.ask, t.about); rec["ask_s"] = time.perf_counter() - t0
-                rec.update(axis=t.axis, asker=t.asker, about=t.about, ask=t.ask, probe=pr,
+                rec.update(axis=t.axis, asker=t.asker, about=t.about, ask=t.ask, probe=pr, tag=t.tag,
                            answer=sorted(ans), tokens_added=approx_tokens(ans))
                 if pr is not None:
                     rec.update(score_probe(pr, ans)); rec["scored"] = True
                 else:
                     rec["scored"] = False
             elif s.action == "teardown":
+                if hasattr(a, "final_storage"):
+                    rec["storage_final"] = a.final_storage()
                 a.teardown()
+                rec["run_wall_s"] = time.perf_counter() - run_t0
+                rec["client_cpu_s"] = time.process_time() - run_cpu0
             f.write(json.dumps(rec) + "\n")
     print(f"wrote {path}")
     return path

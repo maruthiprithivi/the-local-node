@@ -49,7 +49,9 @@ def build(workload, backend, entity_filter=None):
         sec, eid, held = _section(ent), ent.id, []
         def rb(text, has, lacks):
             steps.append(Step(sec, "read_back", f"read back {eid}, expect {text}", eid, expect_has=has, expect_lacks=lacks))
+        seen_kind = {}
         for e in ent.events:
+            seen_kind[e.kind] = seen_kind.get(e.kind, 0) + 1
             if e.kind in ("join", "add"):
                 what = f"join {e.department}" if e.kind == "join" else "add"
                 steps.append(Step(sec, "write", f"{what}: write {_j(e.grant)}", eid, e.grant))
@@ -74,6 +76,8 @@ def build(workload, backend, entity_filter=None):
                 held = []
                 rb(e.answer or "no access", [], e.expect_lacks)
             for t, pr in probes_at.get((ent.id, e.kind), []):
+                if pr.get("nth", seen_kind[e.kind]) != seen_kind[e.kind]:
+                    continue   # optional "nth": this probe belongs to the nth event of that kind only (default: every one)
                 steps.append(Step("traps, each scored pass or fail on its own", "trap",
                                   f"{t.axis:<21}{t.about}  after {ent.id} {e.kind}: {DESCRIPTIONS[TrapAxis(t.axis)]}", t.about, trap=t, probe=pr))
     for t in workload.traps:   # with a filter, keep traps that ask about, come from, or could be confused with it

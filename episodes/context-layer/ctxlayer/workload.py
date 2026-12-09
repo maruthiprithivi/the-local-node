@@ -56,6 +56,7 @@ class Trap:
     expect: str
     confuse_with: str | None = None   # entity trap: the near namesake the answer must not leak
     probes: list = field(default_factory=list)  # asks at a point in the timeline, with ground truth
+    tag: str = ""                     # optional label for reports: authorized, unauthorized, abstain, as_of, orphaned, namesake
 
 
 @dataclass

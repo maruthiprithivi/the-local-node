@@ -1,0 +1,610 @@
+[
+ {
+  "has": [
+   "role:fleet_owner"
+  ],
+  "id": "H0001",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-01T12:24:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:microblog_read",
+   "tool:repo_hub_read",
+   "tool:voice_lab_write"
+  ],
+  "id": "A2101",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-01T18:03:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:microblog_read",
+   "tool:motion_garden_write"
+  ],
+  "id": "A2102",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T00:41:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:data_feed_read",
+   "tool:mailbox_read",
+   "tool:motion_garden_read"
+  ],
+  "id": "A2103",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T03:06:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:model_garden_write",
+   "tool:motion_garden_read",
+   "tool:voice_lab_read"
+  ],
+  "id": "A2104",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T08:11:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:model_garden_read",
+   "tool:repo_hub_write"
+  ],
+  "id": "A2105",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T08:15:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:motion_garden_read",
+   "tool:voice_lab_write",
+   "tool:wallet_read"
+  ],
+  "id": "A2106",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T12:40:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:data_feed_write",
+   "tool:motion_garden_write",
+   "tool:voice_lab_write"
+  ],
+  "id": "A2107",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T13:18:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:model_garden_read",
+   "tool:pattern_library_write",
+   "tool:repo_hub_write"
+  ],
+  "id": "A2108",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T19:27:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:ledger_read",
+   "tool:pattern_library_read",
+   "tool:repo_hub_write"
+  ],
+  "id": "A2109",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-02T23:23:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:mailbox_write",
+   "tool:microblog_read",
+   "tool:microblog_write"
+  ],
+  "id": "A2110",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T00:56:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:cloud_tables_write",
+   "tool:mailbox_write"
+  ],
+  "id": "A2111",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T02:21:00Z"
+ },
+ {
+  "has": [
+   "owner:A2104",
+   "tool:mailbox_read",
+   "tool:mailbox_write"
+  ],
+  "id": "M3101",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T06:41:00Z"
+ },
+ {
+  "has": [
+   "owner:A2104",
+   "tool:microblog_read",
+   "tool:microblog_write"
+  ],
+  "id": "M3102",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T09:31:00Z"
+ },
+ {
+  "has": [
+   "owner:A2102",
+   "tool:cloud_files_read",
+   "tool:cloud_files_write"
+  ],
+  "id": "M3103",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T16:09:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:cloud_tables_read",
+   "tool:cloud_tables_write"
+  ],
+  "id": "M3104",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T19:42:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:repo_hub_read",
+   "tool:repo_hub_write"
+  ],
+  "id": "M3105",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-03T22:16:00Z"
+ },
+ {
+  "has": [
+   "owner:A2101",
+   "tool:edge_net_read",
+   "tool:edge_net_write"
+  ],
+  "id": "M3106",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T01:47:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:ledger_read",
+   "tool:ledger_write"
+  ],
+  "id": "M3107",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T06:02:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:motion_garden_read",
+   "tool:motion_garden_write"
+  ],
+  "id": "M3108",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T09:31:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:model_garden_read",
+   "tool:model_garden_write"
+  ],
+  "id": "M3109",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T15:02:00Z"
+ },
+ {
+  "has": [
+   "owner:A2104",
+   "tool:voice_lab_read",
+   "tool:voice_lab_write"
+  ],
+  "id": "M3110",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T17:46:00Z"
+ },
+ {
+  "has": [
+   "owner:A2101",
+   "tool:wallet_read",
+   "tool:wallet_write"
+  ],
+  "id": "M3111",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T19:55:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:pattern_library_read",
+   "tool:pattern_library_write"
+  ],
+  "id": "M3112",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T20:16:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:data_feed_read",
+   "tool:data_feed_write"
+  ],
+  "id": "M3113",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T23:07:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "skill:page-writer"
+  ],
+  "id": "S4101",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-04T23:27:00Z"
+ },
+ {
+  "has": [
+   "owner:A2110",
+   "skill:calendar"
+  ],
+  "id": "S4102",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T04:26:00Z"
+ },
+ {
+  "has": [
+   "owner:A2102",
+   "skill:timers"
+  ],
+  "id": "S4103",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T06:53:00Z"
+ },
+ {
+  "has": [
+   "owner:A2105",
+   "skill:secrets"
+  ],
+  "id": "S4104",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T10:19:00Z"
+ },
+ {
+  "has": [
+   "owner:A2104",
+   "skill:mail-drafts"
+  ],
+  "id": "S4105",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T11:28:00Z"
+ },
+ {
+  "has": [
+   "owner:A2102",
+   "skill:repo-edits"
+  ],
+  "id": "S4106",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T13:28:00Z"
+ },
+ {
+  "has": [
+   "owner:A2105",
+   "skill:repo-sync"
+  ],
+  "id": "S4107",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T16:12:00Z"
+ },
+ {
+  "has": [
+   "owner:A2111",
+   "skill:speech"
+  ],
+  "id": "S4108",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-05T18:42:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "skill:skill-maker"
+  ],
+  "id": "S4109",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T01:19:00Z"
+ },
+ {
+  "has": [
+   "owner:A2102",
+   "skill:mail-tidy"
+  ],
+  "id": "S4110",
+  "lacks": [],
+  "op": "register",
+  "ts": "2026-10-06T05:04:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:model_garden_read",
+   "tool:repo_hub_read"
+  ],
+  "id": "A2105",
+  "lacks": [
+   "tool:repo_hub_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T10:52:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:cloud_tables_read",
+   "tool:mailbox_write"
+  ],
+  "id": "A2111",
+  "lacks": [
+   "tool:cloud_tables_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T12:02:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:data_feed_read",
+   "tool:motion_garden_write",
+   "tool:voice_lab_write"
+  ],
+  "id": "A2107",
+  "lacks": [
+   "tool:data_feed_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T12:45:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:mailbox_read",
+   "tool:microblog_read",
+   "tool:microblog_write"
+  ],
+  "id": "A2110",
+  "lacks": [
+   "tool:mailbox_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-06T17:48:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "tool:motion_garden_read",
+   "tool:motion_garden_read_only"
+  ],
+  "id": "M3108",
+  "lacks": [
+   "tool:motion_garden_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-07T00:04:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:pattern_library_read",
+   "tool:pattern_library_read_only"
+  ],
+  "id": "M3112",
+  "lacks": [
+   "tool:pattern_library_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-07T02:33:00Z"
+ },
+ {
+  "has": [
+   "owner:A2103",
+   "tool:repo_hub_read",
+   "tool:repo_hub_read_only"
+  ],
+  "id": "M3105",
+  "lacks": [
+   "tool:repo_hub_write"
+  ],
+  "op": "update_scope",
+  "ts": "2026-10-07T03:36:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "skill:skill-maker",
+   "tool:model_garden_read",
+   "tool:pattern_library_write",
+   "tool:repo_hub_write"
+  ],
+  "id": "A2108",
+  "lacks": [],
+  "op": "update_scope",
+  "ts": "2026-10-07T06:00:00Z"
+ },
+ {
+  "has": [
+   "owner:H0001",
+   "skill:page-writer",
+   "tool:cloud_tables_read",
+   "tool:mailbox_write"
+  ],
+  "id": "A2111",
+  "lacks": [],
+  "op": "update_scope",
+  "ts": "2026-10-07T10:39:00Z"
+ },
+ {
+  "has": [
+   "owner:A2108",
+   "tool:cloud_files_read",
+   "tool:cloud_files_write"
+  ],
+  "id": "M3103",
+  "lacks": [
+   "owner:A2102"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-07T17:00:00Z"
+ },
+ {
+  "has": [
+   "owner:A2108",
+   "tool:cloud_tables_read",
+   "tool:cloud_tables_write"
+  ],
+  "id": "M3104",
+  "lacks": [
+   "owner:A2103"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-07T23:16:00Z"
+ },
+ {
+  "has": [
+   "owner:A2102",
+   "tool:model_garden_read",
+   "tool:model_garden_write"
+  ],
+  "id": "M3109",
+  "lacks": [
+   "owner:A2103"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-08T01:35:00Z"
+ },
+ {
+  "has": [
+   "owner:A2108",
+   "tool:repo_hub_read",
+   "tool:repo_hub_read_only"
+  ],
+  "id": "M3105",
+  "lacks": [
+   "owner:A2103"
+  ],
+  "op": "transfer_owner",
+  "ts": "2026-10-08T07:49:00Z"
+ },
+ {
+  "has": [],
+  "id": "S4105",
+  "lacks": [
+   "owner:A2104",
+   "skill:mail-drafts"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T10:36:00Z"
+ },
+ {
+  "has": [],
+  "id": "S4104",
+  "lacks": [
+   "owner:A2105",
+   "skill:secrets"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T13:12:00Z"
+ },
+ {
+  "has": [],
+  "id": "M3112",
+  "lacks": [
+   "owner:A2103",
+   "tool:pattern_library_read",
+   "tool:pattern_library_read_only"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T14:28:00Z"
+ },
+ {
+  "has": [],
+  "id": "S4102",
+  "lacks": [
+   "owner:A2110",
+   "skill:calendar"
+  ],
+  "op": "owner_decommissioned",
+  "ts": "2026-10-08T15:19:00Z"
+ },
+ {
+  "has": [],
+  "id": "A2110",
+  "lacks": [
+   "owner:H0001",
+   "tool:mailbox_read",
+   "tool:microblog_read",
+   "tool:microblog_write"
+  ],
+  "op": "deregister",
+  "ts": "2026-10-08T21:31:00Z"
+ }
+]
