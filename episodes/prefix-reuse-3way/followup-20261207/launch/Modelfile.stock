@@ -1,0 +1,1 @@
+FROM /gguf/qwen3.5-4b-bf16.gguf

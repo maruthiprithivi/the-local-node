@@ -1,0 +1,6 @@
+2026-12-11 10:29:03 +0800 START engine=vllm named='' kit_sha=e0b998deedf18ef7
+2026-12-11 10:33:46 +0800 READY {"engine": "vllm", "ready": true, "seconds_to_ready_from_driver_start": 282.1}
+2026-12-11 10:34:50 +0800 RUN1_DONE rc=0
+2026-12-11 10:59:48 +0800 RUN2_DONE rc=0
+2026-12-11 10:59:48 +0800 STOCKCHECK rc=1 (0 = stock, 1 = see reasons in stockcheck.json)
+2026-12-11 10:59:48 +0800 OK

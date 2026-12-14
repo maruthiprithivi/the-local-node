@@ -1,0 +1,12 @@
+vllm stock rc=0
+sglang stock rc=0
+ollama stock rc=0
+summaries written: run1=3 arms, run2=3 arms
+pr-fu-vllm-jit
+removed volume pr-fu-vllm-jit
+pr-fu-sglang-jit
+removed volume pr-fu-sglang-jit
+pr-fu-ollama-store
+removed volume pr-fu-ollama-store
+cleanup done 2026-12-11 12:16:06 +0800
+FINISHED 2026-12-11 12:16:06 +0800

@@ -1,0 +1,18 @@
+{
+  "_note": "Hypotheses about what 'stock' means on the pinned images, taken from BL-0031 logs and public docs (checked 5 Dec 2026). The run captures the real values; a mismatch is a finding to report, never an error to hide.",
+  "vllm": {
+    "init.enable_prefix_caching": {"expected": true, "why": "vLLM 0.28+ enables prefix caching by default, including hybrid/Mamba models; the image is a 15 Oct 2026 build"},
+    "init.enable_chunked_prefill": {"expected": true, "why": "V1 engine default"},
+    "init.enforce_eager": {"expected": false, "why": "BL-0031 forced eager; stock does not"},
+    "init.max_seq_len": {"expected": 262144, "why": "model max position embeddings when --max-model-len is not given"},
+    "init.cudagraph_mode_is_none": {"expected": false, "why": "stock captures CUDA graphs"}
+  },
+  "sglang": {
+    "server_args.disable_radix_cache": {"expected": false, "why": "radix cache on by default; BL-0031 log shows UnifiedRadixCache"},
+    "log.context_len": {"expected": 262144, "why": "model context length when --context-length is not given"}
+  },
+  "ollama": {
+    "log.default_num_ctx": {"expected": 262144, "why": "VRAM tiered default; BL-0031 log: total_vram 121.6 GiB -> default_num_ctx=262144"},
+    "env.OLLAMA_KEEP_ALIVE": {"expected": "5m0s", "why": "stock keep-alive"}
+  }
+}

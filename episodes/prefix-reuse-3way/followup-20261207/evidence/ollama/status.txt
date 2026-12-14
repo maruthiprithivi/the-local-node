@@ -1,0 +1,6 @@
+2026-12-11 11:28:15 +0800 START engine=ollama named='' kit_sha=e0b998deedf18ef7
+2026-12-11 11:28:31 +0800 READY {"engine": "ollama", "ready": true, "seconds_to_ready_from_driver_start": 0.0}
+2026-12-11 11:48:45 +0800 RUN1_DONE rc=0
+2026-12-11 12:16:04 +0800 RUN2_DONE rc=0
+2026-12-11 12:16:04 +0800 STOCKCHECK rc=0 (0 = stock, 1 = see reasons in stockcheck.json)
+2026-12-11 12:16:04 +0800 OK

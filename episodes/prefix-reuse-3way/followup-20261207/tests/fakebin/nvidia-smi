@@ -1,0 +1,5 @@
+#!/bin/bash
+case "$*" in
+  *utilization.gpu*--format=csv,noheader,nounits*) echo 0 ;;
+  *) echo "51, 0x0000000000000000, 0 %, 12.3" ;;
+esac

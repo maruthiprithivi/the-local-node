@@ -1,5 +1,7 @@
 # The Local Node
 
+> **Use at your own risk.** Everything here is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion; published results come from specific setups and may not transfer to yours.
+
 Open, practical learning materials for people who build and explain technology. Follow a topic from its first working example through measurement, tradeoffs, and a project you can show.
 
 ## Learn

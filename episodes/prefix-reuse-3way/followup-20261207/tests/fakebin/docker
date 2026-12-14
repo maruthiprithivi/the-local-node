@@ -1,0 +1,74 @@
+#!/bin/bash
+# Off-box test shim for `docker`. Understands only what launch/*.sh uses. Real servers are replaced by mock_engines.py.
+S=${FAKE_STATE:?}; KITSRC=${FAKE_KIT:?}; PORT_=${FAKE_PORT:?}
+mkdir -p "$S/c"
+echo "docker $*" >> "$S/calls.log"
+cmd=$1; shift
+case $cmd in
+image) exit 0 ;;
+volume) echo "volume $*" >> "$S/calls.log"; exit 0 ;;
+rmi) exit 0 ;;
+ps)  for f in "$S"/c/*.name; do [ -e "$f" ] || continue; n=$(cat "$f"); case "$*" in *--format*) echo "$n";; *) echo "id_$n";; esac; done; exit 0 ;;
+inspect) n=${@: -1}; echo "$S/c/$n.env" >> /dev/null; cat "$S/c/$n.env" 2>/dev/null || echo '[]'; exit 0 ;;
+logs) n=$1; cat "$S/c/$n.log" 2>/dev/null; exit 0 ;;
+stop) exit 0 ;;
+rm)
+  for a in "$@"; do
+    case $a in -*) ;; *) n=${a#id_}; if [ -e "$S/c/$n.pid" ]; then kill "$(cat "$S/c/$n.pid")" 2>/dev/null; fi; rm -f "$S/c/$n".* ;; esac
+  done; exit 0 ;;
+exec) echo "exec ok"; exit 0 ;;
+run)
+  args=("$@"); name=""; detach=0; envs=()
+  i=0; while [ $i -lt ${#args[@]} ]; do
+    a=${args[$i]}
+    case $a in
+      -d) detach=1 ;;
+      --name) i=$((i+1)); name=${args[$i]} ;;
+      -e) i=$((i+1)); envs+=("${args[$i]}") ;;
+      --entrypoint) i=$((i+1)); ep=${args[$i]}; i=$((i+1)); i=$((i+1)); rest=("${args[@]:$i}"); break ;;
+      --network|--memory|--memory-swap|--cpus|--gpus|--shm-size|--tmpfs|-v|-w|--cgroup-parent|--oom-score-adj|--security-opt|--cap-drop|--label|--restart) i=$((i+1)) ;;
+    esac
+    i=$((i+1))
+  done
+  if [ $detach = 1 ]; then
+    engine=${name#pr-fu-}
+    if [ -e "$S/c/$name.name" ]; then echo "name in use" >&2; exit 125; fi
+    echo "$name" > "$S/c/$name.name"
+    printf '%s\n' "${args[@]}" > "$S/c/$name.args"
+    python3 -c "import json,sys;print(json.dumps(sys.argv[1:]))" PATH=/usr/bin "${envs[@]}" > "$S/c/$name.env"
+    inner="${rest[*]}"; [ "$engine" = ollama ] && inner="${args[*]}"
+    FAKE_ARGS_INNER="$inner" python3 - "$engine" "$S/c/$name.log" <<'PY'
+import os, re, sys
+engine, logp = sys.argv[1], sys.argv[2]
+inner = os.environ["FAKE_ARGS_INNER"]
+flags = dict(re.findall(r"--([a-z-]+) (\S+)", inner))
+with open(logp, "w") as f:
+    if engine == "vllm":
+        nd = {"model": "/models", "host": "127.0.0.1", "port": int(flags.get("port", 0)), "served_model_name": ["prefix-local"]}
+        if "gpu-memory-utilization" in flags: nd["gpu_memory_utilization"] = float(flags["gpu-memory-utilization"])
+        if "max-model-len" in flags: nd["max_model_len"] = int(flags["max-model-len"])
+        if "--enable-prefix-caching" in inner: nd["enable_prefix_caching"] = True
+        pc = "--enable-prefix-caching" in inner or os.environ.get("FAKE_VLLM_PREFIX", "1") == "1"
+        f.write("(APIServer pid=1) INFO non-default args: %r\n" % nd)
+        f.write("(EngineCore pid=2) INFO Initializing a V1 LLM engine (v0.fake) with config: model='/models', seed=0, enforce_eager=False, enable_prefix_caching=%s, enable_chunked_prefill=True, max_seq_len=%s, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: 2>}\n" % (pc, flags.get("max-model-len", 262144)))
+    elif engine == "sglang":
+        f.write("server_args=%r\nmax_total_num_tokens=400000, chunked_prefill_size=8192, max_prefill_tokens=16384, max_running_requests=64, context_len=262144\n" % {"disable_radix_cache": False, "mem_fraction_static": 0.25})
+    else:
+        f.write('time=x level=INFO source=routes.go msg="vram-based default context" total_vram="121.6 GiB" default_num_ctx=262144\n')
+PY
+    nohup env MOCK_PORT=$PORT_ python3 -c "
+import sys,os,threading; sys.path.insert(0,'$KITSRC')
+import mock_engines
+srv,st=mock_engines.serve('$engine',int(os.environ['MOCK_PORT']),keep_alive_sim=None)
+threading.Event().wait()" > /dev/null 2>&1 &
+    echo $! > "$S/c/$name.pid"; echo "cid_$name"; exit 0
+  fi
+  # driver container: run the python command locally with the container paths mapped
+  mapped=()
+  for a in "${rest[@]}"; do a=${a//\/kit\//$KITSRC/}; a=${a//\/out\//$FAKE_RES/}; [ "$a" = /models ] && a=mock; mapped+=("$a"); done
+  # the engine port inside the container is the script's $PORT; the mock listens on FAKE_PORT
+  fixed=(); skip=0; for a in "${mapped[@]}"; do if [ $skip = 1 ]; then fixed+=("$PORT_"); skip=0; continue; fi; fixed+=("$a"); [ "$a" = --port ] && skip=1; done
+  cd "$KITSRC" && exec python3 "${fixed[@]}"
+  ;;
+*) echo "fake docker: unsupported $cmd" >&2; exit 1 ;;
+esac

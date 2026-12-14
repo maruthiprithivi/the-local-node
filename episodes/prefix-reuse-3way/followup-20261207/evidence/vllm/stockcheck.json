@@ -1,0 +1,66 @@
+{
+  "cmd_flags_not_allowed": [],
+  "engine": "vllm",
+  "env_not_allowed": [
+    "VLLM_BASE_DIR",
+    "VLLM_WSL2_ENABLE_PIN_MEMORY"
+  ],
+  "expectations": {
+    "init.cudagraph_mode_is_none": {
+      "actual": false,
+      "expected": false,
+      "status": "match"
+    },
+    "init.enable_chunked_prefill": {
+      "actual": true,
+      "expected": true,
+      "status": "match"
+    },
+    "init.enable_prefix_caching": {
+      "actual": true,
+      "expected": true,
+      "status": "match"
+    },
+    "init.enforce_eager": {
+      "actual": false,
+      "expected": false,
+      "status": "match"
+    },
+    "init.max_seq_len": {
+      "actual": 262144,
+      "expected": 262144,
+      "status": "match"
+    }
+  },
+  "log_non_default_keys_not_allowed": [],
+  "named_configs": [],
+  "parsed": {
+    "attention_block_size": 528,
+    "available_kv_gib": 15.81,
+    "errors": [],
+    "gpu_kv_cache_tokens": 511258,
+    "init": {
+      "cudagraph_mode": "FULL_AND_PIECEWISE",
+      "cudagraph_mode_is_none": false,
+      "enable_chunked_prefill": true,
+      "enable_prefix_caching": true,
+      "enforce_eager": false,
+      "max_seq_len": 262144,
+      "seed": 0
+    },
+    "non_default_args": {
+      "gpu_memory_utilization": 0.25,
+      "host": "127.0.0.1",
+      "model": "/models",
+      "port": 8100,
+      "served_model_name": [
+        "prefix-local"
+      ]
+    },
+    "version": "v0.1.dev21830+g8244d1c44.d20261015"
+  },
+  "reasons": [
+    "extra engine env: ['VLLM_BASE_DIR', 'VLLM_WSL2_ENABLE_PIN_MEMORY']"
+  ],
+  "stock": false
+}
