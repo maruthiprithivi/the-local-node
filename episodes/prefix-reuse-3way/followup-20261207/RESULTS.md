@@ -17,10 +17,10 @@ This folder holds the **kit as it was run** and the **raw results** of the follo
 | `evidence/{vllm,sglang,ollama}/run1.jsonl`, `run2.jsonl` | raw per-request rows |
 | `evidence/{vllm,sglang,ollama}/stockcheck.json`, `status.txt` | the stock-configuration check and the per-engine run status |
 | `evidence/run1-summary.json`, `evidence/run2-summary.json` | analyzer output |
-| `evidence/run_all-summary.txt`, `evidence/guard.log` | exit codes of the three arms; temperature and host-memory guard samples (752 samples: max host memory 85%, max 83 C, no throttle, no guard trip) |
+| `evidence/run_all-summary.txt` | exit codes of the three arms |
 | `evidence/kit-SHA256SUMS` | the kit checksum file **as it was when the run started** (see SCRUB-NOTES.md) |
 
-The folder is called `evidence/` because the repository-wide ignore rules skip any `results/` directory. Server logs are not included: they are large, nothing here cites them, and they carry host details.
+The folder is called `evidence/` because the repository-wide ignore rules skip any `results/` directory. The per-sample temperature and memory guard log is not included (752 samples; maximum host memory 85%, maximum 83 C, no throttling and no guard trip). Server logs are not included: they are large, nothing here cites them, and they carry host details.
 
 ## Run 1 (p50 time to first token; hit = cached share of prompt tokens on the repeated request)
 

@@ -4,7 +4,7 @@ The kit and results here were copied from the benchmark host after the 11 Dec 20
 
 ## Results: byte-for-byte as run
 
-Everything under `evidence/` is exactly what the run produced, and each file's SHA-256 matched the hashes recorded on the benchmark host on 13 Dec 2026. The only files left out are the per-engine `server.log` files (not cited, large, host details). The scan found nothing in these files that needed changing. The author line "Maruthi Prithivirajan" and the repository URL inside `run2.jsonl` and `workload.jsonl` come from this public repository, which the replay reads as tool output; they are part of the pinned prompts and were left alone.
+Everything under `evidence/` is exactly what the run produced, and each file's SHA-256 matched the hashes recorded on the benchmark host on 13 Dec 2026. The only files left out are the per-sample guard log and the per-engine `server.log` files. The guard log is skipped by the repository's ignore rule for log files; the server logs are not cited, are large and carry host details. The scan found nothing in these files that needed changing. The author line "Maruthi Prithivirajan" and the repository URL inside `run2.jsonl` and `workload.jsonl` come from this public repository, which the replay reads as tool output; they are part of the pinned prompts and were left alone.
 
 ## Kit: 11 files changed after the run
 
