@@ -58,7 +58,17 @@ Full digests and commands are in `launch/`. The flags listed are the ones the se
 - The GGUF was made with llama.cpp `convert_hf_to_gguf.py --outtype bf16` (commit `8642541`) from that tree: 441 tensors, 8,665,619,904 bytes, sha256 in `provenance/gguf.sha256`. Ollama ran llama-server on that exact blob, and `ollama show` reported `quantization BF16`.
 - `provenance/tensor_equiv.py` and `tensor-equiv.json` are an automated HF-vs-GGUF tensor check. It **did not pass**, and that file is an incomplete checker, not proof the weights differ: it misread GGUF dtype codes (so shapes look 2x wide) and its name map misses the converter's renames and transforms (fused QKV, linear-attention and MTP tensors, norm offsets). The supported claim is provenance: same hashed source, `--outtype bf16`, the hashed GGUF, and Ollama reporting BF16.
 
-## Reproduce the analysis (no GPU)
+## REPRODUCE
+
+> **Use at your own risk.** Everything here is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion; published results come from specific setups and may not transfer to yours.
+
+- Hardware: one NVIDIA GB10 (Linux ARM64) workstation, 14 November 2026 (UTC+8). NVIDIA driver: version not recorded at run time (580.178.04 per the machine's package log, which shows it installed from 19 Sep 2026 until 11 Dec 2026; checked at audit, 17 Dec). CUDA toolkit: version not recorded at run time (13.0.3 installed on the same machine at audit, 17 Dec). The vLLM image carries CUDA 13.0.2 (image env CUDA_VERSION). The run's log excerpt shows Ollama used cuda_v13.
+- Model: Qwen3.5-4B, BF16. vLLM and SGLang load the Hugging Face BF16 tree; Ollama loads a BF16 GGUF converted from the same tree (`provenance/`).
+- Runtime versions: Ollama v0.40.13 (recorded in the run's server log, `log-excerpts.md`). vLLM 0.1.dev21830+g8244d1c44.d20261015 (recorded in the run's vLLM server log). SGLang: version not recorded at run time (0.5.23 read from the package metadata inside the same pinned image at audit, 17 Dec). Pinned images `eugr/spark-vllm-b12x@sha256:03a956544e9f9b4b7ba91690469fbe7848bdbef29a7d2e0f5788368467bb3595` and `lmsysorg/sglang@sha256:7f132b890eb6d55f6a8ded87f85e359434878d0fb7f6758582cf759ffb35b5d8`. Analyzer: Python 3 standard library, tested with 3.12 and 3.13.
+- Config: see "Engines and flags" and `launch/`. 8192 context, greedy, 16 output tokens, 3 repeats per prefix length.
+- Raw data: `raw/vllm-pairs.jsonl`, `raw/sglang-pairs.jsonl`, `raw/ollama-pairs.jsonl`.
+
+Expected at a 4096-token prefix (repeated request): SGLang cold TTFT p50 0.6245 s, repeated 0.0639 s, 4096 of 4103 cached; vLLM 3696 of 4103 cached; Ollama 2055 of 4103 cached. At 256: vLLM 0 of 263 cached. vLLM attention block size 528 (`log-excerpts.md`).
 
 Needs only Python 3 (standard library; tested with 3.12 and 3.13) and `sha256sum`.
 

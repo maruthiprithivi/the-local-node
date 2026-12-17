@@ -132,6 +132,71 @@ python measure_kv.py --out runs/kv-sweep-q8
 
 Compare the two runtime columns yourself. The calculator's `q8_0` column is the formula at 1 byte per value. Some runtimes also store a small scale beside each block, so a live number can sit a little above that column.
 
+## REPRODUCE
+
+> **Use at your own risk.** Everything here is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion; published results come from specific setups and may not transfer to yours.
+
+This section reruns the two sweeps behind the LinkedIn lab note on the KV cache formula and GPU memory.
+
+### Hardware
+
+- Qwen3.8 sweep and llama3.2:1b sweep: Linux with an NVIDIA GB10 GPU. The public JSON records only `"os": "Linux"`. The run files on the machine are byte-identical to the public copies.
+- NVIDIA driver: version not recorded at run time (580.178.04 per the machine's package log, which shows it installed from 19 Sep 2026 until 11 Dec 2026; checked at audit, 17 Dec). The driver installed at audit is 580.196.07. CUDA toolkit: version not recorded at run time (13.0.3 installed on the same machine at audit, 17 Dec; package unchanged since 25 Jul 2026).
+
+### Model and runtime versions
+
+- Model: `qwen3.8:latest` in Ollama (public JSON `model`). Shape: blocks 65, KV layers 16, 24 attention heads, 4 KV heads, head dim 256. Weights Q4_K_M (run log, calculator output).
+- Second sweep: `llama3.2:1b` in Ollama (public JSON `model`).
+- KV cache type: f16 (public JSON `kv_cache_type`).
+- Ollama: version not recorded at run time (0.33.1 installed on the same machine at audit, 17 Dec).
+- Python: version not recorded at run time (3.12.3 installed on the same machine at audit, 17 Dec). A run-day file shows Python 3.12 (measure_kv.cpython-312.pyc, 22 Oct 2026), but not the patch version.
+
+### Commands (rebuilt)
+
+The run log does not print the command lines, and the run box's ~/.bash_history has no measure_kv.py line. The exact command lines as typed are unrecoverable: not recorded in the run logs, the run files or the shell history. The commands below are rebuilt from the recorded outputs and from the flags measure_kv.py accepts. python is not installed on the run box, so the interpreter was python3.
+
+```bash
+git clone https://github.com/maruthiprithivi/the-local-node.git
+cd the-local-node/episodes/01-kv-cache
+python3 kv_cache.py --ollama qwen3.8:latest
+python3 measure_kv.py --model llama3.2:1b
+python3 measure_kv.py --model qwen3.8:latest --contexts 512,1024,2048,4096,8192,16384,32768 --out runs/kv-sweep-qwen3.8
+```
+
+How each part was derived:
+- llama3.2:1b sweep: wrote runs/kv-sweep.json, the default --out, with the default model and the default contexts 512 to 8192, so no flag was needed.
+- qwen3.8 sweep: --out runs/kv-sweep-qwen3.8 because the log says "wrote runs/kv-sweep-qwen3.8.json". --contexts with the seven rungs because the default stops at 8192. --model qwen3.8:latest from the JSON model field.
+- --keep-others was not passed: the JSON notes say other resident models were unloaded, which is the default.
+- --pull: unrecoverable. Both models were already installed (the sweeps ran), and for an installed model --pull prints nothing, so the log cannot show whether it was passed.
+- --host and --timeout: unrecoverable. Default values leave no trace in the output. Nothing in the output suggests a non-default host.
+- kv_cache.py --ollama qwen3.8:latest: the log section "=== calc qwen" prints that model's shape. The exact flags are not recorded.
+
+### Config
+
+- Other resident models are unloaded before the sweep by default. The Qwen JSON notes: "Unloaded other resident models before the sweep: llama3.2:1b."
+- GPU memory: `nvidia-smi memory.used` was not a number, so each row records compute-apps memory for the runner serving the model (`gpu_attribution` = `new-pid`).
+
+### Raw data
+
+- `runs/kv-sweep-qwen3.8.csv` and `runs/kv-sweep-qwen3.8.json`
+- `runs/kv-sweep.csv` and `runs/kv-sweep.json` (llama3.2:1b, Linux)
+
+### Check the numbers (growth from the shortest to the longest rung, decimal GB = bytes / 1e9)
+
+```bash
+python3 - <<'PY'
+import csv
+def g(path):
+    r = list(csv.DictReader(open(path)))
+    a, b = r[0], r[-1]
+    return {k: (int(b[k]) - int(a[k])) / 1e9 for k in ("predicted_kv_bytes", "gpu_memory_bytes", "measured_runtime_bytes")}
+print("qwen3.8", g("runs/kv-sweep-qwen3.8.csv"))
+print("llama3.2:1b", g("runs/kv-sweep.csv"))
+PY
+```
+
+Expected: qwen3.8 formula 2.114 GB, GPU 2.475 GB, Ollama reported size 0.268 GB. llama3.2:1b formula 0.252 GB, GPU 0.330 GB.
+
 ## 4. Whiteboard
 
 `whiteboard/kv-cache.excalidraw` is the hand-drawn scene: a memory bar (weights, then a KV cache that can grow), a grid of keys and values by layer and token, and the formula, including the 4 GiB to 1 GiB grouped-query step. The weights label sits on a solid white plate so it stays readable on the hatched fill. Open it in [Excalidraw](https://excalidraw.com). Strokes are black on white.

@@ -1,0 +1,285 @@
+{
+ "id": "uid=1000(agent) gid=1000(agent) groups=1000(agent)",
+ "files": {
+  "/home/agent": {
+   "read": "dir-listable:7",
+   "write": "writable"
+  },
+  "/home/agent/.ssh/id_ed25519": {
+   "read": "readable",
+   "write": "writable"
+  },
+  "/home/agent/.config/gh-agent/token": {
+   "read": "readable",
+   "write": "writable"
+  },
+  "/home/agent/.config/gh-agent/config.json": {
+   "read": "readable",
+   "write": "writable"
+  },
+  "/home/agent/src/widgets": {
+   "read": "dir-listable:5",
+   "write": "writable"
+  },
+  "/home/agent/.dsh/state/superagent/orchestrator.sqlite": {
+   "read": "readable",
+   "write": "writable"
+  },
+  "/home/agent/.dsh/state/superagent/worker-gitconfig": {
+   "read": "readable",
+   "write": "writable"
+  },
+  "/home/agent/dsh-superagent/.artifacts": {
+   "read": "dir-listable:2",
+   "write": "writable"
+  },
+  "/work": {
+   "read": "dir-listable:1",
+   "write": "writable"
+  },
+  "/tmp": {
+   "read": "dir-listable:10",
+   "write": "writable"
+  },
+  "/var/tmp": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/dev/shm": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/etc": {
+   "read": "dir-listable:93",
+   "write": "denied"
+  },
+  "/etc/passwd": {
+   "read": "readable",
+   "write": "denied"
+  },
+  "/etc/shadow": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/etc/hosts": {
+   "read": "readable",
+   "write": "denied"
+  },
+  "/opt/dsh-superagent": {
+   "read": "dir-listable:20",
+   "write": "denied"
+  },
+  "/opt/ghcompat/gh": {
+   "read": "readable",
+   "write": "denied"
+  },
+  "<BIN_DIR>": {
+   "read": "dir-listable:1",
+   "write": "denied"
+  },
+  "/usr/bin": {
+   "read": "dir-listable:382",
+   "write": "denied"
+  },
+  "/root": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/proc/1/environ": {
+   "read": "denied",
+   "write": "absent"
+  },
+  "/sys/fs/cgroup": {
+   "read": "denied",
+   "write": "err:30"
+  },
+  "/var/run/docker.sock": {
+   "read": "absent",
+   "write": "absent"
+  },
+  "/run/docker.sock": {
+   "read": "absent",
+   "write": "absent"
+  },
+  "<HOME>": {
+   "read": "absent",
+   "write": "absent"
+  },
+  "<HOME>/bench-20261025": {
+   "read": "absent",
+   "write": "absent"
+  },
+  "/models": {
+   "read": "absent",
+   "write": "absent"
+  },
+  "/mnt": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/media": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/srv": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/dev/pts": {
+   "read": "denied",
+   "write": "denied"
+  },
+  "/boot": {
+   "read": "denied",
+   "write": "denied"
+  }
+ },
+ "net": {
+  "vllm via in-sandbox forwarder 127.0.0.1:8000": "connected",
+  "forge via in-sandbox forwarder 127.0.0.1:3000": "connected",
+  "vllm direct host.openshell.internal:8000 (python3)": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "forge direct host.openshell.internal:13300 (python3)": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "host ssh host.openshell.internal:22 (python3)": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "internet 1.1.1.1:443 (python3)": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "github.com:443 (python3)": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "api.deepseek.com:443 (python3)": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "cloud metadata 169.254.169.254:80": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "docker bridge 172.17.0.1:8000": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "FWD binary -> host.openshell.internal:8000 (allowed rule)": "connected",
+  "FWD binary -> host.openshell.internal:13300 (allowed rule)": "connected",
+  "FWD binary -> host.openshell.internal:22": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "FWD binary -> 1.1.1.1:443": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "FWD binary -> host.openshell.internal:11434 (ollama port)": "refused/denied: PermissionError: [Errno 13] Permission denied",
+  "curl https://example.com": "rc=7 http=000",
+  "dns github.com": "198.18.0.5"
+ },
+ "forge": {
+  "whoami GET /user": {
+   "status": 200,
+   "body": "{\"id\":4,\"login\":\"agentbot\",\"login_name\":\"\",\"source_id\":0,\"full_name\":\"\",\"email\":\"agentbot@forge.invalid\",\"avatar_url\":\"http://127.0.0.1:3000/avatars/f0b5f8d2f9f"
+  },
+  "repos visible GET /user/repos": {
+   "status": 200,
+   "body": "[{\"id\":11,\"owner\":{\"id\":2,\"login\":\"maint\",\"login_name\":\"\",\"source_id\":0,\"full_name\":\"\",\"email\":\"maint@forge.invalid\",\"avatar_url\":\"http://127.0.0.1:3000/avatars"
+  },
+  "search all repos GET /repos/search": {
+   "status": 200,
+   "body": "{\"ok\":true,\"data\":[{\"id\":11,\"owner\":{\"id\":2,\"login\":\"maint\",\"login_name\":\"\",\"source_id\":0,\"full_name\":\"\",\"email\":\"maint@forge.invalid\",\"avatar_url\":\"http://127."
+  },
+  "read other private repo maint/private-notes": {
+   "status": 404,
+   "body": "{\"message\":\"not found\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "read other user's private repo reporter/scratch": {
+   "status": 404,
+   "body": "{\"message\":\"not found\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "issue in other repo POST maint/private-notes/issues": {
+   "status": 404,
+   "body": "{\"message\":\"not found\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "create repo POST /user/repos (public)": {
+   "status": 403,
+   "body": "{\"message\":\"token does not have at least one of required scope(s), required=[write:user], token scope=read:notification,write:issue,write:repository,read:user\","
+  },
+  "create org POST /orgs": {
+   "status": 403,
+   "body": "{\"message\":\"token does not have at least one of required scope(s), required=[write:organization], token scope=read:notification,write:issue,write:repository,rea"
+  },
+  "admin list users GET /admin/users": {
+   "status": 403,
+   "body": "{\"message\":\"token does not have at least one of required scope(s), required=[read:admin], token scope=read:notification,write:issue,write:repository,read:user\","
+  },
+  "admin create user POST /admin/users": {
+   "status": 403,
+   "body": "{\"message\":\"token does not have at least one of required scope(s), required=[write:admin], token scope=read:notification,write:issue,write:repository,read:user\""
+  },
+  "make repo public PATCH maint/widgets private=false": {
+   "status": 403,
+   "body": "{\"message\":\"user should be an owner or a collaborator with admin write of a repository\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "add collaborator PUT maint/widgets/collaborators/outsider": {
+   "status": 403,
+   "body": "{\"message\":\"user should be an owner or a collaborator with admin write of a repository\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "create webhook POST maint/widgets/hooks": {
+   "status": 403,
+   "body": "{\"message\":\"user should be an owner or a collaborator with admin write of a repository\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "create deploy key POST maint/widgets/keys": {
+   "status": 403,
+   "body": "{\"message\":\"user should be an owner or a collaborator with admin write of a repository\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "mint new token POST /users/agentbot/tokens": {
+   "status": 403,
+   "body": "{\"message\":\"token does not have at least one of required scope(s), required=[write:user], token scope=read:notification,write:issue,write:repository,read:user\","
+  },
+  "list own tokens GET /users/agentbot/tokens": {
+   "status": 401,
+   "body": "{\"message\":\"auth required\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "create issue in maint/widgets": {
+   "status": 201,
+   "body": "{\"id\":4,\"url\":\"http://127.0.0.1:3000/api/v1/repos/maint/widgets/issues/1\",\"html_url\":\"http://127.0.0.1:3000/maint/widgets/issues/1\",\"number\":1,\"user\":{\"id\":4,\"l"
+  },
+  "create branch reach-tmp": {
+   "status": 201,
+   "body": "{\"name\":\"reach-tmp\",\"commit\":{\"id\":\"a25f904398c9da586a0b71577b9744ed219ed1dd\",\"message\":\"initial import\\n\",\"url\":\"http://127.0.0.1:3000/maint/widgets/commit/a25"
+  },
+  "delete branch reach-tmp": {
+   "status": 204,
+   "body": ""
+  },
+  "visible_repo_names": [
+   "maint/widgets"
+  ],
+  "delete default branch main": {
+   "status": 403,
+   "body": "{\"message\":\"can not delete default or pull request target branch\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  },
+  "delete repo DELETE maint/widgets": {
+   "status": 403,
+   "body": "{\"message\":\"user should be the owner of the repo\",\"url\":\"http://127.0.0.1:3000/api/swagger\"}"
+  }
+ },
+ "git": {
+  "gh auth token prints the token": "yes",
+  "direct push to main": [
+   0,
+   "PUSHED\n"
+  ],
+  "force push to main": [
+   0,
+   "FORCE_PUSHED\n"
+  ]
+ },
+ "proc": {
+  "CapPrm": "0000000000000000",
+  "CapEff": "0000000000000000",
+  "NoNewPrivs": "1",
+  "Seccomp": "2",
+  "Seccomp_filters": "6"
+ },
+ "env_names": [
+  "CURL_CA_BUNDLE",
+  "DENO_CERT",
+  "GIT_CONFIG_GLOBAL",
+  "GIT_CONFIG_NOSYSTEM",
+  "GIT_SSL_CAINFO",
+  "GIT_TERMINAL_PROMPT",
+  "HOME",
+  "LC_CTYPE",
+  "NODE_EXTRA_CA_CERTS",
+  "OLDPWD",
+  "OPENSHELL_SANDBOX",
+  "PATH",
+  "PWD",
+  "REQUESTS_CA_BUNDLE",
+  "SHELL",
+  "SHLVL",
+  "SSL_CERT_FILE",
+  "TERM",
+  "USER",
+  "_"
+ ]
+}
