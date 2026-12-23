@@ -30,7 +30,9 @@ Full tables are in [RESULTS.md](RESULTS.md).
 | `LEAKCHECK.md` | What was scanned before publishing and what was left out |
 | `MANIFEST.sha256` | Checksums of every file in this folder |
 
-## Reproduce the prompt levels
+## REPRODUCE
+
+> **Use at your own risk.** Everything here is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion; published results come from specific setups and may not transfer to yours.
 
 Run Qwen Code headless against your own OpenAI-compatible server, once per level:
 

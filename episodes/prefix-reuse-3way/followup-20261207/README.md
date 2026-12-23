@@ -1,5 +1,7 @@
 # prefix-reuse follow-up (stock baseline and daily use), prepared 5 Dec 2026
 
+## REPRODUCE
+
 > **Use at your own risk.** This kit is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion. The results come from one setup (one host, one model, one seed) and may not transfer to yours.
 
 Plan and tooling for two follow-up runs to BL-0031 (`episodes/prefix-reuse-3way`, commit `e152661`). **The runs are done (11 Dec 2026):** results, validity notes and the deviations are in `RESULTS.md`; the raw files are in `evidence/`.

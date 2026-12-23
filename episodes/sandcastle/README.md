@@ -4,7 +4,9 @@ This folder is the evidence kit for a run of the **current public release** of M
 
 The run used a **local** coding model only. Nothing paid was called.
 
-## Reproduce
+## REPRODUCE
+
+> **Use at your own risk.** Everything here is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion; published results come from specific setups and may not transfer to yours.
 
 The default is Series C. It uses an already-running local OpenAI-compatible `/v1` endpoint. This kit does not bake in a host-specific address, and the script will not start, restart, or remove that server.
 
