@@ -1,0 +1,230 @@
+{
+  "site": {
+    "name": "The Local Node",
+    "url": "https://thelocalnode.dev",
+    "author": "Maruthi Prithivirajan",
+    "description": "Practical local AI, measured on real hardware, with reproducible code for every claim."
+  },
+  "items": [
+    {
+      "id": "medium-coordination-tax",
+      "title": "From 37 Bots to 5: The Coordination Tax Nobody Put on the Org Chart",
+      "platform": "Medium",
+      "date": "2026-12-15",
+      "url": "https://blog.graphers.io/from-37-bots-to-5-the-coordination-tax-nobody-put-on-the-org-chart-b6a11c21f66c",
+      "takeaway": "About 55 percent of a week's usage went to bots messaging other bots, and another 31 percent to the coordinator chat.",
+      "tags": ["agents", "coordination", "measurement"],
+      "repro": null
+    },
+    {
+      "id": "linkedin-kv-cache-gpu",
+      "title": "KV cache formula vs GPU memory on a local Qwen3.8 sweep",
+      "platform": "LinkedIn",
+      "date": "2026-12-17",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539145701310545920/",
+      "takeaway": "The formula predicted 2.11 GB of growth; GPU memory grew 2.47 GB, while Ollama's reported model size grew 0.27 GB.",
+      "tags": ["kv-cache", "ollama", "gpu", "measurement"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/01-kv-cache"
+    },
+    {
+      "id": "linkedin-prefix-reuse",
+      "title": "Prefix reuse on vLLM, SGLang, and Ollama from one BF16 source",
+      "platform": "LinkedIn",
+      "date": "2026-12-18",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539502787282284544/",
+      "takeaway": "At a 256-token prefix, vLLM reported zero cached tokens because this hybrid model reused cache in 528-token blocks.",
+      "tags": ["prefix-cache", "vllm", "sglang", "ollama"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/prefix-reuse-3way"
+    },
+    {
+      "id": "youtube-short-pgvector-v2",
+      "title": "does pgvector remember what someone could access before they left?",
+      "platform": "YouTube",
+      "date": "2026-12-19",
+      "url": "https://www.youtube.com/shorts/PRUpwEa03rA",
+      "takeaway": "History questions scored 0 of 76; access questions about right now went from 2 to 76 of 76 when the lookup returned 20 facts instead of 5.",
+      "tags": ["pgvector", "agent-memory", "shorts"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer"
+    },
+    {
+      "id": "medium-loom-memory",
+      "title": "When the Code Changes, Does the Memory Notice?",
+      "platform": "Medium",
+      "date": "2026-12-24",
+      "url": "https://blog.graphers.io/when-the-code-changes-does-the-memory-notice-6c41b95d3209",
+      "takeaway": "19 of 20 real code changes that should have been flagged were flagged, and 0 of 20 harmless edits were.",
+      "tags": ["loom", "agent-memory", "code-index"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer/backends/loom"
+    },
+    {
+      "id": "linkedin-loom-memory",
+      "title": "Loom flagged 19 of 20 code changes that should have gone stale",
+      "platform": "LinkedIn",
+      "date": "2026-12-24",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541754734635053056/",
+      "takeaway": "A flag tells you the linked code moved on; it does not tell you whether the decision saved in the memory is still right.",
+      "tags": ["loom", "agent-memory", "code-index"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer/backends/loom"
+    },
+    {
+      "id": "youtube-short-kv-cache",
+      "title": "does the kv cache formula match gpu memory use on a local model?",
+      "platform": "YouTube",
+      "date": "2026-12-24",
+      "url": "https://www.youtube.com/shorts/ycC-ZTocZTE",
+      "takeaway": "On one GB10 sweep of qwen3.8:latest in Ollama, the formula predicted 2.11 GB of growth and GPU memory grew 2.47 GB.",
+      "tags": ["kv-cache", "ollama", "gpu", "shorts"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/01-kv-cache"
+    },
+    {
+      "id": "reddit-pgvector-memory",
+      "title": "I tested pgvector as agent memory on a synthetic…",
+      "platform": "Reddit",
+      "date": "2026-12-24",
+      "url": "https://old.reddit.com/r/LocalLLM/comments/1ysf9tf/i_tested_pgvector_as_agent_memory_on_a_synthetic/",
+      "takeaway": "r/LocalLLM thread on the pgvector agent-memory run, with the context-layer harness linked so the numbers can be rerun.",
+      "tags": ["pgvector", "agent-memory", "localllm"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer"
+    },
+    {
+      "id": "youtube-short-pgvector-ep1",
+      "title": "does pgvector remember what someone could access before they left?",
+      "platform": "YouTube",
+      "date": "2026-12-24",
+      "url": "https://www.youtube.com/shorts/1fY39VL_9Pg",
+      "takeaway": "Read backs passed 115 of 115, identity and permission passed 15 of 35, and questions about what someone could no longer do passed 0 of 20.",
+      "tags": ["pgvector", "agent-memory", "shorts"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer"
+    },
+    {
+      "id": "youtube-walkthrough-pgvector",
+      "title": "can pgvector answer what someone could access before they left?",
+      "platform": "YouTube",
+      "date": "2026-12-24",
+      "url": "https://youtu.be/f6hS27Waxr4",
+      "takeaway": "A 4:33 walkthrough of the pgvector 0.8.0 join-move-leave run: freshness held, ask ignored who was asking, and deleted rows could not answer history questions.",
+      "tags": ["pgvector", "agent-memory", "walkthrough"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer"
+    },
+    {
+      "id": "linkedin-pgvector-video",
+      "title": "does pgvector remember what someone could access before they left?",
+      "platform": "LinkedIn",
+      "date": "2026-12-24",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541849755337998336/",
+      "takeaway": "Read backs passed 115 of 115 with 0 leaked facts; identity and permission passed 15 of 35 because ask never checks who is asking.",
+      "tags": ["pgvector", "agent-memory"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer"
+    },
+    {
+      "id": "x-pgvector-walkthrough",
+      "title": "does pgvector remember what someone could access before they left?",
+      "platform": "X",
+      "date": "2026-12-24",
+      "url": "https://x.com/maruthiprithivi/status/2136093419109830806",
+      "takeaway": "Read backs passed 115 of 115, but identity and permission passed 15 of 35 traps on the synthetic join-move-leave workload.",
+      "tags": ["pgvector", "agent-memory"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer"
+    },
+    {
+      "id": "github-01-kv-cache",
+      "title": "Episode 1 kit: why your 8B model runs out of memory",
+      "platform": "GitHub",
+      "date": "2026-10-22",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/01-kv-cache",
+      "takeaway": "The weights stay one size; the KV cache grows with every token, and again with every parallel chat.",
+      "tags": ["kv-cache", "ollama", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/01-kv-cache"
+    },
+    {
+      "id": "github-02-super-agent",
+      "title": "Super-agent prototype vs one session on the same five bug fixes",
+      "platform": "GitHub",
+      "date": "2026-11-06",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/02-super-agent",
+      "takeaway": "On a local 27B model, both setups passed 15 of 15 hidden-test runs; the single session finished with a lower median wall time.",
+      "tags": ["agents", "super-agent", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/02-super-agent"
+    },
+    {
+      "id": "github-03-lfm3-tool-loop",
+      "title": "LFM3-1.7B tool-loop check",
+      "platform": "GitHub",
+      "date": "2026-11-10",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/03-lfm3-tool-loop",
+      "takeaway": "Median 11.5 correct chained tool calls before the first deviation; no run reached the 50-call cap.",
+      "tags": ["tool-calling", "lfm3", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/03-lfm3-tool-loop"
+    },
+    {
+      "id": "github-04-prompt-trim",
+      "title": "Qwen Code system-prompt trimming",
+      "platform": "GitHub",
+      "date": "2026-11-10",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/04-prompt-trim",
+      "takeaway": "Pass rates stayed 10/10 down to about 24 percent of the system prompt, and 9/10 at the 235-character minimal prompt.",
+      "tags": ["prompting", "qwen-code", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/04-prompt-trim"
+    },
+    {
+      "id": "github-05-prefix-reuse",
+      "title": "Raw-text prefix-reuse timing and cache microbenchmark",
+      "platform": "GitHub",
+      "date": "2026-11-10",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/05-prefix-reuse",
+      "takeaway": "At 4096 shared-prefix tokens, SGLang's median cold/repeated TTFT was 1.6746 s / 0.1488 s with 99.83 percent reported hits.",
+      "tags": ["prefix-cache", "vllm", "sglang", "ollama", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/05-prefix-reuse"
+    },
+    {
+      "id": "github-sandcastle",
+      "title": "Sandcastle 0.14.0, run locally",
+      "platform": "GitHub",
+      "date": "2026-11-15",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/sandcastle",
+      "takeaway": "Series B with a 7B local model failed the slugify task; Series C with a local 27B vLLM passed 3 of 3.",
+      "tags": ["sandcastle", "coding-agent", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/sandcastle"
+    },
+    {
+      "id": "github-session-logs-replay",
+      "title": "Session-log replay kit",
+      "platform": "GitHub",
+      "date": "2026-11-17",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/session-logs-replay",
+      "takeaway": "In 909 scoped sessions, 161 final done messages hid a substantive retry of the agent's own failed command, test, or check.",
+      "tags": ["session-logs", "coding-agent", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/session-logs-replay"
+    },
+    {
+      "id": "github-context-layer",
+      "title": "Context-layer harness and pgvector kit",
+      "platform": "GitHub",
+      "date": "2026-11-18",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer",
+      "takeaway": "After every join, move, or leave, the harness reads memory back instead of trusting the delete.",
+      "tags": ["pgvector", "agent-memory", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer"
+    },
+    {
+      "id": "github-prefix-reuse-3way",
+      "title": "Prefix reuse, three ways: vLLM vs SGLang vs Ollama",
+      "platform": "GitHub",
+      "date": "2026-11-24",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/prefix-reuse-3way",
+      "takeaway": "SGLang reused the entire shared prefix at 256, 1024, and 4096 tokens; vLLM reused in 528-token blocks on this hybrid model.",
+      "tags": ["prefix-cache", "vllm", "sglang", "ollama", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/prefix-reuse-3way"
+    },
+    {
+      "id": "github-loom-backend",
+      "title": "Loom backend for the context-layer harness",
+      "platform": "GitHub",
+      "date": "2026-12-24",
+      "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer/backends/loom",
+      "takeaway": "Loom runs as a peer in the context-layer harness, inside a sandbox, with memory writes mapped onto set, delete, clear, list, and search.",
+      "tags": ["loom", "agent-memory", "repro-kit"],
+      "repro": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer/backends/loom"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "channels": [
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "handle": "@the_local_node",
+      "url": "https://www.youtube.com/@the_local_node",
+      "publishes": "Shorts and walkthroughs of measured local runs. Each video points back to the kit that produced the numbers."
+    },
+    {
+      "id": "medium",
+      "name": "Medium",
+      "handle": "blog.graphers.io",
+      "url": "https://blog.graphers.io",
+      "publishes": "Longer essays: what broke, what the logs showed, and the measurement behind the claim."
+    },
+    {
+      "id": "linkedin",
+      "name": "LinkedIn",
+      "handle": "Maruthi Prithivirajan Lokananthan",
+      "url": "https://sg.linkedin.com/in/maruthi-prithivirajan-lokananthan",
+      "publishes": "Lab notes with the headline numbers, the caveat, and a link to the repro kit."
+    },
+    {
+      "id": "x",
+      "name": "X",
+      "handle": "@maruthiprithivi",
+      "url": "https://x.com/maruthiprithivi",
+      "publishes": "Short posts that carry the question, the result, and a link to the walkthrough or kit."
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "handle": "u/thelocalnode",
+      "url": "https://www.reddit.com/user/thelocalnode/",
+      "publishes": "Technical threads, including r/LocalLLM write-ups of the same measured runs."
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "handle": "maruthiprithivi/the-local-node",
+      "url": "https://github.com/maruthiprithivi/the-local-node",
+      "publishes": "Repro kits: commands, pins, raw outputs, and the scripts that re-derive the published numbers."
+    }
+  ]
+}

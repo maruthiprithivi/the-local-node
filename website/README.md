@@ -1,6 +1,6 @@
 # The Local Node website
 
-This directory contains the publishing app for [thelocalnode.dev](https://thelocalnode.dev). Learning materials stay in [`../tracks/`](../tracks/); this app turns them into guided pages.
+This directory contains the publishing app for [thelocalnode.dev](https://thelocalnode.dev). Learning materials stay in [`../tracks/`](../tracks/); this app turns them into guided pages. The public site uses The Local Node Brand Kit v2.1.
 
 ## Run locally
 
@@ -18,12 +18,15 @@ npm run dev
 ```text
 website/
 ├── ai-field-engineer/   Astro pages, lesson content, and search indexing
-├── scripts/             multi-track build and poster tools
+├── brand/               Brand Kit v2.1 tokens, fonts, logos, and drawings
+├── site/                Brand Kit page CSS and JS
+├── src/data/            verified catalogs for learnings, library, and benchmarks
+├── scripts/             multi-track build, hub pages, and poster tools
 ├── package.json         build, local server, and deploy commands
 └── wrangler.jsonc       Cloudflare domain and static asset settings
 ```
 
-The build places each course under its own URL path. For this track, edit the guided lessons in `ai-field-engineer/course/content/` and the runnable labs in `../tracks/ai-field-engineer/03-labs/`. Add another subject by creating its track directory and website source, then add its build step and home-page card in `scripts/build.mjs`.
+The 12-day course stays under `/ai-field-engineer/`. Hub routes are `/`, `/learnings/`, `/library/`, `/benchmarks/`, `/series/context-engine/`, `/videos/`, `/channels/`, `/about/`, `/privacy/`, and `/rss.xml`.
 
 ## Publish
 

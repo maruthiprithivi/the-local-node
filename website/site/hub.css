@@ -1,0 +1,23 @@
+/* Hub layouts on top of Brand Kit v2.1. Tokens only. */
+.hub-filters{display:grid;gap:var(--s-4);margin:0 0 var(--s-7)}
+.hub-filters .rowline{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:end}
+.hub-table{width:100%;border-collapse:collapse;margin-top:var(--s-5)}
+.hub-table th,.hub-table td{text-align:left;vertical-align:top;padding:var(--s-3) var(--s-3) var(--s-3) 0;border-bottom:1px solid var(--stroke-muted);font-size:var(--t-small);line-height:1.45}
+.hub-table th{font-weight:var(--w-name);color:var(--text-hi)}
+.hub-table td{color:var(--text-mid)}
+.hub-table a{font-weight:var(--w-name)}
+.measure{margin:var(--s-3) 0 0;padding:0;list-style:none}
+.measure li{padding:var(--s-3) 0;border-top:1px solid var(--stroke-muted)}
+.measure b{display:block;color:var(--text-hi);font-weight:var(--w-name)}
+.learn{padding:var(--s-6) 0;border-bottom:1px solid var(--stroke-muted)}
+.learn h2{font-size:var(--t-row);line-height:1.2}
+.learn .meta{margin:var(--s-2) 0}
+.actions{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-4)}
+.lib-item{padding:var(--s-6) 0;border-bottom:1px solid var(--stroke-muted)}
+.lib-item h2{font-size:var(--t-row)}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s-2);list-style:none;padding:0;margin:var(--s-3) 0 0}
+.tags li{font-size:var(--t-small);color:var(--text-mid)}
+.channel-list{display:grid;gap:var(--s-6)}
+.channel-list article{padding:var(--s-5) 0;border-bottom:1px solid var(--stroke-muted)}
+.empty-state{padding:var(--s-7) 0}
+@media(max-width:820px){.hub-table,.hub-table thead,.hub-table tbody,.hub-table th,.hub-table td,.hub-table tr{display:block}.hub-table thead{display:none}.hub-table tr{padding:var(--s-4) 0;border-bottom:1px solid var(--stroke-muted)}.hub-table td{border:0;padding:var(--s-1) 0}}

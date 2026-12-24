@@ -1,0 +1,14 @@
+{
+  "name": "thelocalnode",
+  "short_name": "thelocalnode",
+  "description": "Data and AI you can run on your own machine",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#62D68F",
+  "theme_color": "#62D68F",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
