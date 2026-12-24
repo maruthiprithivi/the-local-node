@@ -1,0 +1,29 @@
+date_sgt: 2026-12-11 12:11:25
+harness_git: 89a6bb6+cd968b8
+cpuset: 0-15
+harness_tree_sha256: c61e4b179b55a7ade9ddc8308ecdadd455ae468208ed6c8986428007661e62a8
+host: Linux 6.8.0-142-generic x86_64 cpus=28 mem_kb=65673324
+# Pins for the Loom sandbox arm (BL-0129, re-pinned BL-0211). Everything public, nothing needs a key.
+LOOM_TAG=v1.3.0
+LOOM_COMMIT=47b479dcdae4c089aef2690428fa4c9a8f54554c
+LOOM_IMAGE_INDEX=sha256:de44a3df7af74392c8fe149c360fa1d9c2f27ac579dd1a82ddaacbb99e373b5c
+LOOM_IMAGE_AMD64=sha256:6a5af8a379b2082449e8e21c001a35b10c41f91c1cc44856834642f8117ae93d
+LOOM_STACK_URL=https://github.com/ClickHouse/loom/releases/download/v1.3.0/loom-stack.tar.gz
+LOOM_STACK_SHA256=01f3f23a3e37e146a868b1a982dc427615d888d4e017116e2752274d671a6cfe
+CH_IMAGE=clickhouse/clickhouse-server
+CH_VERSION=26.10.4.207
+CH_IMAGE_INDEX=sha256:4f491abc44d9f4a1747c033c35ddd5bc385521305d85ca8251ba0824ff597035
+CH_IMAGE_AMD64=sha256:3c351e0b869e7e528f31eeef6407ef5b95b292e9dd462e192bb71d8627b8f2b2
+CH_BINARY_SHA256=9a095363b33d7cf52b49df5137d6391b7b2d0e74c70d63746965329609ab750f
+LLAMA_TAG=b12405
+LLAMA_URL=https://github.com/ggml-org/llama.cpp/releases/download/b12405/llama-b12405-bin-ubuntu-x64.tar.gz
+LLAMA_SHA256=deea31e01fe06beb93c61c3113f6bfb56f825651aa1fde432f8745a05e426bf4
+MODEL_URL=https://huggingface.co/Qwen/Qwen2.5-3B-instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf
+MODEL_SHA256=626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d
+RG_VERSION=14.1.1
+RG_URL=https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep-14.1.1-x86_64-unknown-linux-musl.tar.gz
+RG_SHA256=4cf9f2741e6c465ffdb7c26f38056a59e2a2544b51f7cc128ef28337eeae4d8e
+# corpus: the already-public the-local-node repo, pinned commit (BL-0211 code-index arm)
+CORPUS_REPO=https://github.com/maruthiprithivi/the-local-node.git
+CORPUS_COMMIT=e152661c671ec14acfde55af37f1a7a0b9f7b2f5
+bubblewrap 0.9.0

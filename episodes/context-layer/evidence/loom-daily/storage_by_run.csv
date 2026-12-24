@@ -1,0 +1,1 @@
+config,scenario,run,empty schema B,peak total B,peak payload B,peak live rows,final total B,final live rows,dead tuples at end,inserts,deletes,after VACUUM FULL B,database B

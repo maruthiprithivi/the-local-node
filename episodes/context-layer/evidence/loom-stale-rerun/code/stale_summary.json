@@ -1,0 +1,122 @@
+{
+ "n_rows": 60,
+ "n_scored": 57,
+ "n_error_rows": 0,
+ "n_never_linked_before_change": 3,
+ "error_rows": [],
+ "never_linked": [
+  {
+   "kind": "noop",
+   "name": "latest",
+   "state_before": "none",
+   "state_after": "none"
+  },
+  {
+   "kind": "bystander",
+   "name": "record",
+   "state_before": "none",
+   "state_after": "none"
+  },
+  {
+   "kind": "signature",
+   "name": "render",
+   "state_before": "none",
+   "state_after": "none"
+  }
+ ],
+ "link_wait_s": 303.73838925361633,
+ "by_kind": {
+  "rename": {
+   "n": 10,
+   "flagged": 10,
+   "states": {
+    "moved": 9,
+    "changed": 1
+   },
+   "flag_rate": 1.0,
+   "wilson95": [
+    0.722,
+    1
+   ]
+  },
+  "signature": {
+   "n": 9,
+   "flagged": 9,
+   "states": {
+    "changed": 9
+   },
+   "flag_rate": 1.0,
+   "wilson95": [
+    0.701,
+    1
+   ]
+  },
+  "delete": {
+   "n": 10,
+   "flagged": 10,
+   "states": {
+    "missing": 10
+   },
+   "flag_rate": 1.0,
+   "wilson95": [
+    0.722,
+    1
+   ]
+  },
+  "body": {
+   "n": 10,
+   "flagged": 10,
+   "states": {
+    "changed": 10
+   },
+   "flag_rate": 1.0,
+   "wilson95": [
+    0.722,
+    1
+   ]
+  },
+  "noop": {
+   "n": 9,
+   "flagged": 0,
+   "states": {
+    "fresh": 9
+   },
+   "flag_rate": 0.0,
+   "wilson95": [
+    0,
+    0.299
+   ]
+  },
+  "bystander": {
+   "n": 9,
+   "flagged": 0,
+   "states": {
+    "fresh": 9
+   },
+   "flag_rate": 0.0,
+   "wilson95": [
+    0,
+    0.299
+   ]
+  }
+ },
+ "stale_flag_rate_rename_signature_delete": 1.0,
+ "stale_flag_rate_strict_excluding_moved": 0.69,
+ "n_scripted_changes": 29,
+ "positive_control_body_flag_rate": 1.0,
+ "false_flag_rate_controls": 0.0,
+ "time_to_flag": {
+  "n": 39,
+  "p50_s": 16.6,
+  "p95_s": 20.5,
+  "max_s": 40.7
+ },
+ "hidden_from_default_search": {
+  "rename": 0,
+  "signature": 0,
+  "delete": 10,
+  "body": 0,
+  "noop": 0,
+  "bystander": 0
+ }
+}

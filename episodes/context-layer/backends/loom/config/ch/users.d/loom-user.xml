@@ -1,0 +1,10 @@
+<clickhouse>
+  <users>
+    <loom>
+      <password>loomdev</password>
+      <networks><ip>127.0.0.1</ip><ip>::1</ip></networks>
+      <profile>default</profile><quota>default</quota>
+      <access_management>1</access_management>
+    </loom>
+  </users>
+</clickhouse>

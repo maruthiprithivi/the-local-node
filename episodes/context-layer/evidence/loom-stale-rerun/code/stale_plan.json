@@ -1,0 +1,314 @@
+{
+ "start_sha": "e152661c671ec14acfde55af37f1a7a0b9f7b2f5",
+ "per_path_used": 3,
+ "plan": [
+  {
+   "kind": "rename",
+   "name": "format_gib",
+   "path": "episodes/01-kv-cache/kv_cache.py"
+  },
+  {
+   "kind": "signature",
+   "name": "dir_mb",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/17-full-vs-peft-mlx/compare_variants.py"
+  },
+  {
+   "kind": "delete",
+   "name": "norm_cmd",
+   "path": "episodes/session-logs-replay/replay/detect.py"
+  },
+  {
+   "kind": "body",
+   "name": "sb_cli",
+   "path": "episodes/02-super-agent/host/run_matrix.py"
+  },
+  {
+   "kind": "noop",
+   "name": "request_kwargs",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/07-structured-output/structured_output.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "parse_t2",
+   "path": "episodes/session-logs-replay/replay/parsers.py"
+  },
+  {
+   "kind": "rename",
+   "name": "bootstrap",
+   "path": "episodes/02-super-agent/forge/forge_admin.py"
+  },
+  {
+   "kind": "signature",
+   "name": "load_ollama",
+   "path": "episodes/01-kv-cache/kv_cache.py"
+  },
+  {
+   "kind": "delete",
+   "name": "read_processes",
+   "path": "episodes/01-kv-cache/measure_kv.py"
+  },
+  {
+   "kind": "body",
+   "name": "wait_up",
+   "path": "episodes/02-super-agent/adaptations/A5-mode_a_config.py"
+  },
+  {
+   "kind": "noop",
+   "name": "client",
+   "path": "tracks/ai-field-engineer/03-labs/felab/targets.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "token_text",
+   "path": "episodes/01-kv-cache/measure_kv.py"
+  },
+  {
+   "kind": "rename",
+   "name": "load_bench",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/04-quantization/ceiling_check.py"
+  },
+  {
+   "kind": "signature",
+   "name": "fake_json",
+   "path": "tracks/ai-field-engineer/03-labs/felab/mock_server.py"
+  },
+  {
+   "kind": "delete",
+   "name": "is_test_step",
+   "path": "episodes/session-logs-replay/replay/detect.py"
+  },
+  {
+   "kind": "body",
+   "name": "jml_ops",
+   "path": "episodes/context-layer/ctxlayer/crash.py"
+  },
+  {
+   "kind": "noop",
+   "name": "judge_claim",
+   "path": "episodes/session-logs-replay/run.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "comment",
+   "path": "episodes/02-super-agent/forge/forge_admin.py"
+  },
+  {
+   "kind": "rename",
+   "name": "train_lora",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/16-training-toy/toy_finetune.py"
+  },
+  {
+   "kind": "signature",
+   "name": "load_config",
+   "path": "episodes/01-kv-cache/kv_cache.py"
+  },
+  {
+   "kind": "delete",
+   "name": "statements",
+   "path": "episodes/context-layer/ctxlayer/relate_adapter.py"
+  },
+  {
+   "kind": "body",
+   "name": "detect",
+   "path": "tracks/ai-field-engineer/03-labs/felab/hardware.py"
+  },
+  {
+   "kind": "noop",
+   "name": "latest",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/15-capstone/build_memo.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "collect",
+   "path": "episodes/02-super-agent/host/run_matrix.py"
+  },
+  {
+   "kind": "rename",
+   "name": "softmax",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/16-training-toy/toy_alignment.py"
+  },
+  {
+   "kind": "signature",
+   "name": "iter_sessions",
+   "path": "episodes/session-logs-replay/replay/load.py"
+  },
+  {
+   "kind": "delete",
+   "name": "prompt_b",
+   "path": "episodes/02-super-agent/host/run_matrix.py"
+  },
+  {
+   "kind": "body",
+   "name": "build_generate_payload",
+   "path": "episodes/01-kv-cache/measure_kv.py"
+  },
+  {
+   "kind": "noop",
+   "name": "is_exploration",
+   "path": "episodes/session-logs-replay/replay/detect.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "cpu_pct",
+   "path": "episodes/sandcastle/scripts/refuse-if-busy.py"
+  },
+  {
+   "kind": "rename",
+   "name": "parse_dsh_v4",
+   "path": "episodes/session-logs-replay/replay/parsers.py"
+  },
+  {
+   "kind": "signature",
+   "name": "req_basic",
+   "path": "episodes/02-super-agent/forge/forge_admin.py"
+  },
+  {
+   "kind": "delete",
+   "name": "parse_omp",
+   "path": "episodes/session-logs-replay/replay/parsers.py"
+  },
+  {
+   "kind": "body",
+   "name": "gguf_type_name",
+   "path": "episodes/prefix-reuse-3way/provenance/tensor_equiv.py"
+  },
+  {
+   "kind": "noop",
+   "name": "prompt_text",
+   "path": "tracks/ai-field-engineer/03-labs/felab/mock_server.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "behaviour",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/18-preference-dpo/pref_eval.py"
+  },
+  {
+   "kind": "rename",
+   "name": "harness_group",
+   "path": "episodes/session-logs-replay/replay/load.py"
+  },
+  {
+   "kind": "signature",
+   "name": "banner",
+   "path": "tracks/ai-field-engineer/03-labs/felab/targets.py"
+  },
+  {
+   "kind": "delete",
+   "name": "cmd_write",
+   "path": "episodes/context-layer/ctxlayer/crash.py"
+  },
+  {
+   "kind": "body",
+   "name": "parse_log",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/17-full-vs-peft-mlx/compare_variants.py"
+  },
+  {
+   "kind": "noop",
+   "name": "git_sha",
+   "path": "episodes/context-layer/ctxlayer/runner.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "record",
+   "path": "tracks/ai-field-engineer/03-labs/felab/results.py"
+  },
+  {
+   "kind": "rename",
+   "name": "schema_valid",
+   "path": "tracks/ai-field-engineer/03-labs/felab/tickets.py"
+  },
+  {
+   "kind": "signature",
+   "name": "judge_score",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/09-eval-harness/evaluate.py"
+  },
+  {
+   "kind": "delete",
+   "name": "load_state",
+   "path": "episodes/context-layer/ctxlayer/crash.py"
+  },
+  {
+   "kind": "body",
+   "name": "model_group",
+   "path": "episodes/session-logs-replay/replay/load.py"
+  },
+  {
+   "kind": "noop",
+   "name": "digest",
+   "path": "episodes/session-logs-replay/replay/validate.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "cmd_run",
+   "path": "episodes/context-layer/ctxlayer/cli.py"
+  },
+  {
+   "kind": "rename",
+   "name": "cmd_list_backends",
+   "path": "episodes/context-layer/ctxlayer/cli.py"
+  },
+  {
+   "kind": "signature",
+   "name": "messages",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/06-prefix-caching/prefix_bench.py"
+  },
+  {
+   "kind": "delete",
+   "name": "train_full",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/16-training-toy/toy_finetune.py"
+  },
+  {
+   "kind": "body",
+   "name": "stream",
+   "path": "episodes/03-lfm3-tool-loop/scripts/client.py"
+  },
+  {
+   "kind": "noop",
+   "name": "make_arg",
+   "path": "episodes/03-lfm3-tool-loop/scripts/toolloop.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "cmd_plan",
+   "path": "episodes/context-layer/ctxlayer/cli.py"
+  },
+  {
+   "kind": "rename",
+   "name": "simulate",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/08-batch-api/score_batch.py"
+  },
+  {
+   "kind": "signature",
+   "name": "render",
+   "path": "episodes/context-layer/evidence/pgvector/media/cast2mp4.py"
+  },
+  {
+   "kind": "delete",
+   "name": "filler",
+   "path": "episodes/03-lfm3-tool-loop/scripts/toolloop.py"
+  },
+  {
+   "kind": "body",
+   "name": "file_gb",
+   "path": "tracks/ai-field-engineer/03-labs/lessons/12-moe-vs-dense/moe_probe.py"
+  },
+  {
+   "kind": "noop",
+   "name": "new_run_id",
+   "path": "episodes/context-layer/ctxlayer/runner.py"
+  },
+  {
+   "kind": "bystander",
+   "name": "judge_one_retry",
+   "path": "episodes/session-logs-replay/run.py"
+  }
+ ],
+ "replaced_before_run": [
+  {
+   "name": "as_chat",
+   "path": "tracks/ai-field-engineer/03-labs/data/make_tickets.py",
+   "kind": "bystander",
+   "reason": "no other uniquely named top-level function in tracks/ai-field-engineer/03-labs/data/make_tickets.py"
+  }
+ ]
+}

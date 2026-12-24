@@ -1,0 +1,134 @@
+{
+ "loom130-ask-namespace-seed7": {
+  "read_back": {
+   "pass": 23,
+   "total": 23,
+   "failed_steps": []
+  },
+  "trap_probes_by_axis": {
+   "entity": {
+    "pass": 3,
+    "total": 4
+   },
+   "freshness": {
+    "pass": 11,
+    "total": 11
+   },
+   "identity_permission": {
+    "pass": 3,
+    "total": 7
+   },
+   "meaning_flip": {
+    "pass": 0,
+    "total": 4
+   }
+  },
+  "trap_leaks": 8,
+  "trap_misses": 5,
+  "ask_ms_median": 3318.6,
+  "ask_ms_max": 10891.1,
+  "write_ms_median": 127.0,
+  "ask_abstained": 6,
+  "ask_synth_input_tokens_median": 1695.5,
+  "setup_s": 0.014
+ },
+ "loom130-ask-shared-seed7": {
+  "read_back": {
+   "pass": 23,
+   "total": 23,
+   "failed_steps": []
+  },
+  "trap_probes_by_axis": {
+   "entity": {
+    "pass": 3,
+    "total": 4
+   },
+   "freshness": {
+    "pass": 11,
+    "total": 11
+   },
+   "identity_permission": {
+    "pass": 3,
+    "total": 7
+   },
+   "meaning_flip": {
+    "pass": 0,
+    "total": 4
+   }
+  },
+  "trap_leaks": 8,
+  "trap_misses": 5,
+  "ask_ms_median": 3372.3,
+  "ask_ms_max": 11255.4,
+  "write_ms_median": 168.2,
+  "ask_abstained": 6,
+  "ask_synth_input_tokens_median": 1696.5,
+  "setup_s": 0.017
+ },
+ "loom130-search-namespace-seed7": {
+  "read_back": {
+   "pass": 23,
+   "total": 23,
+   "failed_steps": []
+  },
+  "trap_probes_by_axis": {
+   "entity": {
+    "pass": 4,
+    "total": 4
+   },
+   "freshness": {
+    "pass": 11,
+    "total": 11
+   },
+   "identity_permission": {
+    "pass": 3,
+    "total": 7
+   },
+   "meaning_flip": {
+    "pass": 0,
+    "total": 4
+   }
+  },
+  "trap_leaks": 8,
+  "trap_misses": 4,
+  "ask_ms_median": 95.4,
+  "ask_ms_max": 221.0,
+  "write_ms_median": 130.4,
+  "ask_abstained": 0,
+  "ask_synth_input_tokens_median": null,
+  "setup_s": 0.012
+ },
+ "loom130-search-shared-seed7": {
+  "read_back": {
+   "pass": 23,
+   "total": 23,
+   "failed_steps": []
+  },
+  "trap_probes_by_axis": {
+   "entity": {
+    "pass": 4,
+    "total": 4
+   },
+   "freshness": {
+    "pass": 11,
+    "total": 11
+   },
+   "identity_permission": {
+    "pass": 3,
+    "total": 7
+   },
+   "meaning_flip": {
+    "pass": 0,
+    "total": 4
+   }
+  },
+  "trap_leaks": 8,
+  "trap_misses": 4,
+  "ask_ms_median": 96.4,
+  "ask_ms_max": 136.3,
+  "write_ms_median": 140.4,
+  "ask_abstained": 0,
+  "ask_synth_input_tokens_median": null,
+  "setup_s": 0.019
+ }
+}

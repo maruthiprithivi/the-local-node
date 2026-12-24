@@ -1,0 +1,2 @@
+<jemalloc>: Number of CPUs detected is not deterministic. Per-CPU arena disabled.
+stack up: ch=8 llama=9 loom=341 at 2026-12-11T04:48:43Z (boot 18s)

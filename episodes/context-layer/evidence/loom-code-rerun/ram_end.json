@@ -1,0 +1,1 @@
+{'total_mib': 11563.8, 'by_name_mib': {'llama-server': 8799.5, 'clickhouse': 1335.5, 'python': 1309.2, 'ClickHouseWatch': 114.4, 'sh': 3.7, 'bwrap': 1.6}}

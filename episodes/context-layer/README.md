@@ -137,3 +137,48 @@ Same load guard, workload, seed, read backs, traps and report as pgvector. Start
 `neo4j:2026.10.2-community@sha256:4a2fd4f4...` (the DBMS Neo4j Desktop / Relate runs, file mode) with a random
 password kept only in the gitignored `.secrets/relate.env`, and tears it all down. The adapter and scripts are
 here so you can run it today; the Relate results, crash durability check and media ship with the Relate episode.
+
+## REPRODUCE
+
+> **Use at your own risk.** Everything here is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion; published results come from specific setups and may not transfer to yours.
+
+### Building the context engine, Block 2: ClickHouse Loom code index and stale memory
+
+This part of the kit reruns the Loom block: Loom v1.3.0 (commit `47b479dc`) with its bundled ClickHouse OSS 26.10.4.207, llama.cpp b12405 running Qwen2.5-3B-Instruct Q4_K_M on the CPU, and a code index of this public repo at commit `e152661`. Loom's code is public-repo code, so it only runs inside the bubblewrap sandbox in `backends/loom/`. All pins and sha256 checks are in `backends/loom/pins.env`.
+
+**Embedder disclosure.** Loom ran its bundled local **bge-small** embedder (384 dimensions, carried in the Loom image, nothing downloaded). It did **not** use the Qwen3-Embedding-0.6B embedder pinned for the other blocks of this series. The results below were produced with bge-small and are published as they are, with that difference disclosed.
+
+Needs Linux with `bwrap`, `git`, `curl`, `python3` 3.10 or newer, and about 12 GB of free RAM. `backends/loom/fetch.sh` is the only step that uses the network; it downloads the pinned public artefacts into `LOOM_HOME` (default `$HOME/loom-bl0211`) and checks their sha256. Inside the sandbox there is no network.
+
+From a clean checkout:
+
+```bash
+cd episodes/context-layer
+python3 -m venv .venv && .venv/bin/pip install -e .
+.venv/bin/python -m unittest discover -s tests          # offline tests
+
+# the three arms, one after the other (stale re-run, code arm with code.ask, daily-use arm), detached:
+LOOM_HOME=$HOME/loom-bl0211 tools/loom_ep2_detached.sh
+
+# or one arm at a time, in the foreground:
+./tools/repro_loom_code.sh                                                   # code-index arm + synthetic JML -> evidence/loom-code
+INNER=stale_inner.sh OUT=evidence/loom-stale ./tools/repro_loom_code.sh      # stale-memory arm
+INNER=daily_inner.sh OUT=evidence/loom-daily ./tools/repro_loom_code.sh      # daily-use arm
+```
+
+Each arm refuses to start at 85% load or memory, and its watchdog stops it at 95%. The code arm takes about 2.5 to 3 hours on 8 CPU threads.
+
+Check the committed results against the raw rows:
+
+```bash
+python3 tools/report_loom_code.py evidence/loom-stale-rerun evidence/loom-code-rerun
+python3 tools/verify_loom_numbers.py evidence/loom-stale-rerun evidence/loom-code-rerun --report evidence/loom-code-rerun/results.md
+( cd evidence/loom-stale-rerun && sha256sum -c SHA256SUMS )
+( cd evidence/loom-code-rerun && sha256sum -c SHA256SUMS )
+```
+
+The recorded runs are in `evidence/loom-stale-rerun/`, `evidence/loom-code-rerun/` and `evidence/loom-daily/` (11 Dec 2026 chain), with tables in `evidence/loom-code-rerun/results.md` and `evidence/loom-code-rerun/WRITEUP.md`.
+
+Evidence notes:
+- The ten raw fleet rows of the daily-use arm (`evidence/loom-daily/runs/loom130-daily-fleet-*.jsonl`) are not included, because that run used an earlier version of the fleet fixture with real roster names. The fleet fixtures in `daily/fixtures/` here use the pseudonymised roster, so a rerun of the daily arm uses those names. The daily totals are in `evidence/loom-daily/daily_summary.json` and `evidence/loom-daily/results.md`, and `sha256sum -c` in `evidence/loom-daily/` reports those ten files as missing.
+- A few comments and notes were edited for publication only to remove machine names and internal labels. No recorded number was changed.

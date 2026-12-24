@@ -1,0 +1,16 @@
+{
+ "n_questions": 30,
+ "n_error_rows": 0,
+ "n_scored": 30,
+ "file_at_5": 26,
+ "unit_at_5": 23,
+ "abstained": 0,
+ "latency": {
+  "n": 30,
+  "p50_s": 34.0985,
+  "p95_s": 61.4434,
+  "max_s": 64.0622
+ },
+ "no_citations": 0,
+ "note": "scored on the citations code.ask returns; the free-text answer is not graded"
+}

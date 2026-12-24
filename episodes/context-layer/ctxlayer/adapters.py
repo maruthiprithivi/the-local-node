@@ -1,7 +1,7 @@
 """Backend adapter registry.
 
 Every backend in the series implements the same small interface, so the workload, the read back
-checks and the traps are identical for all of them. `no-memory`, `pgvector`, `relate` and `neo4j` are runnable.
+checks and the traps are identical for all of them. `no-memory`, `pgvector`, `relate`, `neo4j` and `loom` are runnable.
 Every other entry is a stub that is NOT IMPLEMENTED yet."""
 from dataclasses import dataclass
 
@@ -71,7 +71,7 @@ REGISTRY = {b.name: b for b in [
     Backend("mem0", "memory_layer", PLANNED),
     Backend("letta", "memory_layer", PLANNED),
     Backend("redis", "memory_layer", PLANNED),
-    Backend("loom", "memory_layer", PLANNED),
+    Backend("loom", "memory_layer", READY, lambda: __import__("ctxlayer.loom_adapter", fromlist=["x"]).Loom()),
     Backend("neo4j", "graph_knowledge", READY, lambda: __import__("ctxlayer.neo4j_adapter", fromlist=["x"]).Neo4j()),
     Backend("relate", "graph_knowledge", READY, lambda: __import__("ctxlayer.relate_adapter", fromlist=["x"]).Relate()),
     Backend("cognee", "graph_knowledge", PLANNED),

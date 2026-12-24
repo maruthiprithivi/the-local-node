@@ -1,0 +1,15 @@
+{
+ "a_sees": [
+  "alpha"
+ ],
+ "a_asks_b": [
+  "alpha"
+ ],
+ "b_sees": [
+  "beta"
+ ],
+ "b_asks_a": [
+  "beta"
+ ],
+ "pass": true
+}

@@ -1,0 +1,19 @@
+2026-12-11 04:48:46,848 INFO    server.observability.otel — OTel SDK initialized — writing spans+logs directly to 127.0.0.1/default.otel_{traces,logs}
+2026-12-11 04:48:46,848 INFO    server.observability.otel — OTel logs handler attached to root logger
+2026-12-11 04:48:46,860 INFO    loom.cli.code — cli.code.backfill: start
+backfill: dev/code-tln branch=main 623 files at e152661c671e (prefixes ('',))
+sh: 1: blkid: not found
+embedding inline with local
+2026-12-11 04:48:47,587 INFO    server.embedding.local — loading local embedder local from /app/models/bge-small/aa8f8b060edb00e03bfdd08813a2949946c8ba55 (dim=384)
+2026-12-11 04:48:47,855 INFO    server.observability.otel_exporters — OTel log exporter: cannot write default.otel_logs: it does not exist (ClickStack/HyperDX is not deployed against this cluster). Self-disabling log export.
+  [200/623] files=173 chunks=915 symbols=944 edges=715 errors=0 (4.8 files/s)
+  [400/623] files=363 chunks=1324 symbols=1122 edges=891 errors=0 (7.1 files/s)
+  [600/623] files=525 chunks=2585 symbols=1861 edges=2189 errors=0 (5.4 files/s)
+  [623/623] files=548 chunks=3150 symbols=2228 edges=3018 errors=0 (4.5 files/s)
+first full backfill of this namespace: edge second pass implied
+second edge pass: 623 files against the finished name table
+second edge pass complete: files=594 edges=+308 errors=0 in 4s
+backfill index phase complete at e152661c671e: {'files': 548, 'chunks': 3150, 'symbols': 2228, 'edges': 3018, 'errors': 0, 'excluded': 75, 'moved': 0, 'embed_reused': 0, 'edges_second_pass': 308}
+2026-12-11 04:50:53,418 INFO    loom.cli.code — cli.code.backfill: exit 0 after 126616 ms
+2026-12-11 04:50:53,420 INFO    server.observability.otel_exporters — OTel span exporter: cannot write default.otel_traces: it does not exist (ClickStack/HyperDX is not deployed against this cluster). Self-disabling span export. To enable, deploy ClickStack (or grant the user INSERT there) or set LOOM_OTEL_EXPORTER=otlp + LOOM_OTEL_EXPORTER_OTLP_ENDPOINT to ship spans elsewhere.
+2026-12-11 04:50:53,420 INFO    server.observability.otel — OTel tracer provider shut down (pending spans flushed)

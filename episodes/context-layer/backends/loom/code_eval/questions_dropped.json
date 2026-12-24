@@ -1,0 +1,62 @@
+[
+ {
+  "id": "Q01",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q02",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q05",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q07",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q08",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q09",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q10",
+  "reason": "gold is not a single function"
+ },
+ {
+  "id": "Q11",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q12",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q13",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q14",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q15",
+  "reason": "score is defined 3 times in the checkout"
+ },
+ {
+  "id": "Q21",
+  "reason": "same gold as a question already in set A"
+ },
+ {
+  "id": "Q26",
+  "reason": "make is defined 2 times in the checkout"
+ },
+ {
+  "id": "Q30",
+  "reason": "gold is not a single function"
+ }
+]

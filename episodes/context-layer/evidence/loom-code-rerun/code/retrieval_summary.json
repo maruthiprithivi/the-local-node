@@ -1,0 +1,324 @@
+{
+ "tokenizer": "qwen2.5-llama.cpp",
+ "n_questions": 45,
+ "corpus_commit": "e152661c671ec14acfde55af37f1a7a0b9f7b2f5",
+ "arms": {
+  "loom_deployment_default": {
+   "n": 45,
+   "file_at_5": 41,
+   "file_at_5_rate": 0.911,
+   "file_wilson95": [
+    0.793,
+    0.965
+   ],
+   "latency": {
+    "n": 45,
+    "p50_s": 0.1413,
+    "p95_s": 0.2079,
+    "max_s": 0.2331
+   },
+   "prompt_tokens_median": 3006,
+   "prompt_tokens_mean": 3016.8,
+   "prompt_tokens_p95": 3979,
+   "unit_at_5": 37,
+   "unit_at_5_rate": 0.822,
+   "unit_wilson95": [
+    0.687,
+    0.907
+   ]
+  },
+  "loom_hybrid_rerank_none": {
+   "n": 45,
+   "file_at_5": 41,
+   "file_at_5_rate": 0.911,
+   "file_wilson95": [
+    0.793,
+    0.965
+   ],
+   "latency": {
+    "n": 45,
+    "p50_s": 0.1407,
+    "p95_s": 0.1899,
+    "max_s": 0.21
+   },
+   "prompt_tokens_median": 3004,
+   "prompt_tokens_mean": 3017.2,
+   "prompt_tokens_p95": 3981,
+   "unit_at_5": 37,
+   "unit_at_5_rate": 0.822,
+   "unit_wilson95": [
+    0.687,
+    0.907
+   ]
+  },
+  "loom_lexical_only": {
+   "n": 45,
+   "file_at_5": 24,
+   "file_at_5_rate": 0.533,
+   "file_wilson95": [
+    0.391,
+    0.671
+   ],
+   "latency": {
+    "n": 45,
+    "p50_s": 0.1188,
+    "p95_s": 0.1974,
+    "max_s": 0.2016
+   },
+   "prompt_tokens_median": 2837,
+   "prompt_tokens_mean": 2768.6,
+   "prompt_tokens_p95": 3335,
+   "unit_at_5": 23,
+   "unit_at_5_rate": 0.511,
+   "unit_wilson95": [
+    0.37,
+    0.65
+   ]
+  },
+  "loom_vector_only": {
+   "n": 45,
+   "file_at_5": 43,
+   "file_at_5_rate": 0.956,
+   "file_wilson95": [
+    0.852,
+    0.988
+   ],
+   "latency": {
+    "n": 45,
+    "p50_s": 0.1134,
+    "p95_s": 0.1474,
+    "max_s": 0.1739
+   },
+   "prompt_tokens_median": 3001,
+   "prompt_tokens_mean": 3002.7,
+   "prompt_tokens_p95": 4101,
+   "unit_at_5": 39,
+   "unit_at_5_rate": 0.867,
+   "unit_wilson95": [
+    0.738,
+    0.937
+   ]
+  },
+  "ripgrep_all_text_files": {
+   "n": 45,
+   "file_at_5": 27,
+   "file_at_5_rate": 0.6,
+   "file_wilson95": [
+    0.455,
+    0.73
+   ],
+   "latency": {
+    "n": 45,
+    "p50_s": 0.0988,
+    "p95_s": 0.14,
+    "max_s": 0.1446
+   },
+   "prompt_tokens_median": 35140,
+   "prompt_tokens_mean": 40495.1,
+   "prompt_tokens_p95": 82527,
+   "prompt_tokens_capped_10k_chars_median": 3176
+  },
+  "ripgrep_code_files_only": {
+   "n": 45,
+   "file_at_5": 41,
+   "file_at_5_rate": 0.911,
+   "file_wilson95": [
+    0.793,
+    0.965
+   ],
+   "latency": {
+    "n": 45,
+    "p50_s": 0.0749,
+    "p95_s": 0.106,
+    "max_s": 0.1081
+   },
+   "prompt_tokens_median": 19320,
+   "prompt_tokens_mean": 21113.4,
+   "prompt_tokens_p95": 38040,
+   "prompt_tokens_capped_10k_chars_median": 3215
+  }
+ },
+ "by_tier": {
+  "loom_deployment_default": {
+   "named": {
+    "n": 13,
+    "file_at_5": 12,
+    "unit_at_5": 12
+   },
+   "partial": {
+    "n": 19,
+    "file_at_5": 17,
+    "unit_at_5": 14
+   },
+   "paraphrase": {
+    "n": 13,
+    "file_at_5": 12,
+    "unit_at_5": 11
+   }
+  },
+  "loom_hybrid_rerank_none": {
+   "named": {
+    "n": 13,
+    "file_at_5": 12,
+    "unit_at_5": 12
+   },
+   "partial": {
+    "n": 19,
+    "file_at_5": 17,
+    "unit_at_5": 14
+   },
+   "paraphrase": {
+    "n": 13,
+    "file_at_5": 12,
+    "unit_at_5": 11
+   }
+  },
+  "loom_lexical_only": {
+   "named": {
+    "n": 13,
+    "file_at_5": 8,
+    "unit_at_5": 7
+   },
+   "partial": {
+    "n": 19,
+    "file_at_5": 10,
+    "unit_at_5": 10
+   },
+   "paraphrase": {
+    "n": 13,
+    "file_at_5": 6,
+    "unit_at_5": 6
+   }
+  },
+  "loom_vector_only": {
+   "named": {
+    "n": 13,
+    "file_at_5": 13,
+    "unit_at_5": 12
+   },
+   "partial": {
+    "n": 19,
+    "file_at_5": 18,
+    "unit_at_5": 17
+   },
+   "paraphrase": {
+    "n": 13,
+    "file_at_5": 12,
+    "unit_at_5": 10
+   }
+  },
+  "ripgrep_all_text_files": {
+   "named": {
+    "n": 13,
+    "file_at_5": 6
+   },
+   "partial": {
+    "n": 19,
+    "file_at_5": 12
+   },
+   "paraphrase": {
+    "n": 13,
+    "file_at_5": 9
+   }
+  },
+  "ripgrep_code_files_only": {
+   "named": {
+    "n": 13,
+    "file_at_5": 13
+   },
+   "partial": {
+    "n": 19,
+    "file_at_5": 17
+   },
+   "paraphrase": {
+    "n": 13,
+    "file_at_5": 11
+   }
+  }
+ },
+ "by_set": {
+  "loom_deployment_default": {
+   "A": {
+    "n": 30,
+    "file_at_5": 27
+   },
+   "B": {
+    "n": 15,
+    "file_at_5": 14
+   }
+  },
+  "loom_hybrid_rerank_none": {
+   "A": {
+    "n": 30,
+    "file_at_5": 27
+   },
+   "B": {
+    "n": 15,
+    "file_at_5": 14
+   }
+  },
+  "loom_lexical_only": {
+   "A": {
+    "n": 30,
+    "file_at_5": 14
+   },
+   "B": {
+    "n": 15,
+    "file_at_5": 10
+   }
+  },
+  "loom_vector_only": {
+   "A": {
+    "n": 30,
+    "file_at_5": 28
+   },
+   "B": {
+    "n": 15,
+    "file_at_5": 15
+   }
+  },
+  "ripgrep_all_text_files": {
+   "A": {
+    "n": 30,
+    "file_at_5": 16
+   },
+   "B": {
+    "n": 15,
+    "file_at_5": 11
+   }
+  },
+  "ripgrep_code_files_only": {
+   "A": {
+    "n": 30,
+    "file_at_5": 26
+   },
+   "B": {
+    "n": 15,
+    "file_at_5": 15
+   }
+  }
+ },
+ "stack_ram_mib": {
+  "max_during_queries": 7659.3,
+  "last": 7543.2,
+  "by_name_last": {
+   "llama-server": 5305.1,
+   "clickhouse": 1262.5,
+   "python": 856.0,
+   "ClickHouseWatch": 114.4,
+   "sh": 3.7,
+   "bwrap": 1.6
+  }
+ },
+ "index_counts": {
+  "code_files": 482,
+  "code_symbols": 2228,
+  "code_edges": 3315,
+  "code_pr_history": 0,
+  "code_summaries": 0,
+  "code_context_packs": 0,
+  "code_chunks": 3150,
+  "code_chunks_embedded": 3150,
+  "code_chunks_embeddable": 3150
+ }
+}

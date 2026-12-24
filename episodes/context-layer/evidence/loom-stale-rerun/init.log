@@ -1,0 +1,12 @@
+2026-12-11 04:11:45,498 INFO    server.observability.otel — OTel SDK initialized — writing spans+logs directly to 127.0.0.1/default.otel_{traces,logs}
+2026-12-11 04:11:45,499 INFO    server.observability.otel — OTel logs handler attached to root logger
+2026-12-11 04:11:45,511 INFO    loom.cli.code — cli.code.init: start
+cloning /state/remote/the-local-node.git -> /app/var/code_repos/the-local-node.git (bare; waits for a clone already running, then at most 1800s, code_bootstrap_clone_timeout_s)…
+seeded code_index_state for (dev, code-tln)
+2026-12-11 04:11:45,857 INFO    loom.code_index.registry — registered code namespace dev/code-tln (kind=code, classification=standard)
+registered code namespace dev/code-tln
+next: loom code backfill --embed   (or --phase index, then --phase embed)
+2026-12-11 04:11:45,984 INFO    loom.cli.code — cli.code.init: exit 0 after 532 ms
+2026-12-11 04:11:45,985 INFO    server.observability.otel_exporters — OTel span exporter: cannot write default.otel_traces: it does not exist (ClickStack/HyperDX is not deployed against this cluster). Self-disabling span export. To enable, deploy ClickStack (or grant the user INSERT there) or set LOOM_OTEL_EXPORTER=otlp + LOOM_OTEL_EXPORTER_OTLP_ENDPOINT to ship spans elsewhere.
+2026-12-11 04:11:45,985 INFO    server.observability.otel — OTel tracer provider shut down (pending spans flushed)
+2026-12-11 04:11:45,986 INFO    server.observability.otel_exporters — OTel log exporter: cannot write default.otel_logs: it does not exist (ClickStack/HyperDX is not deployed against this cluster). Self-disabling log export.

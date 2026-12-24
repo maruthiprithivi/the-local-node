@@ -80,6 +80,8 @@ def run(wl, backend, entity_filter=None, out="runs", run_id=None):
                 ans = a.ask(t.asker, t.ask, t.about); rec["ask_s"] = time.perf_counter() - t0
                 rec.update(axis=t.axis, asker=t.asker, about=t.about, ask=t.ask, probe=pr, tag=t.tag,
                            answer=sorted(ans), tokens_added=approx_tokens(ans))
+                if getattr(a, "ask_detail", None) is not None:
+                    rec["ask_detail"] = a.ask_detail
                 if pr is not None:
                     rec.update(score_probe(pr, ans)); rec["scored"] = True
                 else:

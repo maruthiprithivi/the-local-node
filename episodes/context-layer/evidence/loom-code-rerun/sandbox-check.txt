@@ -1,0 +1,8 @@
+blocked 1.1.1.1 OSError
+blocked ghcr.io gaierror
+blocked github.com gaierror
+blocked huggingface.co gaierror
+blocked api.openai.com gaierror
+key-like env inherited: none
+root fs read-only: Read-only file system
+home: /state

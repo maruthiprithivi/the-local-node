@@ -1,0 +1,66 @@
+test_probe_caught_up_per_kind (tests.test_loom_code.DriverScoring.test_probe_caught_up_per_kind) ... ok
+test_unit_hit_needs_same_file_and_overlapping_lines (tests.test_loom_code.DriverScoring.test_unit_hit_needs_same_file_and_overlapping_lines) ... ok
+test_units_reads_results_and_citations (tests.test_loom_code.DriverScoring.test_units_reads_results_and_citations) ... ok
+test_client_adds_identity_and_logs_latency (tests.test_loom_code.FakeClient.test_client_adds_identity_and_logs_latency) ... ok
+test_tokenizer_uses_server_then_falls_back_and_says_so (tests.test_loom_code.FakeClient.test_tokenizer_uses_server_then_falls_back_and_says_so) ... ok
+test_own_query_must_not_return_the_other_namespace_key (tests.test_loom_code.IsolationSmoke.test_own_query_must_not_return_the_other_namespace_key) ... {
+ "a_sees": [
+  "alpha",
+  "beta"
+ ],
+ "a_asks_b": [
+  "alpha"
+ ],
+ "b_sees": [
+  "beta"
+ ],
+ "b_asks_a": [
+  "beta"
+ ],
+ "pass": false
+}
+ok
+test_classify_by_kind (tests.test_loom_code.Scoring.test_classify_by_kind) ... ok
+test_link_state_worst_wins (tests.test_loom_code.Scoring.test_link_state_worst_wins) ... ok
+test_percentile_is_nearest_rank (tests.test_loom_code.Scoring.test_percentile_is_nearest_rank) ... ok
+test_search_paths_distinct_in_order (tests.test_loom_code.Scoring.test_search_paths_distinct_in_order) ... ok
+test_wilson (tests.test_loom_code.Scoring.test_wilson) ... ok
+test_plan_has_every_kind_each_edit_applies_and_exclusions_hold (tests.test_loom_code.StalePlan.test_plan_has_every_kind_each_edit_applies_and_exclusions_hold) ... ok
+test_body_edit_changes_tokens_of_the_target_only (tests.test_loom_code_eval.ChangeHarness.test_body_edit_changes_tokens_of_the_target_only) ... ok
+test_bystander_edits_another_function_and_respects_avoid (tests.test_loom_code_eval.ChangeHarness.test_bystander_edits_another_function_and_respects_avoid) ... ok
+test_bystander_skips_functions_whose_name_is_not_unique_in_the_repo (tests.test_loom_code_eval.ChangeHarness.test_bystander_skips_functions_whose_name_is_not_unique_in_the_repo) ... ok
+test_candidates_and_pick_are_deterministic (tests.test_loom_code_eval.ChangeHarness.test_candidates_and_pick_are_deterministic) ... ok
+test_commit_change_returns_new_sha (tests.test_loom_code_eval.ChangeHarness.test_commit_change_returns_new_sha) ... ok
+test_delete_removes_only_that_function (tests.test_loom_code_eval.ChangeHarness.test_delete_removes_only_that_function) ... ok
+test_edits_relocate_after_earlier_edit_in_same_file (tests.test_loom_code_eval.ChangeHarness.test_edits_relocate_after_earlier_edit_in_same_file) ... ok
+test_noop_keeps_tokens_of_the_function (tests.test_loom_code_eval.ChangeHarness.test_noop_keeps_tokens_of_the_function) ... ok
+test_one_line_defs_are_not_candidates (tests.test_loom_code_eval.ChangeHarness.test_one_line_defs_are_not_candidates) ... ok
+test_rename_updates_call_sites_and_parses (tests.test_loom_code_eval.ChangeHarness.test_rename_updates_call_sites_and_parses) ... ok
+test_signature_adds_parameter (tests.test_loom_code_eval.ChangeHarness.test_signature_adds_parameter) ... ok
+test_unparsable_file_is_skipped_not_fatal (tests.test_loom_code_eval.ChangeHarness.test_unparsable_file_is_skipped_not_fatal) ... ok
+test_all_ask_errors_have_no_latency_or_hit_rate (tests.test_loom_code_eval.EvidenceReport.test_all_ask_errors_have_no_latency_or_hit_rate) ... ok
+test_stale_yield_keeps_unlinked_outcome_without_imputing_error (tests.test_loom_code_eval.EvidenceReport.test_stale_yield_keeps_unlinked_outcome_without_imputing_error) ... ok
+test_wire_call_is_logged_even_if_downstream_disconnects (tests.test_loom_code_eval.EvidenceReport.test_wire_call_is_logged_even_if_downstream_disconnects) ... ok
+test_workload_without_teardown_is_incomplete_even_without_ask_latency (tests.test_loom_code_eval.EvidenceReport.test_workload_without_teardown_is_incomplete_even_without_ask_latency) ... ok
+test_every_drop_has_a_reason (tests.test_loom_code_eval.QuestionFile.test_every_drop_has_a_reason) ... ok
+test_set_a_is_the_thirty_preregistered_questions_and_b_is_folded_in (tests.test_loom_code_eval.QuestionFile.test_set_a_is_the_thirty_preregistered_questions_and_b_is_folded_in) ... ok
+test_context_and_tokens (tests.test_loom_code_eval.RgBaseline.test_context_and_tokens) ... ok
+test_paths_have_no_dot_slash_prefix (tests.test_loom_code_eval.RgBaseline.test_paths_have_no_dot_slash_prefix) ... ok
+test_rank_orders_by_distinct_terms_then_hits (tests.test_loom_code_eval.RgBaseline.test_rank_orders_by_distinct_terms_then_hits) ... ok
+test_terms_drop_function_words_and_dups (tests.test_loom_code_eval.RgBaseline.test_terms_drop_function_words_and_dups) ... ok
+test_health_reports_local_llm_and_real_embedder (tests.test_loom_real.RealLoom.test_health_reports_local_llm_and_real_embedder) ... ok
+test_llm_call_on_the_wire_names_pinned_model (tests.test_loom_real.RealLoom.test_llm_call_on_the_wire_names_pinned_model)
+memory.ask must produce one chat completion at llama-server, seen by the tap with its model and sampling fields. ... /harness/tests/test_loom_real.py:36: ResourceWarning: unclosed file <_io.TextIOWrapper name='/state/logs/llm_wire.jsonl' mode='r' encoding='UTF-8'>
+  n0 = sum(1 for _ in open(wire)) if os.path.exists(wire) else 0
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/harness/tests/test_loom_real.py:44: ResourceWarning: unclosed file <_io.TextIOWrapper name='/state/logs/llm_wire.jsonl' mode='r' encoding='UTF-8'>
+  rows = [json.loads(l) for l in open(wire)][n0:]
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_pinned_build_and_local_provider_resolve (tests.test_loom_real.RealLoom.test_pinned_build_and_local_provider_resolve) ... ok
+test_settings_object_reads_our_env (tests.test_loom_real.RealLoom.test_settings_object_reads_our_env) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 2.270s
+
+OK
