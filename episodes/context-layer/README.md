@@ -142,6 +142,32 @@ here so you can run it today; the Relate results, crash durability check and med
 
 > **Use at your own risk.** Everything here is provided "as is", with no warranty of any kind. Run it only on your own hardware, at your own risk and discretion; published results come from specific setups and may not transfer to yours.
 
+### Episode 1: pgvector batch (storage and cost, HR/IdP and fleet daily use, three configs)
+
+`tools/repro_pgvector_batch.sh` reruns the pgvector re-audit batch on your own machine: the synthetic Nov 14 workload 5 times, the HR feed and IdP log over 5 seeds, the fleet registry over 5 seeds, and storage at 1,000, 5,000 and 15,000 people, in the three labelled configs `stock`, `topk20` and `hnsw`. No GPU and no paid API. It needs bash, `python3`, and either Docker or your own Postgres with the pgvector extension.
+
+From a clean checkout, with Docker running:
+
+```bash
+cd episodes/context-layer
+python3 -m venv .venv && .venv/bin/pip install -e .    # the report step needs PyYAML from this install
+PYTHON=.venv/bin/python ./tools/repro_pgvector_batch.sh
+```
+
+With Docker (the default, `MODE=docker`), the script pulls `pgvector/pgvector:0.8.0-pg17` and `python:3.12-slim` if they are not already present, then for each config starts a database container and a client container on a private Docker network with no published port. The database gets a random throwaway password (never printed), and the database is capped at 2 GB and 2 CPUs, the client at 1 GB and 1 CPU. It refuses to start a config at 85% host load or memory. When it finishes, or on exit, it removes the containers, the networks and any image it pulled itself.
+
+To use your own Postgres with the pgvector extension instead, and a role that may create tables:
+
+```bash
+CTXLAYER_PG_DSN=postgresql://user:pass@127.0.0.1:5432/dbname MODE=dsn PYTHON=.venv/bin/python ./tools/repro_pgvector_batch.sh
+```
+
+In `MODE=dsn`, `PYTHON` must have `psycopg` 3 and PyYAML. The driver drops and recreates the memory table in that database, so point it at a scratch database. The cgroup counters (CPU, memory, IO) are then read from whatever cgroup the server runs in, often the whole host, so they are not database-only figures. The Postgres version, host and caps differ from the published batch, so correctness must match but storage and timings may not.
+
+Options, set as environment variables: `OUT` (default `evidence/pgvector-rerun`), `BATCH` (default `pgvector-<UTC timestamp>`), `SEEDS` (default `7,11,13,17,19`), `SYN_RUNS` (default `5`), `SCALE` (default `1000,5000,15000`), `CONFIGS` (default `"stock topk20 hnsw"`) and `PYTHON` (default `python3`). Embeddings are the deterministic hash embedder by default. `CTXLAYER_EMBEDDER=cache` (a real embedding model, vectors read from a cache made by `tools/embed.py`) works only with `MODE=dsn`; with Docker the script stops with an error.
+
+Output goes to `$OUT/$BATCH/<config>/part1/`. The script then writes `results.md` and `extra.md` plus CSVs in `$OUT/$BATCH/`. Compare the correctness table with `evidence/pgvector/REAUDIT-20261129.md`. The committed batches are `evidence/pgvector/pgvector-20261203T161144Z/` and, with the real embedder, `evidence/pgvector/pgvector-qwen3-20261207T015942Z/`; `evidence/pgvector/README.md` lists every batch.
+
 ### Building the context engine, Block 2: ClickHouse Loom code index and stale memory
 
 This part of the kit reruns the Loom block: Loom v1.3.0 (commit `47b479dc`) with its bundled ClickHouse OSS 26.10.4.207, llama.cpp b12405 running Qwen2.5-3B-Instruct Q4_K_M on the CPU, and a code index of this public repo at commit `e152661`. Loom's code is public-repo code, so it only runs inside the bubblewrap sandbox in `backends/loom/`. All pins and sha256 checks are in `backends/loom/pins.env`.

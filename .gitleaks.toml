@@ -1,12 +1,23 @@
-# Allowlists exactly one thing: the keys_sha256 field in the Qwen batch's embed-manifest.json. That field is a 64 hex SHA-256
-# of the embed cache keys, not a secret; the default generic-api-key rule flags its entropy. All default rules stay on, so any
-# other finding anywhere in the repository still fails the scan.
-title = "Allow the keys_sha256 digest in the Qwen embed manifest"
+# Allowlists exactly two things, both non-secrets. All default rules stay on, so any other finding anywhere in the repository
+# still fails the scan.
+# 1. The keys_sha256 field in the Qwen batch's embed-manifest.json: a 64 hex SHA-256 of the embed cache keys. The default
+#    generic-api-key rule flags its entropy.
+# 2. The "tokenizer": "qwen2.5-llama.cpp" line in the two Loom code-rerun result files: the name of the tokenizer backend
+#    Loom used, not a key. The default generic-api-key rule flags it.
+title = "Allow two known non-secret lines"
 [extend]
 useDefault = true
-[allowlist]
+
+[[allowlists]]
 description = "keys_sha256 digest line in embed-manifest.json"
 condition = "AND"
 paths = ['''episodes/context-layer/evidence/pgvector/pgvector-qwen3-20261207T015942Z/embed-manifest\.json$''']
 regexTarget = "line"
 regexes = ['''^\s*"keys_sha256": "[0-9a-f]{64}",?\s*$''']
+
+[[allowlists]]
+description = "tokenizer name line in the Loom code-rerun results"
+condition = "AND"
+paths = ['''^episodes/context-layer/evidence/loom-code-rerun/(code/retrieval_summary\.json|retrieval\.log)$''']
+regexTarget = "line"
+regexes = ['''^\s*"tokenizer": "qwen2\.5-llama\.cpp",?\s*$''']
