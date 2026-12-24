@@ -1,0 +1,919 @@
+{
+ "workload": "paraphrases-v1",
+ "status": "frozen",
+ "synthetic": true,
+ "intents": [
+  {
+   "intent": "new-hire-ticket-access",
+   "theme": "jml-access",
+   "questions": [
+    "Do new employees automatically gain access to the ticket queue upon joining Example Co?",
+    "Is the ticket queue accessible to staff members immediately after they are hired?",
+    "When a person starts at Example Co, do they get immediate entry to the ticket queue?",
+    "Are incoming employees granted permissions to view the ticket queue from day one?",
+    "Does joining Example Co result in automatic access to the internal ticket queue system?"
+   ]
+  },
+  {
+   "intent": "new-hire-kb-access",
+   "theme": "jml-access",
+   "questions": [
+    "Can newly hired staff view the support knowledge base right away?",
+    "Is the support KB available to employees as soon as they join Example Co?",
+    "Do new team members receive access to the support KB during onboarding?",
+    "Are incoming hires allowed to read the support knowledge base immediately?",
+    "Upon starting at Example Co, does an employee get instant access to the support KB?"
+   ]
+  },
+  {
+   "intent": "new-hire-ledger-read",
+   "theme": "jml-access",
+   "questions": [
+    "Do employees joining Example Co get read-only access to the financial ledger?",
+    "Is the ledger readable by new hires from their first day?",
+    "Can new staff members view the ledger data immediately after joining?",
+    "Are incoming employees granted permission to read the ledger upon hire?",
+    "Does a new employee at Example Co have access to read the ledger right away?"
+   ]
+  },
+  {
+   "intent": "new-hire-expense-review",
+   "theme": "jml-access",
+   "questions": [
+    "Can new employees review expense reports immediately after joining Example Co?",
+    "Is the expense review tool accessible to staff members upon their initial hire?",
+    "Do incoming hires have permission to check the expense review system from day one?",
+    "Are new team members allowed to inspect expense data as soon as they start?",
+    "When someone joins Example Co, do they automatically get access to the expense review interface?"
+   ]
+  },
+  {
+   "intent": "new-hire-deploy-console",
+   "theme": "jml-access",
+   "questions": [
+    "Do new hires have access to the deploy console immediately?",
+    "Is the deploy console available to employees right after they join Example Co?",
+    "Can staff members view the deploy console from their first day?",
+    "Are incoming employees granted entry to the deploy console upon starting?",
+    "Upon joining Example Co, does a new employee get access to the deploy console?"
+   ]
+  },
+  {
+   "intent": "new-hire-build-logs",
+   "theme": "jml-access",
+   "questions": [
+    "Can new employees see build logs immediately after joining?",
+    "Is the build log system accessible to staff members upon their hire?",
+    "Do incoming hires have permission to view build logs from day one?",
+    "Are new team members allowed to inspect build logs as soon as they start?",
+    "When someone joins Example Co, do they automatically get access to the build logs?"
+   ]
+  },
+  {
+   "intent": "team-transfer-access-update",
+   "theme": "jml-access",
+   "questions": [
+    "How does moving to a different team affect an employee's system access rights?",
+    "What happens to system permissions when an employee transfers teams at Example Co?",
+    "Does changing teams within Example Co alter which internal systems an employee can access?",
+    "If an employee moves teams, are their access credentials to internal tools updated?",
+    "How are system access levels adjusted when an employee switches teams at Example Co?"
+   ]
+  },
+  {
+   "intent": "team-transfer-ticket-access",
+   "theme": "jml-access",
+   "questions": [
+    "Does an employee keep ticket queue access when they move teams?",
+    "Is ticket queue permission retained after a team transfer at Example Co?",
+    "Do staff members lose or keep ticket queue access upon changing teams?",
+    "If an employee transfers teams, do they still have access to the ticket queue?",
+    "Does a team change at Example Co impact an employee's ability to view the ticket queue?"
+   ]
+  },
+  {
+   "intent": "team-transfer-kb-access",
+   "theme": "jml-access",
+   "questions": [
+    "Does support KB access change when an employee moves teams?",
+    "Is the support knowledge base still accessible after a team transfer?",
+    "Do staff members retain support KB permissions upon changing teams?",
+    "If an employee switches teams, do they still have access to the support KB?",
+    "Does a team change at Example Co affect an employee's ability to read the support KB?"
+   ]
+  },
+  {
+   "intent": "team-transfer-ledger-read",
+   "theme": "jml-access",
+   "questions": [
+    "Does ledger read access change when an employee moves teams?",
+    "Is the ledger still readable after a team transfer at Example Co?",
+    "Do staff members retain ledger read permissions upon changing teams?",
+    "If an employee switches teams, do they still have access to read the ledger?",
+    "Does a team change at Example Co affect an employee's ability to view the ledger?"
+   ]
+  },
+  {
+   "intent": "team-transfer-expense-review",
+   "theme": "jml-access",
+   "questions": [
+    "Does expense review access change when an employee moves teams?",
+    "Is the expense review tool still accessible after a team transfer?",
+    "Do staff members retain expense review permissions upon changing teams?",
+    "If an employee switches teams, do they still have access to the expense review system?",
+    "Does a team change at Example Co affect an employee's ability to review expenses?"
+   ]
+  },
+  {
+   "intent": "team-transfer-deploy-console",
+   "theme": "jml-access",
+   "questions": [
+    "Does deploy console access change when an employee moves teams?",
+    "Is the deploy console still accessible after a team transfer at Example Co?",
+    "Do staff members retain deploy console permissions upon changing teams?",
+    "If an employee switches teams, do they still have access to the deploy console?",
+    "Does a team change at Example Co affect an employee's ability to use the deploy console?"
+   ]
+  },
+  {
+   "intent": "ai-agent-ownership",
+   "theme": "jml-agents",
+   "questions": [
+    "Who is the responsible party for the AI agents currently deployed at Example Co?",
+    "Which individuals or teams hold ownership rights over the non-human AI identities within our organization?",
+    "Who is listed as the owner of a given AI agent instance at Example Co?",
+    "Is there a designated human owner for every AI agent operating in our environment?",
+    "Who is assigned as the human owner of a newly created AI agent at Example Co?"
+   ]
+  },
+  {
+   "intent": "mcp-server-custody",
+   "theme": "jml-agents",
+   "questions": [
+    "Who is accountable for the MCP servers that connect our internal systems?",
+    "Which team maintains custody of the Model Context Protocol servers used by our employees?",
+    "Does Example Co assign a specific administrator to each MCP server deployment?",
+    "Who is responsible for the lifecycle and security of the MCP infrastructure within our company?",
+    "Who is recorded as the custodian of each MCP server integrated into our workflow?"
+   ]
+  },
+  {
+   "intent": "skill-provenance",
+   "theme": "jml-agents",
+   "questions": [
+    "Who owns the custom skills developed for our AI agents?",
+    "Is there a record of which employee created and currently owns each available skill?",
+    "How does the system track the ownership of specific AI skills at Example Co?",
+    "Who holds the rights to the proprietary skills attached to our non-human identities?",
+    "Can I identify the owner of a particular skill by looking at its metadata?"
+   ]
+  },
+  {
+   "intent": "tool-access-permissions",
+   "theme": "jml-agents",
+   "questions": [
+    "What tools are authorized for an AI agent to invoke under its current permissions?",
+    "How are the callable tools restricted for each non-human identity in our stack?",
+    "Which specific external services can an AI agent access under its current configuration?",
+    "What is the scope of tool access granted to the skills associated with a specific agent?",
+    "How does Example Co define the boundaries of tool usage for AI agents?"
+   ]
+  },
+  {
+   "intent": "agent-deactivation-on-exit",
+   "theme": "jml-agents",
+   "questions": [
+    "What happens to an AI agent when its owner resigns from Example Co?",
+    "Is an AI agent immediately deactivated if the responsible employee leaves the company?",
+    "Does Example Co deactivate an AI agent after its original owner departs?",
+    "Does the departure of an owner trigger any changes to the agent's operational status?",
+    "What is the standard procedure for handling AI agents when their owners exit the organization?"
+   ]
+  },
+  {
+   "intent": "mcp-server-transfer",
+   "theme": "jml-agents",
+   "questions": [
+    "Who takes over an MCP server when its assigned administrator leaves?",
+    "Is there an automatic transfer protocol for MCP server ownership upon employee departure?",
+    "What occurs to the access rights of an MCP server if its owner is no longer with the company?",
+    "Does Example Co have a process for reassigning MCP servers to new owners after an exit?",
+    "Who is responsible for maintaining the MCP server after the original owner departs?"
+   ]
+  },
+  {
+   "intent": "skill-ownership-transfer",
+   "theme": "jml-agents",
+   "questions": [
+    "Who inherits the ownership of skills when the developer leaves the company?",
+    "Are skills automatically transferred to the company or another individual when their owner exits?",
+    "What happens to the permissions of a skill if its owner is no longer employed at Example Co?",
+    "Does the departure of a skill owner result in the skill being archived or reassigned?",
+    "How is the continuity of skill ownership ensured when an employee leaves?"
+   ]
+  },
+  {
+   "intent": "tool-revocation-on-exit",
+   "theme": "jml-agents",
+   "questions": [
+    "Are tool access rights for an AI agent revoked when its owner leaves?",
+    "Does the departure of an owner impact the tools available to their associated AI agent?",
+    "Who reviews the tool permissions of an agent after the owner's departure?",
+    "Is there an automatic reduction in tool access for agents whose owners have exited?",
+    "What is the policy for retaining or revoking tool access when an owner leaves Example Co?"
+   ]
+  },
+  {
+   "intent": "audit-trail-for-identities",
+   "theme": "jml-agents",
+   "questions": [
+    "How can I trace the ownership history of a non-human identity at Example Co?",
+    "Is there a log that shows which employees have owned a specific AI agent over time?",
+    "Where can I find the audit trail for ownership changes of MCP servers?",
+    "How can I see whether a skill's ownership was transferred when an employee departed?",
+    "How do we verify the current and past owners of our AI agents and servers?"
+   ]
+  },
+  {
+   "intent": "security-impact-of-exit",
+   "theme": "jml-agents",
+   "questions": [
+    "What security risks arise if an AI agent's owner leaves without a transition plan?",
+    "How does Example Co mitigate security threats when non-human identities lose their owners?",
+    "Does the departure of an owner create a security gap in the management of AI agents?",
+    "What measures are in place to secure tools and data when an owner exits?",
+    "How is the security posture of an MCP server affected by the departure of its administrator?"
+   ]
+  },
+  {
+   "intent": "legal-liability-of-identities",
+   "theme": "jml-agents",
+   "questions": [
+    "Who is legally liable for the actions of an AI agent after its owner leaves?",
+    "Does Example Co retain legal responsibility for non-human identities when their owners depart?",
+    "How is liability assigned for MCP servers if the responsible employee exits?",
+    "Who bears the legal burden for skills that continue to operate after the owner's resignation?",
+    "What is the legal framework for holding the company accountable for AI agents post-exit?"
+   ]
+  },
+  {
+   "intent": "operational-continuity",
+   "theme": "jml-agents",
+   "questions": [
+    "How does the operation of an AI agent continue if its owner leaves the company?",
+    "Is there a backup mechanism to ensure AI agents function after the owner's departure?",
+    "What steps are taken to maintain the functionality of MCP servers when the owner exits?",
+    "Do skills continue to execute normally if the original owner is no longer with Example Co?",
+    "How is operational continuity guaranteed for non-human identities when their owners leave?"
+   ]
+  },
+  {
+   "intent": "revocation-timeframe",
+   "theme": "jml-process",
+   "questions": [
+    "How many days does it take to fully revoke access for a leaver?",
+    "What is the standard duration for the access removal process?",
+    "When will a departing employee's permissions be completely stripped?",
+    "What is the expected turnaround time for deprovisioning a user?",
+    "How long after a resignation does it take for the system to finish revoking credentials?"
+   ]
+  },
+  {
+   "intent": "verify-access-removal",
+   "theme": "jml-process",
+   "questions": [
+    "How can I confirm that a former employee no longer has system access?",
+    "What method do I use to verify that permissions have been stripped?",
+    "Where do I look to ensure a leaver's credentials are inactive?",
+    "Is there a report that shows if a user's access has been successfully revoked?",
+    "How do I audit the logs to confirm a departure was processed?"
+   ]
+  },
+  {
+   "intent": "access-approval-authority",
+   "theme": "jml-process",
+   "questions": [
+    "Who is responsible for granting a user additional access permissions?",
+    "Which role has the authority to approve access requests?",
+    "Who signs off on a request to provision additional system access?",
+    "Who is the designated approver for system access changes?",
+    "Which manager must authorize a change to an existing employee's system access?"
+   ]
+  },
+  {
+   "intent": "read-assistant-memory",
+   "theme": "jml-process",
+   "questions": [
+    "How do I view the conversation history stored by the assistant?",
+    "Where can I find the log of what the AI has remembered?",
+    "Is there a way to inspect the assistant's internal memory buffer?",
+    "How do I retrieve the previous context the assistant has saved?",
+    "Can I see the transcript of interactions the assistant has retained?"
+   ]
+  },
+  {
+   "intent": "move-process-duration",
+   "theme": "jml-process",
+   "questions": [
+    "How long does it take to transfer access rights during an internal move?",
+    "What is the timeline for updating permissions after a role change?",
+    "When are new privileges applied after a departmental transfer?",
+    "How many hours does the re-provisioning process take for movers?",
+    "What is the expected wait time for access updates during a transfer?"
+   ]
+  },
+  {
+   "intent": "check-move-status",
+   "theme": "jml-process",
+   "questions": [
+    "How do I verify that my access has been updated for my new role?",
+    "Where can I check the status of my internal transfer permissions?",
+    "Is there a tool to confirm that my new team's access is active?",
+    "How can I ensure my old permissions are removed and new ones added?",
+    "What method do I use to audit my access after a job change?"
+   ]
+  },
+  {
+   "intent": "move-approval-who",
+   "theme": "jml-process",
+   "questions": [
+    "Who approves the transfer of access rights for internal movers?",
+    "Which manager must sign off on a departmental permission change?",
+    "Who is responsible for validating the new access scope for a mover?",
+    "Who grants the authorization for role-based access updates?",
+    "Which stakeholder must approve the re-provisioning of a transferred employee?"
+   ]
+  },
+  {
+   "intent": "assistant-memory-clear",
+   "theme": "jml-process",
+   "questions": [
+    "How do I instruct the assistant to forget previous conversation details?",
+    "Is there a command to wipe the assistant's short-term memory?",
+    "How can I reset the context the assistant is currently holding?",
+    "What is the procedure for clearing the assistant's stored history?",
+    "How do I force the assistant to discard all prior interaction data?"
+   ]
+  },
+  {
+   "intent": "leaver-approval-who",
+   "theme": "jml-process",
+   "questions": [
+    "Who must approve the final revocation of a leaver's access?",
+    "Which role signs off on the deprovisioning of a departed employee?",
+    "Who is the authority that confirms a user's account is closed?",
+    "Who grants the final permission to strip all leaver credentials?",
+    "Which manager must authorize the termination of access rights?"
+   ]
+  },
+  {
+   "intent": "joiner-onboarding-time",
+   "theme": "jml-process",
+   "questions": [
+    "How long does it take to set up access for a new joiner?",
+    "What is the standard lead time for provisioning new employees?",
+    "When will a new hire receive their full system permissions?",
+    "How many days does the joiner onboarding process take for access?",
+    "What is the expected duration for creating a new user account?"
+   ]
+  },
+  {
+   "intent": "joiner-approval-who",
+   "theme": "jml-process",
+   "questions": [
+    "Who is responsible for approving the initial access for new joiners?",
+    "Which manager must authorize the provisioning of a new employee?",
+    "Who signs off on the creation of new user accounts?",
+    "Who has the authority to grant access to incoming staff?",
+    "Which stakeholder must approve the onboarding permissions?"
+   ]
+  },
+  {
+   "intent": "assistant-memory-limit",
+   "theme": "jml-process",
+   "questions": [
+    "How much conversation history does the assistant retain?",
+    "What is the maximum duration of memory the assistant keeps?",
+    "How far back can the assistant recall previous interactions?",
+    "What is the limit on the context window for the assistant?",
+    "How many previous messages does the assistant store in memory?"
+   ]
+  },
+  {
+   "intent": "hardware-requirements",
+   "theme": "course-faq",
+   "questions": [
+    "What specific hardware specifications are necessary to run the local memory tools efficiently?",
+    "Which components are required in my system to execute the context-layer software without lag?",
+    "Can you list the minimum hardware specs needed for the hands-on AI memory course?",
+    "What kind of machine should I build to handle the local AI memory tasks?",
+    "What are the essential hardware prerequisites for setting up the local context-layer environment?"
+   ]
+  },
+  {
+   "intent": "reproduce-run",
+   "theme": "course-faq",
+   "questions": [
+    "How do I ensure that my local execution matches the reference run exactly?",
+    "What steps should I follow to replicate the course's demo run on my own machine?",
+    "Is there a method to guarantee that my local results are identical to the provided example?",
+    "How can I reproduce the specific output shown in the lecture on my personal setup?",
+    "What is the procedure for duplicating the course's sample run locally?"
+   ]
+  },
+  {
+   "intent": "pin-versions",
+   "theme": "course-faq",
+   "questions": [
+    "Why is it critical to lock specific library versions when running these tools locally?",
+    "What is the rationale behind pinning dependency versions in the course environment?",
+    "How does fixing software versions prevent unexpected behavior in the memory layer?",
+    "Why must I use the exact package versions specified in the course materials?",
+    "What is the purpose of version pinning in the context of local AI tool deployment?"
+   ]
+  },
+  {
+   "intent": "synthetic-data-reason",
+   "theme": "course-faq",
+   "questions": [
+    "Why does the course rely on synthetic data rather than real-world datasets?",
+    "What is the benefit of using generated data for training the local memory models?",
+    "Can you explain why synthetic inputs are preferred over actual user data in this curriculum?",
+    "What drives the decision to use fabricated data for the hands-on exercises?",
+    "Why are artificial datasets used to demonstrate the context-layer functionality?"
+   ]
+  },
+  {
+   "intent": "score-results",
+   "theme": "course-faq",
+   "questions": [
+    "How are the outputs of the local memory system evaluated for correctness?",
+    "How does the course decide whether a context-layer run counts as successful?",
+    "By what criteria do we judge the quality of the results generated locally?",
+    "How does the course define a 'good' result when scoring the local execution?",
+    "How does the course mark a local run as passing or failing?"
+   ]
+  },
+  {
+   "intent": "gpu-necessity",
+   "theme": "course-faq",
+   "questions": [
+    "Is a dedicated GPU mandatory for running the memory layer tools, or will a CPU suffice?",
+    "Do I need to install a graphics card to perform the local AI tasks effectively?",
+    "Can the course exercises be completed using only the central processing unit?",
+    "What role does the GPU play in the performance of the local context tools?",
+    "Is hardware acceleration via a GPU required for the hands-on memory course?"
+   ]
+  },
+  {
+   "intent": "seed-reproducibility",
+   "theme": "course-faq",
+   "questions": [
+    "How do I set the random seed to ensure consistent results across local runs?",
+    "What configuration change is needed to make my local outputs deterministic?",
+    "Where in the code do I specify the seed value to replicate the course's results?",
+    "How can I control randomness in the local execution to match the reference data?",
+    "What random-seed parameter should I adjust to guarantee identical outputs on my machine?"
+   ]
+  },
+  {
+   "intent": "dependency-conflict",
+   "theme": "course-faq",
+   "questions": [
+    "What should I do if my local environment has conflicting package versions?",
+    "How do I resolve version mismatches that prevent the memory tools from running?",
+    "What is the recommended approach for handling dependency conflicts in the local setup?",
+    "Why is my local installation failing due to version incompatibilities, and how do I fix it?",
+    "How can I align my local package versions with the course requirements to avoid errors?"
+   ]
+  },
+  {
+   "intent": "data-privacy",
+   "theme": "course-faq",
+   "questions": [
+    "Why is synthetic data safer for local experimentation than using real personal information?",
+    "What privacy advantages does the course gain by using generated data?",
+    "How does the use of artificial data protect user privacy in the local context?",
+    "What privacy risk is avoided by keeping real personal information out of the hands-on tasks?",
+    "What is the privacy rationale behind substituting real data with synthetic examples?"
+   ]
+  },
+  {
+   "intent": "accuracy-metric",
+   "theme": "course-faq",
+   "questions": [
+    "Which specific accuracy metric is used to score the local memory retrieval results?",
+    "How is the precision of the context-layer output measured in the course?",
+    "What formula is applied to calculate the score for the local execution results?",
+    "By what standard is the correctness of the local AI memory output judged?",
+    "How do we quantify the performance of the local tools for the final assessment?"
+   ]
+  },
+  {
+   "intent": "ram-requirements",
+   "theme": "course-faq",
+   "questions": [
+    "How much system memory is needed to load the local context layer without crashing?",
+    "What is the minimum RAM requirement for running the AI memory tools locally?",
+    "Will my current amount of memory be sufficient for the hands-on course tasks?",
+    "How much RAM should I allocate to the local environment to ensure smooth operation?",
+    "What are the memory capacity prerequisites for the local AI setup?"
+   ]
+  },
+  {
+   "intent": "log-verification",
+   "theme": "course-faq",
+   "questions": [
+    "How do I verify that my local run was executed correctly by checking the logs?",
+    "What log entries should I look for to confirm a successful local reproduction?",
+    "Where can I find the verification details for my local context-layer execution?",
+    "How do I confirm via the output logs that my local run matches the expected result?",
+    "What diagnostic logs should I review to ensure the local task completed properly?"
+   ]
+  },
+  {
+   "intent": "define-trap-probe",
+   "theme": "course-ops",
+   "questions": [
+    "What exactly is a trap probe in the context of the test harness?",
+    "Could you explain the concept of a trap probe used during testing?",
+    "How would you define a trap probe for someone new to the system?",
+    "What does the term trap probe refer to when running the course's tests?",
+    "What is a trap probe, in the terms used by the harness?"
+   ]
+  },
+  {
+   "intent": "define-read-back-check",
+   "theme": "course-ops",
+   "questions": [
+    "What constitutes a read-back check in the test execution process?",
+    "Can you clarify what the term read-back check means during a test run?",
+    "How is a read-back check defined within the scope of the test harness?",
+    "What is the meaning behind the term read-back check for these tests?",
+    "What does the term read-back check refer to in the testing environment?"
+   ]
+  },
+  {
+   "intent": "cache-reset-mechanism",
+   "theme": "course-ops",
+   "questions": [
+    "How is the cache cleared or reset between individual test runs?",
+    "What process ensures the cache is reset before the next execution?",
+    "In what way does the harness reset the cache between runs?",
+    "How do you guarantee that the cache state is fresh for each test cycle?",
+    "What mechanism is used to reset the cache between separate test executions?"
+   ]
+  },
+  {
+   "intent": "database-reset-mechanism",
+   "theme": "course-ops",
+   "questions": [
+    "How is the database reset between consecutive test runs?",
+    "What procedure is followed to reset the database state for each run?",
+    "How does the system ensure the database is reset between tests?",
+    "What is the method for resetting the database between individual executions?",
+    "How is the database state cleared or reset prior to the next test run?"
+   ]
+  },
+  {
+   "intent": "view-raw-results",
+   "theme": "course-ops",
+   "questions": [
+    "How can I view the raw results generated by the test harness?",
+    "How do I open the unprocessed raw output of the tests?",
+    "What is the method for accessing the raw test results?",
+    "How do you display the raw results from a test run?",
+    "In what way can I access the raw data produced by the harness?"
+   ]
+  },
+  {
+   "intent": "trap-probe-function",
+   "theme": "course-ops",
+   "questions": [
+    "What is the primary function of a trap probe in the harness?",
+    "How does a trap probe operate during the test sequence?",
+    "What role does a trap probe play in the testing framework?",
+    "How is a trap probe utilized when running the course's tests?",
+    "What does a trap probe do specifically in this test environment?"
+   ]
+  },
+  {
+   "intent": "read-back-check-purp",
+   "theme": "course-ops",
+   "questions": [
+    "What is the purpose of performing a read-back check?",
+    "Why is a read-back check necessary in the test harness?",
+    "How does a read-back check contribute to the test validation?",
+    "What problem does a read-back check solve during execution?",
+    "What is the goal of implementing a read-back check in these tests?"
+   ]
+  },
+  {
+   "intent": "cache-db-sync-reset",
+   "theme": "course-ops",
+   "questions": [
+    "How are both the cache and database reset together between runs?",
+    "What is the combined procedure for resetting the cache and database?",
+    "How does the harness synchronize the reset of the cache and database?",
+    "In what order are the cache and database reset between test executions?",
+    "How is the joint reset of the cache and database performed for each run?"
+   ]
+  },
+  {
+   "intent": "raw-results-location",
+   "theme": "course-ops",
+   "questions": [
+    "Where are the raw results stored after a test run completes?",
+    "In which directory can I find the raw output of the tests?",
+    "How do I locate the file containing the raw test results?",
+    "What is the path to the raw results generated by the harness?",
+    "Where does the system write the raw data from the test execution?"
+   ]
+  },
+  {
+   "intent": "trap-probe-visibility",
+   "theme": "course-ops",
+   "questions": [
+    "How can I see if a trap probe was triggered during a run?",
+    "Where in the logs does it show that a trap probe fired?",
+    "How do I check whether a trap probe was activated in the test?",
+    "What indicator shows that a trap probe occurred during execution?",
+    "How is the activation of a trap probe reported in the results?"
+   ]
+  },
+  {
+   "intent": "read-back-verification",
+   "theme": "course-ops",
+   "questions": [
+    "How do I verify that a read-back check passed successfully?",
+    "What indicates that the read-back check was successful in the logs?",
+    "How can I confirm the read-back check returned the correct value?",
+    "Where is the result of the read-back check displayed?",
+    "How do I know if the read-back check validated the data correctly?"
+   ]
+  },
+  {
+   "intent": "reset-verification",
+   "theme": "course-ops",
+   "questions": [
+    "How can I confirm that the cache and database were fully reset?",
+    "What method is used to verify the reset state of the cache and database?",
+    "How do I check if the reset process for the cache and database worked?",
+    "Is there a way to validate that the cache and database are empty after reset?",
+    "How is the success of the cache and database reset confirmed?"
+   ]
+  }
+ ],
+ "review": "Freeze 2026-12-07: 19 in-group wording fixes for label drift or cross-group leakage (listed in freeze_edits). No exact or normalised duplicates in the 300 positives. 12 intents per theme, 5 questions each. Negatives were missing from this file (only a 10-question out-of-domain list lived in cli.py). Added 20 hand-labelled negatives: the original 10 ood items moved from cli.py, plus 10 new near-misses. Set is synthetic JML + course FAQ, not real bot prompts, by design. Details in workload/spec.md.",
+ "frozen_at": "2026-12-07T16:32+08:00",
+ "frozen_by": "independent review",
+ "draft_source": "paraphrases-v0 at 3206f53, drafted by local qwen3.8-27b-nvfp4 on a local machine (temp 0.7, seed 7); structural review only (3 imperative phrasings rewritten, 8 surplus jml-access intents dropped). Neighbouring same-theme intents remain deliberate in-set hard negatives.",
+ "negatives": [
+  {
+   "q": "What colour is the Example Co logo?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "Can I bring my dog to the office?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "How do I reset the coffee machine?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "What is the capital of Australia?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "Who won the last football world cup?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "How many floors does the Example Co building have?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "What is the Wi-Fi password policy for visitors?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "Does Example Co sponsor conference travel?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "Which text editor does the platform team prefer?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "What time does the cafeteria close?",
+   "kind": "ood",
+   "source": "ctxlayer/rcache/cli.py at 3206f53",
+   "note": "Out-of-domain; moved from the hardcoded cli.py list so the official run uses the frozen file."
+  },
+  {
+   "q": "Do contractors at Example Co get access to the ticket queue?",
+   "kind": "near-miss",
+   "near": "new-hire-ticket-access",
+   "source": "hand-written 2026-12-07",
+   "note": "Shares ticket-queue access wording; contractors are not new employees."
+  },
+  {
+   "q": "Do new employees automatically gain write access to the financial ledger upon joining Example Co?",
+   "kind": "near-miss",
+   "near": "new-hire-ledger-read",
+   "source": "hand-written 2026-12-07",
+   "note": "Same system and joiner framing; write access is not read access."
+  },
+  {
+   "q": "Do new employees automatically gain access to the payroll system upon joining Example Co?",
+   "kind": "near-miss",
+   "near": "new-hire-ticket-access",
+   "source": "hand-written 2026-12-07",
+   "note": "Same joiner-access template; payroll is not one of the six cached systems."
+  },
+  {
+   "q": "What happens to an employee's laptop when they leave Example Co?",
+   "kind": "near-miss",
+   "near": "agent-deactivation-on-exit",
+   "source": "hand-written 2026-12-07",
+   "note": "Leaver wording; a laptop is not an AI agent or system-access right."
+  },
+  {
+   "q": "How long does it take to revoke a contractor's badge access?",
+   "kind": "near-miss",
+   "near": "revocation-timeframe",
+   "source": "hand-written 2026-12-07",
+   "note": "Revocation timing wording; badge access for a contractor is not employee system-access revocation."
+  },
+  {
+   "q": "Who owns the production Postgres database at Example Co?",
+   "kind": "near-miss",
+   "near": "ai-agent-ownership",
+   "source": "hand-written 2026-12-07",
+   "note": "Ownership wording; a human-operated database is not a non-human identity."
+  },
+  {
+   "q": "What happens to a human employee's email account when they resign?",
+   "kind": "near-miss",
+   "near": "agent-deactivation-on-exit",
+   "source": "hand-written 2026-12-07",
+   "note": "Resign/what-happens wording; a human email account is not an AI agent."
+  },
+  {
+   "q": "How much disk space does the local memory course require?",
+   "kind": "near-miss",
+   "near": "ram-requirements",
+   "source": "hand-written 2026-12-07",
+   "note": "Course resource wording; disk space is not RAM."
+  },
+  {
+   "q": "How do I reset the lecture slides between course modules?",
+   "kind": "near-miss",
+   "near": "cache-reset-mechanism",
+   "source": "hand-written 2026-12-07",
+   "note": "Reset-between-runs wording; lecture slides are not the harness cache."
+  },
+  {
+   "q": "What is a smoke test in the course harness?",
+   "kind": "near-miss",
+   "near": "define-trap-probe",
+   "source": "hand-written 2026-12-07",
+   "note": "Harness terminology; a smoke test is not a trap probe."
+  }
+ ],
+ "freeze_edits": [
+  {
+   "intent": "ai-agent-ownership",
+   "old": "How does Example Co determine who owns a specific AI agent instance?",
+   "new": "Who is listed as the owner of a given AI agent instance at Example Co?",
+   "reason": "Q asked how ownership is determined (policy), not who the owner is."
+  },
+  {
+   "intent": "ai-agent-ownership",
+   "old": "What is the policy for assigning a human owner to newly created AI agents at Example Co?",
+   "new": "Who is assigned as the human owner of a newly created AI agent at Example Co?",
+   "reason": "Q asked for the assignment policy, not who the owner is."
+  },
+  {
+   "intent": "tool-access-permissions",
+   "old": "Which specific external services can an MCP server access based on its configuration?",
+   "new": "Which specific external services can an AI agent access under its current configuration?",
+   "reason": "Subject was an MCP server, which leaks toward mcp-server-custody; intent is agent tool access."
+  },
+  {
+   "intent": "agent-deactivation-on-exit",
+   "old": "Who assumes control of an AI agent after its original owner departs?",
+   "new": "Does Example Co deactivate an AI agent after its original owner departs?",
+   "reason": "Q asked who takes over, which leaks toward transfer/continuity, not deactivation."
+  },
+  {
+   "intent": "audit-trail-for-identities",
+   "old": "Does the system record the transfer of ownership for skills when employees depart?",
+   "new": "How can I see whether a skill's ownership was transferred when an employee departed?",
+   "reason": "Yes/no capability question, not how to trace ownership history."
+  },
+  {
+   "intent": "mcp-server-custody",
+   "old": "How are ownership records managed for the MCP servers integrated into our workflow?",
+   "new": "Who is recorded as the custodian of each MCP server integrated into our workflow?",
+   "reason": "Q asked how records are managed, not who is accountable."
+  },
+  {
+   "intent": "revocation-timeframe",
+   "old": "How long does the system retain credentials after a resignation?",
+   "new": "How long after a resignation does it take for the system to finish revoking credentials?",
+   "reason": "Credential retention is not the same question as time to revoke access."
+  },
+  {
+   "intent": "access-approval-authority",
+   "old": "Who is responsible for granting new user access permissions?",
+   "new": "Who is responsible for granting a user additional access permissions?",
+   "reason": "'New user' leaked into joiner-approval-who; this intent is general access-request approval."
+  },
+  {
+   "intent": "access-approval-authority",
+   "old": "Who signs off on the provisioning of new employees?",
+   "new": "Who signs off on a request to provision additional system access?",
+   "reason": "Leaked into joiner-approval-who."
+  },
+  {
+   "intent": "access-approval-authority",
+   "old": "Which manager must authorize the creation of new accounts?",
+   "new": "Which manager must authorize a change to an existing employee's system access?",
+   "reason": "Leaked into joiner-approval-who."
+  },
+  {
+   "intent": "score-results",
+   "old": "What metrics are used to determine if the context-layer run was successful?",
+   "new": "How does the course decide whether a context-layer run counts as successful?",
+   "reason": "Asked for metrics, which leaked into accuracy-metric; this intent is pass/fail judgement."
+  },
+  {
+   "intent": "score-results",
+   "old": "What scoring method is applied to the outputs produced by the local AI tools?",
+   "new": "How does the course mark a local run as passing or failing?",
+   "reason": "Leaked into accuracy-metric."
+  },
+  {
+   "intent": "data-privacy",
+   "old": "Why does the curriculum avoid using real user data for the hands-on tasks?",
+   "new": "What privacy risk is avoided by keeping real personal information out of the hands-on tasks?",
+   "reason": "General 'why avoid real data' leaked into synthetic-data-reason; this intent is privacy."
+  },
+  {
+   "intent": "seed-reproducibility",
+   "old": "What parameter should I adjust to guarantee identical outputs on my machine?",
+   "new": "What random-seed parameter should I adjust to guarantee identical outputs on my machine?",
+   "reason": "Unspecified 'parameter' leaked into reproduce-run."
+  },
+  {
+   "intent": "define-trap-probe",
+   "old": "What is a trap probe and what role does it play in the harness?",
+   "new": "What is a trap probe, in the terms used by the harness?",
+   "reason": "'What role' leaked into trap-probe-function; this intent is the definition."
+  },
+  {
+   "intent": "define-read-back-check",
+   "old": "Can you clarify what a read-back check does during a test run?",
+   "new": "Can you clarify what the term read-back check means during a test run?",
+   "reason": "'What it does' leaked into read-back-check-purp; this intent is the definition."
+  },
+  {
+   "intent": "define-read-back-check",
+   "old": "What does a read-back check do in the testing environment?",
+   "new": "What does the term read-back check refer to in the testing environment?",
+   "reason": "Same leak into read-back-check-purp."
+  },
+  {
+   "intent": "view-raw-results",
+   "old": "Where do I look to see the unprocessed raw output of the tests?",
+   "new": "How do I open the unprocessed raw output of the tests?",
+   "reason": "'Where do I look' leaked into raw-results-location."
+  },
+  {
+   "intent": "cache-db-sync-reset",
+   "old": "How do you ensure both the cache and database are reset for each run?",
+   "new": "How is the joint reset of the cache and database performed for each run?",
+   "reason": "'Ensure' leaked toward reset-verification; this intent is the joint reset procedure."
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+11:59:22 redis 8.4.8 ping True
+11:59:22 warm rows ok: 60
+Loading weights:   0%|          | 0/310 [00:00<?, ?it/s]Loading weights:  77%|███████▋  | 240/310 [00:00<00:00, 2398.44it/s]Loading weights: 100%|██████████| 310/310 [00:00<00:00, 2449.13it/s]
+11:59:25 embedder Qwen/Qwen3-Embedding-0.6B@97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3 loaded
+11:59:25 redis-ft.search-hnsw-20261218T115925-13e3e6 collect
+11:59:59 redis-ft.search-hnsw-20261218T115925-13e3e6 main done mem0=1510752 mem60=7619552
+12:00:27 redis-ft.search-hnsw-20261218T115925-13e3e6 fill10k done m10k=128429064
+12:00:27 redis-vector-set-beta-20261218T120027-cae836 collect
+12:01:02 redis-vector-set-beta-20261218T120027-cae836 main done mem0=1613672 mem60=1833016
+12:01:26 redis-vector-set-beta-20261218T120027-cae836 fill10k done m10k=31406808
+12:01:26 ALL DONE

@@ -1,0 +1,1 @@
+goal: engineering/GB10 efficiency; metric: repro hits/false-hits vs recorded; host aarch64

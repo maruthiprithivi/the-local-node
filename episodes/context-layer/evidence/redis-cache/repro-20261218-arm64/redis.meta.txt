@@ -1,0 +1,6 @@
+image: redis:8.4.8@sha256:b9e537e7a39419c7cc2da1b359932a69de48a891c91f3fb605e19021148bc0fb
+arch: arm64
+host_arch: aarch64
+redis_version: 8.4.8
+container_arch_uname: aarch64
+modules: name vectorset ver 1 path  args  name timeseries ver 80416 path /usr/local/lib/redis/modules//redistimeseries.so args  name search ver 80410 path /usr/local/lib/redis/modules//redisearch.so args  name bf ver 80409 path /usr/local/lib/redis/modules//redisbloom.so args  name ReJSON ver 80402 path /usr/local/lib/redis/modules//rejson.so args  

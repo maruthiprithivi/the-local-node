@@ -1,0 +1,1 @@
+{"intent": "new-hire-ticket-access", "q": "Do new employees automatically gain access to the ticket queue upon joining Example Co?", "answer": null, "finish_reason": "length", "tokens": 200, "prompt_tokens": 67, "seconds": 16.824588138988474, "reasoning": true, "t_start": 1796632596.649536}

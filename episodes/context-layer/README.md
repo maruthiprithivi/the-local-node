@@ -182,3 +182,8 @@ The recorded runs are in `evidence/loom-stale-rerun/`, `evidence/loom-code-rerun
 Evidence notes:
 - The ten raw fleet rows of the daily-use arm (`evidence/loom-daily/runs/loom130-daily-fleet-*.jsonl`) are not included, because that run used an earlier version of the fleet fixture with real roster names. The fleet fixtures in `daily/fixtures/` here use the pseudonymised roster, so a rerun of the daily arm uses those names. The daily totals are in `evidence/loom-daily/daily_summary.json` and `evidence/loom-daily/results.md`, and `sha256sum -c` in `evidence/loom-daily/` reports those ten files as missing.
 - A few comments and notes were edited for publication only to remove machine names and internal labels. No recorded number was changed.
+
+## Redis 8 OSS semantic cache
+
+The Redis 8 OSS semantic cache kit (Hash + HNSW via `FT.SEARCH`, and a vector-set arm labelled beta) lives in this folder.
+Its one-command repro, results, disclosures and raw outputs are in [`evidence/redis-cache/README.md`](evidence/redis-cache/README.md).
