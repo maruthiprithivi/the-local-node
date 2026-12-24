@@ -18,12 +18,15 @@ npm run dev
 ```text
 website/
 ├── ai-field-engineer/   Astro pages, lesson content, and search indexing
+├── hub/                 home, about, catalog, and shared design system
 ├── scripts/             multi-track build and poster tools
 ├── package.json         build, local server, and deploy commands
 └── wrangler.jsonc       Cloudflare domain and static asset settings
 ```
 
-The build places each course under its own URL path. For this track, edit the guided lessons in `ai-field-engineer/course/content/` and the runnable labs in `../tracks/ai-field-engineer/03-labs/`. Add another subject by creating its track directory and website source, then add its build step and home-page card in `scripts/build.mjs`.
+The build places each course under its own URL path. For this track, edit the guided lessons in `ai-field-engineer/course/content/` and the runnable labs in `../tracks/ai-field-engineer/03-labs/`. Add another subject by creating its track directory and website source, then add its build step in `scripts/build.mjs`.
+
+The hub (home, about, shared catalog, design system) lives in `hub/`. `/learnings/` and `/library/` currently render catalog indexes from `hub/catalog.mjs` so sibling work can replace those pages without changing URLs or the verified source list.
 
 ## Publish
 

@@ -1,0 +1,51 @@
+/* Compact hub chrome injected onto AI Field Engineer course pages. */
+.tln-hub-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1rem;
+  padding: 0.55rem 1rem;
+  background: #0e1115;
+  color: #e6e9e3;
+  border-bottom: 1px solid #2b313a;
+  font: 500 0.86rem/1.3 "IBM Plex Sans", system-ui, sans-serif;
+  position: relative;
+  z-index: 40;
+}
+.tln-hub-brand {
+  font-family: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  color: inherit;
+  margin-right: auto;
+}
+.tln-hub-bar nav { display: flex; flex-wrap: wrap; gap: 0.15rem 0.7rem; }
+.tln-hub-bar a { color: #bcc3c9; text-decoration: none; }
+.tln-hub-bar a:hover { color: #3cc4ae; }
+.tln-hub-copy {
+  border: 1px solid #2b313a;
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  color: #e6e9e3 !important;
+}
+.tln-hub-foot {
+  padding: 1.4rem 1.2rem 1.8rem;
+  border-top: 1px solid #2b313a;
+  background: #0e1115;
+  color: #9ba3ac;
+  font: 0.9rem/1.5 "IBM Plex Sans", system-ui, sans-serif;
+}
+.tln-hub-foot p { margin: 0 0 0.6rem; max-width: 46rem; }
+.tln-hub-foot nav { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; }
+.tln-hub-foot a { color: #3cc4ae; }
+:root[data-theme='light'] .tln-hub-bar,
+:root[data-theme='light'] .tln-hub-foot {
+  background: #f3f0e6;
+  color: #161a1f;
+  border-color: #d5d0c4;
+}
+:root[data-theme='light'] .tln-hub-bar a { color: #3a4048; }
+:root[data-theme='light'] .tln-hub-bar a:hover,
+:root[data-theme='light'] .tln-hub-foot a { color: #0e7a6b; }
+:root[data-theme='light'] .tln-hub-copy { color: #161a1f !important; border-color: #d5d0c4; }
