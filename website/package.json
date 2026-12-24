@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node --experimental-strip-types scripts/build.mjs",
     "posters": "node scripts/posters.mjs",
     "deploy": "npm run build && wrangler deploy",
     "dev": "npm run build && wrangler dev"

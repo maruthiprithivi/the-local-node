@@ -18,12 +18,16 @@ npm run dev
 ```text
 website/
 ├── ai-field-engineer/   Astro pages, lesson content, and search indexing
-├── scripts/             multi-track build and poster tools
+├── src/data/            verified learnings, series, and benchmark catalogs
+├── src/hub/             styles and client filters for the hub pages
+├── scripts/             multi-track build, hub pages, and poster tools
 ├── package.json         build, local server, and deploy commands
 └── wrangler.jsonc       Cloudflare domain and static asset settings
 ```
 
 The build places each course under its own URL path. For this track, edit the guided lessons in `ai-field-engineer/course/content/` and the runnable labs in `../tracks/ai-field-engineer/03-labs/`. Add another subject by creating its track directory and website source, then add its build step and home-page card in `scripts/build.mjs`.
+
+The hub routes `/learnings/`, `/series/context-engine/`, and `/benchmarks/` are generated from `src/data/` by `scripts/hub.mjs`. They stay in dedicated files so they can land beside other site pages.
 
 ## Publish
 
