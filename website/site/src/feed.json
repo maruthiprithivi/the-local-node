@@ -52,6 +52,66 @@
    "topic": "memory",
    "track": "loam",
    "picture": "feed/8c9e835b1252.png"
+  },
+  {
+   "kind": "short",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/shorts/M4wE2brgieM",
+   "title": "KV cache memory, measured on a Linux box and a Mac",
+   "date": "2026-12-07",
+   "topic": "memory",
+   "track": "loam",
+   "picture": "feed/15d01aefe0c2.jpg"
+  },
+  {
+   "kind": "short",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/shorts/mW9_P4qn6wg",
+   "title": "One Injection Could Take Every Machine",
+   "date": "2026-11-19",
+   "topic": "models",
+   "track": "harbor",
+   "picture": "feed/1031abc875f9.jpg"
+  },
+  {
+   "kind": "short",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/shorts/Be9PwAXj3S0",
+   "title": "One Person Can Follow 3 to 5 Sessions",
+   "date": "2026-11-17",
+   "topic": "agents",
+   "track": "signal",
+   "picture": "feed/7afa48626f1f.jpg"
+  },
+  {
+   "kind": "short",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/shorts/MyzQ_2hryoI",
+   "title": "Every Skill Becomes a Function You Call",
+   "date": "2026-11-14",
+   "topic": "models",
+   "track": "harbor",
+   "picture": "feed/e78988415e22.jpg"
+  },
+  {
+   "kind": "watch",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/watch?v=JGKneEFKNys",
+   "title": "Sandcastle v1: Matt Pocock's Software Factory Pitch",
+   "date": "2026-11-09",
+   "topic": "models",
+   "track": "harbor",
+   "picture": "feed/e907b84887f3.jpg"
+  },
+  {
+   "kind": "watch",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/watch?v=P0Bnj1N_y8Y",
+   "title": "Super-Agent Design: One Router, Many Workers",
+   "date": "2026-11-04",
+   "topic": "agents",
+   "track": "signal",
+   "picture": "feed/1c69119f7dc9.jpg"
   }
  ],
  "pictures": {
@@ -60,6 +120,9 @@
   "https://blog.graphers.io/building-the-context-engine-part-1-pgvector-as-agent-memory-fc7956565638": "feed/2f9fec5c9b5a.png",
   "https://blog.graphers.io/the-agent-said-done-the-log-shows-the-detour-e4899ec56d76": "feed/726fb860592e.png",
   "https://blog.graphers.io/the-sandbox-held-the-model-was-the-variable-f4f9bcd77fd7": "feed/558f5d7a3b22.png",
-  "https://blog.graphers.io/i-ran-deepseeks-super-agent-prototype-against-a-single-agent-session-55276a7b8927": "feed/c3792632f051.png"
+  "https://blog.graphers.io/i-ran-deepseeks-super-agent-prototype-against-a-single-agent-session-55276a7b8927": "feed/c3792632f051.png",
+  "https://youtu.be/f6hS27Waxr4": "feed/53974093625a.jpg",
+  "https://www.youtube.com/shorts/1fY39VL_9Pg": "feed/2f827a54e234.jpg",
+  "https://www.youtube.com/shorts/ycC-ZTocZTE": "feed/3ee20db79160.jpg"
  }
 }
