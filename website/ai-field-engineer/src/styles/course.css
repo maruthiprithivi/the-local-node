@@ -7,20 +7,20 @@
   --kc-radius: 12px;
   --kc-card: var(--kit-surface);
   --kc-border: var(--sl-color-gray-5);
-  --kc-inset: #1B2028;
-  --kc-inset-border: #262C35;
-  --kc-chip: #1E232B;
+  --kc-inset: #0B2219;
+  --kc-inset-border: #2A6049;
+  --kc-chip: #154433;
   --kc-accent-bg: var(--sl-color-accent-low);
-  --kc-accent-border: #1F5A50;
+  --kc-accent-border: #5FA884;
   --kc-accent-label: var(--sl-color-accent);
-  --kc-warm: #F0A06A;
-  --kc-warm-bg: #2E2119;
-  --kc-warm-border: #5A3A26;
+  --kc-warm: #FFCB3D;
+  --kc-warm-bg: #1B543F;
+  --kc-warm-border: #5FA884;
   --kc-primary: var(--sl-color-accent);
-  --kc-primary-hover: #5AD3BF;
-  --kc-on-primary: #06231F;
-  --kc-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --kc-shadow-lift: 0 10px 28px -16px rgba(0, 0, 0, 0.7);
+  --kc-primary-hover: #A6F0C2;
+  --kc-on-primary: #10261C;
+  --kc-shadow: none;
+  --kc-shadow-lift: none;
 
   /* icons (masks: they take the colour of the element's background-color) */
   --kc-i-circle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3C/svg%3E");
@@ -46,19 +46,19 @@
 }
 
 :root[data-theme='light'] {
-  --kc-inset: #F4F5F0;
-  --kc-inset-border: #E2E5DC;
-  --kc-chip: #E7E9E3;
-  --kc-accent-border: #A9D6CC;
+  --kc-inset: #F0F6F2;
+  --kc-inset-border: #D4E0DA;
+  --kc-chip: #D9F3E3;
+  --kc-accent-border: #6F877B;
   --kc-accent-label: var(--sl-color-accent-high);
-  --kc-warm: #A94C14;
-  --kc-warm-bg: #F8E6D8;
-  --kc-warm-border: #EBC6A8;
-  --kc-primary: #0E7A6B;
-  --kc-primary-hover: #0A5C51;
+  --kc-warm: #0F6B3F;
+  --kc-warm-bg: #FFF6D6;
+  --kc-warm-border: #EBDDA6;
+  --kc-primary: #1F4FD0;
+  --kc-primary-hover: #173EA6;
   --kc-on-primary: #FFFFFF;
-  --kc-shadow: 0 1px 2px rgba(22, 26, 31, 0.05);
-  --kc-shadow-lift: 0 1px 2px rgba(22, 26, 31, 0.06), 0 12px 28px -18px rgba(22, 26, 31, 0.45);
+  --kc-shadow: none;
+  --kc-shadow-lift: none;
 }
 
 /* ---------- page frame ---------- */

@@ -607,7 +607,7 @@
     else if ((b = t.closest('[data-kit-copy-fields]'))) copyFields(b);
     else if ((b = t.closest('button[data-kit-export]'))) exportCode(b);
     else if ((b = t.closest('button[data-kit-import]'))) askImport(b);
-    } else if ((b = t.closest('[data-kit-md-copy]'))) copyNumbers(b);
+    else if ((b = t.closest('[data-kit-md-copy]'))) copyNumbers(b);
     else if ((b = t.closest('[data-kit-md-download]'))) downloadNumbers(b);
   });
   document.addEventListener('change', (ev) => {
