@@ -1,33 +1,58 @@
-# The Local Node website
+# thelocalnode website
 
-This directory contains the publishing app for [thelocalnode.dev](https://thelocalnode.dev). Learning materials stay in [`../tracks/`](../tracks/); this app turns them into guided pages. The public site uses The Local Node Brand Kit v2.1.
+This directory publishes [thelocalnode.dev](https://thelocalnode.dev). The public pages come from the finished design in `site/` and `design-system/`. The 12-day course stays under `/ai-field-engineer/`.
 
 ## Run locally
 
-Install Node.js 24 or later, then run these commands from `website/`:
+Node 20 or newer. From `website/`:
 
 ```sh
 npm ci
-npm run dev
+npm run build
+npm run check
+node site/src/serve.mjs
 ```
 
-`npm run dev` builds the static site and serves it with Wrangler. `npm run build` writes the publishable files to `website/dist/`. The first build also installs the dependencies of `ai-field-engineer/`. To refresh video poster images, install ffmpeg and run `npm run posters`.
+`npm run build` writes the public files to `website/dist/`. Cloudflare serves that folder. `npm run check` must print `Everything is on the scale.`
 
 ## Layout
 
 ```text
 website/
-├── ai-field-engineer/   Astro pages, lesson content, and search indexing
-├── brand/               Brand Kit v2.1 tokens, fonts, logos, and drawings
-├── site/                Brand Kit page CSS and JS
-├── src/data/            verified catalogs for learnings, library, and benchmarks
-├── scripts/             multi-track build, hub pages, and poster tools
-├── package.json         build, local server, and deploy commands
-└── wrangler.jsonc       Cloudflare domain and static asset settings
+├── ai-field-engineer/   Astro course, lesson content, search
+├── design-system/       tokens, bundle, fonts, logos
+├── site/                pages, pictures, generator
+├── site/src/            works.json, pull.mjs, page sources
+├── build/               scale check and browser tests
+├── src/data/            verified benchmark rows
+├── scripts/             course build plus public copy
+└── wrangler.jsonc       Cloudflare Worker the-local-node
 ```
 
-The 12-day course stays under `/ai-field-engineer/`. Hub routes are `/`, `/learnings/`, `/library/`, `/benchmarks/`, `/series/context-engine/`, `/videos/`, `/channels/`, `/about/`, `/privacy/`, and `/rss.xml`.
+Public routes are `/`, `/explore.html`, `/videos.html`, `/notes.html`, `/course.html`, subject pages, `/about.html`, `/privacy.html`, `/rss.xml`, and the course lessons. Old addresses redirect.
+
+## Add new posts
+
+Look first, change nothing:
+
+```sh
+node site/src/pull.mjs --dry
+```
+
+Bring in YouTube, Medium, Reddit, GitHub, and the site feed:
+
+```sh
+node site/src/pull.mjs && SITE_URL=https://thelocalnode.dev npm run build && npm run check
+```
+
+Add one LinkedIn, X, or other link to a subject:
+
+```sh
+node site/src/pull.mjs 'https://…' --subject kv-cache --title "…" && SITE_URL=https://thelocalnode.dev npm run build && npm run check
+```
+
+GitHub Actions also runs that pull on a schedule and from **Sync content**. See `.github/workflows/sync-content.yml`.
 
 ## Publish
 
-`npm run deploy` builds and publishes the site to Cloudflare from an authenticated Wrangler session. Keep service credentials in your own environment or secret manager. Do not commit them or generated `dist/` files.
+`npm run deploy` builds and publishes with Wrangler. Keep credentials in the environment. Do not commit `dist/` or secrets.

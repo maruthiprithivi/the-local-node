@@ -1,0 +1,3 @@
+import { top, line } from '../parts.mjs';
+export default { file: '500.html', title: 'Something broke', cls: 'full', foot: false, desc: 'The page could not load.', body: `
+<div class="field has-line hero" data-theme="signal">${line('graph', .3)}${top('', false)}<main class="wrap in" id="main"><h1 class="display">That one is <span class="wavy">on us</span></h1><p class="lead">The page did not load. Your ticks and notes are safe in your browser.</p><div class="go"><button class="btn" type="button" onclick="location.reload()">Try again</button><a class="txt" href="index.html">Go home</a></div></main></div>` };

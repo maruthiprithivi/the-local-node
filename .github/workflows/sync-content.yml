@@ -1,0 +1,90 @@
+name: Sync content
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      link:
+        description: Optional https link to add (LinkedIn, X, YouTube, Medium, Reddit, GitHub)
+        required: false
+        type: string
+      subject:
+        description: Subject id when adding one link, for example kv-cache
+        required: false
+        type: string
+      title:
+        description: Title when adding one link
+        required: false
+        type: string
+      len:
+        description: Optional length, for example 4:33 or 7 min
+        required: false
+        type: string
+      date:
+        description: Optional date, YYYY-MM-DD
+        required: false
+        type: string
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install website tools
+        run: npm ci --no-audit --no-fund
+        working-directory: website
+      - name: Pull published posts
+        working-directory: website
+        env:
+          LINK: ${{ inputs.link }}
+          SUBJECT: ${{ inputs.subject }}
+          TITLE: ${{ inputs.title }}
+          LEN: ${{ inputs.len }}
+          DATE: ${{ inputs.date }}
+        run: |
+          set -euo pipefail
+          if [ -n "${LINK:-}" ]; then
+            args=("$LINK")
+            [ -n "${SUBJECT:-}" ] && args+=(--subject "$SUBJECT")
+            [ -n "${TITLE:-}" ] && args+=(--title "$TITLE")
+            [ -n "${LEN:-}" ] && args+=(--len "$LEN")
+            [ -n "${DATE:-}" ] && args+=(--date "$DATE")
+            node site/src/pull.mjs "${args[@]}"
+          else
+            node site/src/pull.mjs
+          fi
+      - name: Rebuild and check the scale
+        working-directory: website
+        run: |
+          SITE_URL=https://thelocalnode.dev npm run build
+          npm run check
+      - name: Commit content updates
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add website/site/src/works.json website/site/src/feed.json website/site/media
+          if git diff --cached --quiet; then
+            echo 'No content files changed.'
+          else
+            git commit -m 'Sync published posts onto thelocalnode.dev'
+            git push origin HEAD:main
+          fi
+      - name: Deploy to Cloudflare Worker
+        working-directory: website
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+            echo 'Skipping deploy: CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not both set.'
+            exit 0
+          fi
+          npx wrangler deploy

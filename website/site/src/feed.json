@@ -1,0 +1,65 @@
+{
+ "items": [
+  {
+   "kind": "run",
+   "on": "GitHub",
+   "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/05-prefix-reuse",
+   "title": "Raw-text prefix-reuse timing and cache microbenchmark",
+   "date": "2026-11-10",
+   "topic": "models",
+   "track": "harbor"
+  },
+  {
+   "kind": "read",
+   "on": "Medium",
+   "url": "https://medium.com/@maruthiprithivirajan/stateless-mcp-where-the-session-went-b8e5d63d2a06",
+   "title": "Stateless MCP: Where the Session Went",
+   "date": "2026-11-02",
+   "len": "10 min",
+   "topic": "agents",
+   "track": "signal",
+   "picture": "feed/a4def59cc9f2.png"
+  },
+  {
+   "kind": "read",
+   "on": "Medium",
+   "url": "https://medium.com/@maruthiprithivirajan/agent-memory-provenance-how-to-make-ai-agents-remember-where-they-learned-it-81161367a737",
+   "title": "Agent Memory Provenance: How to Make AI Agents Remember Where They Learned It",
+   "date": "2026-10-26",
+   "len": "10 min",
+   "topic": "memory",
+   "track": "loam",
+   "picture": "feed/628fcc02cbdb.png"
+  },
+  {
+   "kind": "read",
+   "on": "Medium",
+   "url": "https://medium.com/@maruthiprithivirajan/session-logs-you-actually-own-a3ce6187bd4b",
+   "title": "Session Logs You Actually Own",
+   "date": "2026-10-16",
+   "len": "7 min",
+   "topic": "agents",
+   "track": "signal",
+   "picture": "feed/82f8bf8c923f.jpg"
+  },
+  {
+   "kind": "read",
+   "on": "Medium",
+   "url": "https://medium.com/@maruthiprithivirajan/stale-memory-is-a-second-source-of-truth-96268b57b652",
+   "title": "Stale Memory Is a Second Source of Truth",
+   "date": "2026-10-05",
+   "len": "4 min",
+   "topic": "memory",
+   "track": "loam",
+   "picture": "feed/8c9e835b1252.png"
+  }
+ ],
+ "pictures": {
+  "https://blog.graphers.io/when-the-code-changes-does-the-memory-notice-6c41b95d3209": "feed/1a982523af39.png",
+  "https://blog.graphers.io/from-37-bots-to-5-the-coordination-tax-nobody-put-on-the-org-chart-b6a11c21f66c": "feed/af408e489010.png",
+  "https://blog.graphers.io/building-the-context-engine-part-1-pgvector-as-agent-memory-fc7956565638": "feed/2f9fec5c9b5a.png",
+  "https://blog.graphers.io/the-agent-said-done-the-log-shows-the-detour-e4899ec56d76": "feed/726fb860592e.png",
+  "https://blog.graphers.io/the-sandbox-held-the-model-was-the-variable-f4f9bcd77fd7": "feed/558f5d7a3b22.png",
+  "https://blog.graphers.io/i-ran-deepseeks-super-agent-prototype-against-a-single-agent-session-55276a7b8927": "feed/c3792632f051.png"
+ }
+}

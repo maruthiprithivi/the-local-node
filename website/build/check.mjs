@@ -1,0 +1,26 @@
+// node build/check.mjs    fails when a size, corner, weight, gap or colour is not on the scale. Checks the website, the parts and the studio.
+import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url';
+const R = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), bad = [], say = (f, n, why, t) => bad.push(`${f}:${n}  ${why}  ${t.trim().slice(0, 90)}`);
+const walk = (d, re) => fs.readdirSync(path.join(R, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(path.join(d, e.name), re)) : re.test(e.name) ? [path.join(d, e.name)] : []);
+// 1. pages: every value is a token
+const OK = { 'font-size': /^(var\(--t-[a-z]+\)|[\d.]*em|inherit|0)$/, 'border-radius': /^((var\(--r-(1|2|3|full)\)|50%|0|inherit)\s*)+$/, 'border-top-right-radius': /./, 'font-weight': /^(var\(--w-(read|name|speak)\)|inherit)$/ };
+const SPACE = /^(margin|padding|gap|row-gap|column-gap)(-(top|bottom|left|right|block|inline)(-(start|end))?)?$/, spaceOk = (v) => v.replace(/!important/, '').replace(/(calc|clamp|min|max)\([^;]*\)/g, '').split(/\s+/).filter(Boolean).every((x) => /^(var\(--[a-z0-9-]+\)|0|auto|-?[\d.]+(em|ch|vw|%)|inherit|(-?[123])px)$/.test(x));
+const css = (f, text, line0 = 1) => { text = text.replace(/\/\*[^]*?\*\//g, (m) => m.replace(/[^\n]/g, ' ')); const at = (i) => line0 + text.slice(0, i).split('\n').length - 1;
+  for (const m of text.matchAll(/([a-z-]+)\s*:\s*([^;{}"`]+)/g)) { const [all, k, v0] = m, v = v0.trim(); if (/^(hover|focus|active|checked|before|after|root|not|first-child|last-child|has)/.test(v)) continue;
+    if (OK[k] && !OK[k].test(v) && !/\$\{/.test(v)) say(f, at(m.index), k, all); if (SPACE.test(k) && !/\$\{/.test(v) && !spaceOk(v)) say(f, at(m.index), 'space', all);
+    if (/#[0-9a-f]{3,8}\b/i.test(v) && !/url\(|href/.test(v)) say(f, at(m.index), 'colour', all); if (k === 'font' && !/inherit/.test(v) && !/^var\(--w-[a-z]+\) var\(--t-[a-z]+\)\/[\d.]+ var\(--font-[a-z]+\)$/.test(v)) say(f, at(m.index), 'font', all); } };
+for (const f of ['design-system/components/bundle.css', 'site/site.css']) css(f, fs.readFileSync(path.join(R, f), 'utf8'));
+for (const f of [...walk('site/src', /\.mjs$/)]) { const t = fs.readFileSync(path.join(R, f), 'utf8'); for (const m of t.matchAll(/style="([^"]*)"/g)) css(f, m[1], t.slice(0, m.index).split('\n').length); const st = /style: `([^`]*)`/.exec(t); if (st) css(f, st[1], t.slice(0, st.index).split('\n').length); }
+// (the cover has its own rules; email, GitHub and phone icons use values those places ask for)
+for (const f of walk('design-system/components', /^preview\.html$/).filter((f) => !/Cover|Email|GitHubKit|AppIcons/.test(f))) { const t = fs.readFileSync(path.join(R, f), 'utf8'); for (const m of t.matchAll(/<style>([^]*?)<\/style>/g)) css(f, m[1]); for (const m of t.replace(/srcdoc="[^"]*"/g, '').matchAll(/style="([^"]*)"/g)) css(f, m[1]); }
+// 2. frames: text sizes come from src/scale.ts, the line has one weight
+if (fs.existsSync(path.join(R, 'studio/src/scale.ts'))) for (const f of walk('studio/src', /\.tsx$/).filter((f) => !/(People|Cast|Root)\.tsx$/.test(f))) fs.readFileSync(path.join(R, f), 'utf8').split('\n').forEach((l, i) => { for (const m of l.matchAll(/\bsize=\{\(?[^}]*?\b\d+(\.\d+)? ?\* ?u\b|fontSize: \d+(\.\d+)? ?\* ?u\b|fontWeight: (?!650|800|400)\d+|\bw=\{(4\d0|5\d0|6[0-46-9]0|7\d0)\}/g)) say(f, i + 1, 'frame scale', m[0]); });
+// 3. one meaning for each colour
+// on the site: sky how models run, coral what agents remember, mint agents at work and things you build, sun first steps, paper training in miniature
+const H = JSON.parse(fs.readFileSync(path.join(R, 'site/src/works.json'), 'utf8')), SUBJECT = { models: 'harbor', memory: 'loam', agents: 'signal' }, CLASS = { 'first-steps': 'meadow', serving: 'harbor', adapt: 'signal', learn: 'sheet' };
+for (const w of H.works) if (SUBJECT[w.topic] !== w.track) bad.push(`works.json  ${w.id} should be ${SUBJECT[w.topic]}`); for (const c of H.classes) if (CLASS[c.id] !== c.track) bad.push(`works.json  ${c.name} should be ${CLASS[c.id]}`);
+const PAGE = { index: 'atlas signal loam', explore: '', videos: '', notes: 'loam', course: 'signal', blog: 'loam', reference: 'harbor', about: 'signal', 404: 'signal', 500: 'signal', thanks: 'loam' }; for (const [n, ok] of Object.entries(PAGE)) for (const m of fs.readFileSync(path.join(R, `site/src/pages/${n}.mjs`), 'utf8').matchAll(/data-theme="([a-z]+)"/g)) if (!ok.split(' ').includes(m[1])) bad.push(`${n}.mjs  colour ${m[1]} means something else`);
+// 4. pictures you can press: four text sizes, and a cover and a page for each subject
+const PL = fs.readFileSync(path.join(R, 'site/plays.js'), 'utf8'); PL.split('\n').forEach((l, i) => { for (const m of l.matchAll(/'font-size': \d+|say\(g, \d+, \d+, \d+/g)) say('site/plays.js', i + 1, 'picture scale', m[0]); });
+for (const id of [...H.works.map((w) => w.id), ...H.videos.map((v) => 'v-' + v.id)]) if (!fs.existsSync(path.join(R, `site/media/covers/${id}.webp`))) bad.push(`site/media/covers  no picture for ${id}: run build/covers.mjs`);
+console.log(bad.length ? bad.join('\n') + `\n${bad.length} off the scale` : 'Everything is on the scale.'); process.exit(bad.length ? 1 : 0);

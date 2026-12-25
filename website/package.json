@@ -2,13 +2,22 @@
   "name": "the-local-node",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "check": "node build/check.mjs",
+    "test": "node build/test.mjs",
+    "covers": "node build/covers.mjs",
+    "svg": "node build/svg.mjs",
+    "pull": "node site/src/pull.mjs",
     "posters": "node scripts/posters.mjs",
     "deploy": "npm run build && wrangler deploy",
-    "dev": "npm run build && wrangler dev"
+    "dev": "node site/src/serve.mjs"
   },
   "devDependencies": {
+    "playwright": "^1.50.0",
     "wrangler": "^4.34.0"
   }
 }

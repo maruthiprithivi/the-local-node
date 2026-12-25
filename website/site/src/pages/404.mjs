@@ -1,0 +1,3 @@
+import { top, line } from '../parts.mjs';
+export default { file: '404.html', title: 'Page not found', foot: false, cls: 'full', desc: 'This page is not here.', body: `
+<div class="field has-line hero" data-theme="signal">${line('ask', .3)}${top('', false)}<main class="wrap in" id="main"><h1 class="display">This line goes <span class="wavy">nowhere</span></h1><p class="lead">The page moved, or the link has a typo. What were you looking for?</p><div class="go"><button class="btn" type="button" data-find>Search the site</button><a class="txt" href="course.html">Go to the course</a></div></main></div>` };

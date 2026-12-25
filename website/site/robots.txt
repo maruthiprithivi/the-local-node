@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://thelocalnode.dev/sitemap.xml

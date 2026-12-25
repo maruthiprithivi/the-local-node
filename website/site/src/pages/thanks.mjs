@@ -1,0 +1,3 @@
+import { top, line } from '../parts.mjs';
+export default { file: 'thanks.html', title: 'You are on the list', cls: 'full', foot: false, desc: 'Your address is confirmed.', body: `
+<div class="field has-line hero" data-theme="loam">${line('mug', .3)}${top('', false)}<main class="wrap in" id="main"><h1 class="display">You are on <span class="wavy">the list</span></h1><p class="lead">The next field note comes to your inbox. Until then, there is something to run.</p><div class="go"><a class="btn" href="https://thelocalnode.dev/ai-field-engineer/lessons/02-three-local-servers/">Run your first model</a><a class="txt" href="notes.html">Read older notes</a></div></main></div>` };

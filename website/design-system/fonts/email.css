@@ -1,0 +1,4 @@
+/* Fonts for email. Put this file and the woff2 files at these addresses, with Access-Control-Allow-Origin: *. Apps that block web fonts use the next name in the list. */
+@font-face{font-family:Gabarito;font-weight:400 900;src:url(https://thelocalnode.dev/design-system/fonts/Gabarito-Variable.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Next";font-weight:200 800;src:url(https://thelocalnode.dev/design-system/fonts/AtkinsonHyperlegibleNext-Variable.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:200 800;src:url(https://thelocalnode.dev/design-system/fonts/AtkinsonHyperlegibleMono-Variable.woff2) format("woff2")}
