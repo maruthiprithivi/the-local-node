@@ -1,0 +1,37 @@
+1
+00:00:00,500 --> 00:00:06,490
+You can run a language model on your own
+laptop. It takes one command.
+
+2
+00:00:07,290 --> 00:00:14,154
+Here it is. Ollama is the runner, llama
+3.2 is the model, and 3b means three
+
+3
+00:00:14,154 --> 00:00:15,599
+billion weights.
+
+4
+00:00:16,599 --> 00:00:22,055
+The first run downloads two gigabytes.
+After that, it starts in seconds.
+
+5
+00:00:22,855 --> 00:00:29,435
+Now ask it something. The answer is
+written on your machine, one word at a
+
+6
+00:00:29,435 --> 00:00:29,879
+time.
+
+7
+00:00:31,479 --> 00:00:37,720
+Turn the wifi off and ask again. It still
+answers, because nothing ever left.
+
+8
+00:00:38,720 --> 00:00:42,749
+Next, how to tell which models fit on
+yours.

@@ -1,98 +1,56 @@
+// The hub: pictures you can press, the line on the home page, sorting the wall, frames of a video, and the twelve days.
 {
-  const $ = (s, r = document) => r.querySelector(s);
-  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const toast = (m) => window.tln?.toast?.(m);
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], still = matchMedia('(prefers-reduced-motion: reduce)').matches, touch = matchMedia('(hover: none)').matches, P = window.TLN_PLAY;
+  const el = (t, a = {}, s) => { const e = document.createElement(t); for (const k in a) k in e && k !== 'type' ? e[k] = a[k] : e.setAttribute(k, a[k]); if (s) e.textContent = s; return e; };
+  // the buttons under a picture: a few to pick from, a line to drag, or a race to start
+  const control = (box, x) => { const p = x.p, L = p.pick || p.range; box.replaceChildren(); if (!L) return () => {};
+    if (p.range) { const w = el('div', { className: 'range' }), l = el('label', { className: 'lbl' }), o = el('output'), i = el('input', { type: 'range' }); i.type = 'range'; i.min = 0; i.max = L.length - 1; i.step = 1; i.id = 'play-range'; l.htmlFor = i.id; l.append(p.label + (p.quietLabel ? '' : ': ')); if (!p.quietLabel) l.append(o); w.append(l, i); box.append(w); const sync = () => { i.value = x.k; i.style.setProperty('--v', x.k / (L.length - 1) * 100 + '%'); o.textContent = L[x.k] + (p.unit ? ' ' + p.unit : ''); i.setAttribute('aria-valuetext', L[x.k]); }; i.oninput = () => { x.stop(); x.set(+i.value); sync(); }; sync(); return sync; }
+    const B = p.hide ? [] : L.map((t, k) => { const b = el('button', { type: 'button' }, t); b.type = 'button'; b.onclick = () => { x.stop(); x.set(k); sync(); }; box.append(b); return b; }), sync = () => B.forEach((b, k) => b.setAttribute('aria-pressed', k === x.k));
+    if (p.go) { const b = el('button', { className: 'do' }, p.go); b.type = 'button'; b.onclick = () => { x.stop(); x.run(); }; box.append(b); } sync(); return sync; };
+  // pressing the picture itself moves it on, or follows the finger along a scale
+  const press = (pic, get, sync) => { pic.onclick = (e) => { const x = get(), p = x.p, n = (p.pick || p.range || [1]).length; x.stop(); if (p.hide || n < 2) x.run(); else if (p.range) { const r = pic.getBoundingClientRect(); x.set(Math.max(0, Math.min(n - 1, Math.floor((e.clientX - r.left) / r.width * n)))); } else x.set((x.k + 1) % n); sync(); }; };
+  const full = (pic, ctl, id, show = true) => { const x = P.mount(pic, id); let sync = control(ctl, x); press(pic, () => x, () => sync()); if (show && !still) { const go = x.show, s0 = x.set; go(); const t = setInterval(() => sync(), 120); setTimeout(() => { clearInterval(t); sync(); }, 4200); } return x; };
 
-  $$('[data-copy]').forEach((b) => {
-    b.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(b.dataset.copy);
-        toast('Link copied.');
-      } catch {
-        toast('This browser does not allow copying. Take it from the address bar.');
-      }
-    });
-  });
+  // 1. home: the line picks the subject
+  $$('[data-stage]').forEach((S) => { const D = JSON.parse(S.dataset.stage), T = $('.rail2', S), knob = $('b', T), pic = $('[data-now]', S), ctl = $('[data-ctl]', S), words = $('[data-words]', S), ways = $('[data-ways]', S); let k = 0, x = full(pic, ctl, D[0][0]);
+    const go = (n, by) => { n = (n + D.length) % D.length; knob.style.left = (n + .5) / D.length * 100 + '%'; if (n === k) return; k = n; x.stop(); const [id, track, title, line, f] = D[n]; S.dataset.theme = track; x = full(pic, ctl, id); const h = el('h2', { className: 'h3' }), a = el('a', { href: id + '.html' }, title); h.append(a); words.replaceChildren(h, el('p', {}, line)); ways.innerHTML = f; T.setAttribute('aria-valuenow', n + 1); T.setAttribute('aria-valuetext', title); };
+    const at = (e) => { const r = T.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+    T.onpointerdown = (e) => { if (e.button) return; T.setPointerCapture(e.pointerId); T.classList.add('held'); let u = at(e); const mv = (e) => { u = at(e); knob.style.left = u * 100 + '%'; const n = Math.min(D.length - 1, Math.floor(u * D.length)); if (n !== k) { const keep = knob.style.left; go(n); knob.style.left = keep; } }; mv(e); T.onpointermove = mv; T.onpointerup = T.onpointercancel = () => { T.onpointermove = null; T.classList.remove('held'); knob.style.left = (k + .5) / D.length * 100 + '%'; }; };
+    T.onmousedown = (e) => { e.preventDefault(); T.focus({ preventScroll: true }); }; // no text selection, which would turn the next drag into drag and drop
+    T.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); go(k + d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); go(e.key === 'Home' ? 0 : D.length - 1); } };
+    $$('[data-by]', S).forEach((b) => b.onclick = () => go(k + +b.dataset.by)); });
+  $$('[data-one]').forEach((S) => full($('[data-now]', S), $('[data-ctl]', S), S.dataset.one));
 
-  const saved = () => {
-    try { return new Set(JSON.parse(localStorage.getItem('tln-saved') || '[]')); }
-    catch { return new Set(); }
-  };
-  const writeSaved = (set) => {
-    try { localStorage.setItem('tln-saved', JSON.stringify([...set])); return true; }
-    catch { return false; }
-  };
-  $$('[data-save]').forEach((b) => {
-    const id = b.dataset.save;
-    const sync = () => {
-      const on = saved().has(id);
-      b.setAttribute('aria-pressed', on);
-      b.textContent = on ? 'Saved' : 'Save';
-    };
-    sync();
-    b.addEventListener('click', () => {
-      const set = saved();
-      set.has(id) ? set.delete(id) : set.add(id);
-      if (!writeSaved(set)) toast('This browser does not keep data, so we cannot save that.');
-      sync();
-      document.dispatchEvent(new Event('tln-filter'));
-    });
-  });
+  // 2. a tile comes alive under the pointer, or when it is in the middle of a phone screen
+  const alive = new Map(), wake = (t) => { const p = $('.pic', t); if (!p || still) return; if (p.dataset.play && P.has(p.dataset.play)) { if (!alive.has(p)) alive.set(p, P.mount(p, p.dataset.play)); alive.get(p).show(); } if (p.dataset.frames) { p.style.setProperty('--frames', `url("${new URL(p.dataset.frames, location.href)}")`); p.classList.add('on'); } }, rest = (t) => { const p = $('.pic', t); alive.get(p)?.stop(); p?.classList.remove('on'); clearInterval(p?.t); };
+  const roll = (p) => { let k = 0; clearInterval(p.t); p.t = setInterval(() => { k = (k + 1) % 10; $('i', p).style.setProperty('--k', k); }, 900); };
+  const live = (t) => { const p = $('.scrub', t); if (!touch) { t.addEventListener('pointerenter', () => wake(t)); t.addEventListener('pointerleave', () => rest(t)); if (p) t.addEventListener('pointermove', (e) => { const r = p.getBoundingClientRect(); clearInterval(p.t); $('i', p).style.setProperty('--k', Math.max(0, Math.min(9, Math.floor((e.clientX - r.left) / r.width * 10)))); }); } t.addEventListener('focusin', () => { wake(t); if (p) roll(p); }); t.addEventListener('focusout', () => rest(t)); };
+  $$('.tile').forEach(live);
+  if (touch && !still) { const io = new IntersectionObserver((L) => L.forEach((e) => e.isIntersecting ? wake(e.target) : rest(e.target)), { rootMargin: '-38% 0px -38% 0px' }); $$('.tile:not(.vid)').forEach((t) => io.observe(t)); }
 
-  const box = $('[data-filter-root]');
-  if (box) {
-    const q = $('[data-filter-q]', box);
-    const items = $$('[data-filter-item]', box);
-    const empty = $('[data-filter-empty]', box);
-    const count = $('[data-filter-count]', box);
-    const params = new URLSearchParams(location.search);
-    const apply = () => {
-      const text = (q?.value || '').trim().toLowerCase();
-      const pressed = $$('[data-filter-key][aria-pressed="true"]', box);
-      const savedOnly = $('[data-filter-saved][aria-pressed="true"]', box);
-      let n = 0;
-      items.forEach((el) => {
-        const hay = (el.dataset.search || '').toLowerCase();
-        const okText = !text || hay.includes(text);
-        const okKeys = pressed.every((btn) => {
-          const key = btn.dataset.filterKey;
-          const val = btn.dataset.filterVal;
-          if (!val) return true;
-          return (el.dataset[key] || '').split('|').includes(val);
-        });
-        const okSaved = !savedOnly || saved().has(el.dataset.id);
-        const show = okText && okKeys && okSaved;
-        el.hidden = !show;
-        if (show) n += 1;
-      });
-      if (empty) empty.hidden = n > 0;
-      if (count) count.textContent = n + (n === 1 ? ' item' : ' items');
-    };
-    const pressGroup = (btn) => {
-      if (btn.hasAttribute('data-filter-saved')) {
-        const on = btn.getAttribute('aria-pressed') !== 'true';
-        btn.setAttribute('aria-pressed', String(on));
-        return;
-      }
-      const key = btn.dataset.filterKey;
-      $$(`[data-filter-key="${key}"]`, box).forEach((b) => {
-        b.setAttribute('aria-pressed', String(b === btn));
-      });
-    };
-    q?.addEventListener('input', apply);
-    $$('[data-filter-key], [data-filter-saved]', box).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        pressGroup(btn);
-        apply();
-      });
-    });
-    for (const key of ['topic', 'series', 'format', 'platform', 'kit']) {
-      const val = params.get(key);
-      if (!val) continue;
-      const btn = $(`[data-filter-key="${key}"][data-filter-val="${CSS.escape(val)}"]`, box);
-      if (btn) pressGroup(btn);
-    }
-    document.addEventListener('tln-filter', apply);
-    apply();
-  }
+  // 3. the wall: format, subject, words and time. Tiles move to their new place.
+  $$('[data-sift]').forEach((F) => { const U = $('[data-tiles]', F.parentElement), L = $$('.tile', U), few = (U.dataset.few || '').split(',').map(Number), q = $('[data-q]', F), m = $('[data-mins]', F), say = $('[data-count]', F.parentElement), none = $('[data-none]', F.parentElement), all = $('[data-all]', F.parentElement), s = { k: '', t: '', q: '', m: 15 };
+    const spans = (n) => { const R = [[8, 4], [4, 4, 4], [4, 8]], out = []; let i = 0; while (n > 0) { const r = n === 1 ? [12] : n === 2 || n === 4 ? R[i % 2 ? 2 : 0] : n === 3 ? R[1] : R[i % 3]; out.push(...r); n -= r.length; i++; } return out; };
+    const fit = (t, skip) => (skip === 'k' || !s.k || t.dataset.kind.split(' ').includes(s.k)) && (skip === 't' || !s.t || t.dataset.topic === s.t) && (!s.q || s.q.split(/\s+/).every((w) => t.dataset.text.includes(w))) && (s.m >= 15 || +t.dataset.min <= s.m);
+    const apply = () => { const on = L.filter((t) => fit(t)), W = on.filter((t) => !t.classList.contains('vid')), V = on.filter((t) => t.classList.contains('vid')), a = few[0] ? W.slice(0, few[0]) : W, b = few[0] ? V.slice(0, few[1] * (a.length > 3 ? 1 : 2)) : V, set = new Set([...a, ...b]), sp = spans(a.length); L.forEach((t) => t.hidden = !set.has(t)); a.forEach((t, i) => { t.style.setProperty('--span', sp[i]); t.classList.toggle('broad', sp[i] >= 8); }); L.forEach((t) => $$('.fmt li', t).forEach((l) => l.classList.toggle('on', !!s.k && l.dataset.k === s.k)));
+      $$('[data-k]', F).forEach((x) => { x.setAttribute('aria-pressed', x.dataset.k === s.k); const n = L.filter((t) => fit(t, 'k') && (!x.dataset.k || t.dataset.kind.split(' ').includes(x.dataset.k))).length; $('small', x).textContent = n; x.disabled = !n && x.dataset.k !== s.k; }); $$('[data-t]', F).forEach((x) => { x.setAttribute('aria-pressed', x.dataset.t === s.t); x.disabled = x.dataset.t !== s.t && !L.some((t) => fit(t, 't') && t.dataset.topic === x.dataset.t); });
+      const u = new URLSearchParams(Object.entries({ k: s.k, t: s.t, q: s.q, m: s.m < 15 ? s.m : '' }).filter((x) => x[1])).toString(); if (all) { const n = on.length; all.textContent = n > set.size ? (s.k || s.t ? `See all ${n}` : 'See everything') : 'Open the full page'; all.href = 'explore.html' + (u ? '?' + u : ''); } else { try { history.replaceState(null, '', location.pathname + (u ? '?' + u : '')); } catch {} } if (say) say.textContent = on.length === L.length ? `${L.length} subjects and videos` : `${on.length} of ${L.length}`; if (none) none.hidden = !!on.length; };
+    const move = (quick) => { if (still || quick || !document.startViewTransition) return apply(); const seen = (t) => { const r = t.getBoundingClientRect(); return !t.hidden && r.bottom > -200 && r.top < innerHeight + 200; }; L.forEach((t, i) => t.style.viewTransitionName = seen(t) ? 'tile-' + i : ''); const v = document.startViewTransition(() => { apply(); L.forEach((t, i) => t.style.viewTransitionName = seen(t) ? 'tile-' + i : ''); }); v.finished.finally(() => L.forEach((t) => t.style.viewTransitionName = '')); };
+    F.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if ('k' in b.dataset) s.k = s.k === b.dataset.k ? '' : b.dataset.k; if ('t' in b.dataset) s.t = s.t === b.dataset.t ? '' : b.dataset.t; move(); });
+    if (q) q.oninput = () => { s.q = q.value.trim().toLowerCase(); move(true); }; if (m) { const o = $('output', m.parentElement), sync = () => { o.textContent = s.m >= 15 ? 'any' : s.m + ' min'; m.setAttribute('aria-valuetext', o.textContent); m.style.setProperty('--v', (m.value - m.min) / (m.max - m.min) * 100 + '%'); }; m.addEventListener('input', () => { s.m = +m.value; sync(); move(true); }); m.sync = sync; }
+    const reset = $('[data-reset]', F.parentElement); if (reset) reset.onclick = () => { Object.assign(s, { k: '', t: '', q: '', m: 15 }); q.value = ''; m.value = 15; m.sync(); move(true); };
+    if (!all) { const u = new URLSearchParams(location.search); for (const k of ['k', 't', 'q']) if (u.get(k)) s[k] = u.get(k); if (u.get('m')) s.m = +u.get('m'); if (q) q.value = s.q; if (m) { m.value = s.m; m.sync(); } } apply(); });
+
+  // 4. twelve days
+  $$('[data-days]').forEach((D) => { const B = $$('[data-day]', D), S = $$('.day', D); const pick = (n, f) => { B.forEach((b) => { const on = +b.dataset.day === n; b.setAttribute('aria-pressed', on); if (on && f) b.focus({ preventScroll: true }); if (on) { const r = $('.dayscroll', D); if (r.scrollWidth > r.clientWidth) r.scrollTo({ left: b.offsetLeft - r.clientWidth / 2, behavior: still ? 'auto' : 'smooth' }); } }); S.forEach((s, i) => s.hidden = i + 1 !== n); };
+    B.forEach((b, i) => { b.onclick = () => pick(i + 1); b.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); pick((i + d + 12) % 12 + 1, true); } }; });
+    S.forEach((s) => { const R = $$('[data-reel]', s), V = $$('[data-v]', s); V.forEach((b) => b.onclick = () => { V.forEach((x) => x.setAttribute('aria-pressed', x === b)); R.forEach((r) => r.hidden = r.dataset.reel !== b.dataset.v); }); $$('.scrub', s).forEach((p) => { const arm = () => { if (!p.dataset.frames) return; p.style.setProperty('--frames', `url("${new URL(p.dataset.frames, location.href)}")`); p.classList.add('on'); }; p.onpointerenter = arm; p.onpointermove = (e) => { arm(); const r = p.getBoundingClientRect(); $('i', p).style.setProperty('--k', Math.max(0, Math.min(9, Math.floor((e.clientX - r.left) / r.width * 10)))); }; p.onpointerleave = () => p.classList.remove('on'); }); });
+    const hash = () => { const m = /^#day-(\d+)$/.exec(location.hash); if (m && +m[1] <= 12) pick(+m[1]); return !!m; }; hash(); $$('[data-go]').forEach((a) => a.onclick = (e) => { e.preventDefault(); pick(+a.dataset.go); try { history.replaceState(null, '', a.getAttribute('href')); } catch {} D.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' }); }); addEventListener('hashchange', hash); });
+
+  // 5. a YouTube video plays here, and nothing is loaded from YouTube before that. The link still opens YouTube with a middle click.
+  if (!window.TLN_LINKS_ONLY) $$('[data-video]').forEach((t) => { const a = $('a[href]', t), tall = 'tall' in t.dataset; a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); const d = el('dialog', { className: 'watch' + (tall ? ' tall' : '') }), f = el('iframe', { title: a.textContent, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen' }); f.src = `https://www.youtube-nocookie.com/embed/${t.dataset.video}?autoplay=1&rel=0`; const bar = el('div', { className: 'go' }), c = el('button', { className: 'btn' }, 'Close'), o = el('a', { className: 'txt', href: a.href, target: '_blank', rel: 'noopener' }, 'Open on YouTube'); c.type = 'button'; c.onclick = () => d.close(); bar.append(c, o); d.append(f, bar); d.onclose = () => { d.remove(); a.focus(); }; d.onclick = (e) => { if (e.target === d) d.close(); }; document.body.append(d); d.showModal(); c.focus(); }); });
+
+  // 6. the picture you press grows into the page it opens
+  const idOf = (u) => /([\w-]+)\.html/.exec(new URL(u, location.href).pathname)?.[1], shape = (id) => { const n = $('[data-one]') ? $('[data-one] [data-now]') : $$('.tile:not([hidden]) .pic[data-play]').find((p) => p.dataset.play === id); if (n) n.style.viewTransitionName = 'the-picture'; return n; };
+  if (!still) { addEventListener('pageswap', (e) => { if (e.viewTransition && e.activation) shape(idOf(e.activation.entry.url)); }); addEventListener('pagereveal', async (e) => { if (!e.viewTransition || !window.navigation?.activation?.from) return; const n = shape(idOf(navigation.activation.from.url)); await e.viewTransition.finished; if (n) n.style.viewTransitionName = ''; }); }
 }

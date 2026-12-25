@@ -1,0 +1,33 @@
+1
+00:00:00,500 --> 00:00:05,956
+You press enter, and nothing happens. So
+where does the wait go?
+
+2
+00:00:06,706 --> 00:00:12,554
+First, your question stands in a queue,
+behind everyone who asked before you.
+
+3
+00:00:14,704 --> 00:00:20,302
+Then it joins a batch. Four questions
+share one trip through the GPU.
+
+4
+00:00:21,052 --> 00:00:27,042
+The GPU reads your whole question in one
+go. That part is called prefill.
+
+5
+00:00:27,792 --> 00:00:31,179
+Only now does the first word come back.
+
+6
+00:00:32,029 --> 00:00:37,627
+Look at the whole trip. More than half of
+it was the queue.
+
+7
+00:00:39,577 --> 00:00:44,391
+So when a model feels slow, look at the
+queue first.

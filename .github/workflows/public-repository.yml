@@ -18,11 +18,15 @@ jobs:
       - name: Install locked website dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: website/ai-field-engineer
+      - name: Install publishing tools
+        run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: website
       - name: Check public paths, lesson alignment and tests
         run: |
           node scripts/check-public-repository.mjs
           node website/ai-field-engineer/scripts/repository.mjs --check
           node --test website/ai-field-engineer/scripts/repository.test.mjs
+          cd website && npm run check
       - name: Scan all fetched Git history for secrets
         env:
           GITLEAKS_VERSION: '8.30.1'

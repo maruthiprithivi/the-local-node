@@ -1,0 +1,1102 @@
+{
+ "works": [
+  {
+   "id": "pgvector",
+   "topic": "memory",
+   "track": "loam",
+   "size": "big",
+   "title": "Can pgvector remember what used to be true?",
+   "line": "People joined, moved and left a made-up company. Then came the questions.",
+   "say": [
+    [
+     "115 of 115",
+     "checks after a delete found nothing left behind"
+    ],
+    [
+     "15 of 35",
+     "questions about who may see what were answered right"
+    ],
+    [
+     "0 of 20",
+     "questions about the past were answered right"
+    ]
+   ],
+   "source": "pgvector 0.8.0, a synthetic join, move and leave run",
+   "kit": "context-layer",
+   "formats": [
+    {
+     "kind": "watch",
+     "on": "YouTube",
+     "url": "https://youtu.be/f6hS27Waxr4",
+     "date": "2026-12-24",
+     "len": "4:33",
+     "title": "can pgvector answer what someone could access before they left?"
+    },
+    {
+     "kind": "short",
+     "on": "YouTube",
+     "url": "https://www.youtube.com/shorts/1fY39VL_9Pg",
+     "date": "2026-12-24",
+     "title": "does pgvector remember what someone could access before they left?"
+    },
+    {
+     "big": [
+      "76 of 76",
+      "questions about access right now were right, after one change to the lookup"
+     ],
+     "kind": "short",
+     "on": "YouTube",
+     "url": "https://www.youtube.com/shorts/PRUpwEa03rA",
+     "date": "2026-12-19",
+     "title": "does pgvector remember what someone could access before they left?"
+    },
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/building-the-context-engine-part-1-pgvector-as-agent-memory-fc7956565638",
+     "date": "2026-12-14",
+     "len": "13 min",
+     "title": "Building the context engine, part 1: pgvector as agent memory"
+    },
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer",
+     "date": "2026-11-18",
+     "title": "Context-layer harness and pgvector kit"
+    },
+    {
+     "kind": "talk",
+     "on": "Reddit",
+     "url": "https://old.reddit.com/r/LocalLLM/comments/1ysf9tf/i_tested_pgvector_as_agent_memory_on_a_synthetic/",
+     "date": "2026-12-24",
+     "title": "I tested pgvector as agent memory"
+    },
+    {
+     "kind": "talk",
+     "on": "LinkedIn",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541849755337998336/",
+     "date": "2026-12-24",
+     "title": "does pgvector remember what someone could access before they left?"
+    },
+    {
+     "kind": "talk",
+     "on": "X",
+     "url": "https://x.com/maruthiprithivi/status/2136093419109830806",
+     "date": "2026-12-24",
+     "title": "does pgvector remember what someone could access before they left?"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "loom",
+   "topic": "memory",
+   "track": "loam",
+   "size": "wide",
+   "title": "When the code changes, does the memory notice?",
+   "line": "An agent saves a note about a function. Then the function changes.",
+   "say": [
+    [
+     "19 of 20",
+     "notes were flagged when their code changed"
+    ],
+    [
+     "9 of 10",
+     "notes followed a function to its new name"
+    ],
+    [
+     "0 of 20",
+     "harmless edits set off a flag"
+    ]
+   ],
+   "source": "Loom in the context-layer harness. Links were measured, not what an agent did with them.",
+   "kit": "context-layer/backends/loom",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/when-the-code-changes-does-the-memory-notice-6c41b95d3209",
+     "date": "2026-12-24",
+     "len": "7 min",
+     "title": "When the Code Changes, Does the Memory Notice?"
+    },
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer/backends/loom",
+     "date": "2026-12-24",
+     "title": "Loom backend for the context-layer harness"
+    },
+    {
+     "kind": "talk",
+     "on": "LinkedIn",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541754734635053056/",
+     "date": "2026-12-24",
+     "title": "Loom flagged 19 of 20 code changes that should have gone stale"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "kv-cache",
+   "topic": "models",
+   "track": "harbor",
+   "size": "big",
+   "title": "Does the KV cache formula match the GPU?",
+   "line": "A longer conversation needs more memory. The formula says how much.",
+   "say": [
+    [
+     "2.11 GB",
+     "is the growth the formula predicts from 512 to 32,768 tokens"
+    ],
+    [
+     "2.47 GB",
+     "is what the GPU really grew by"
+    ]
+   ],
+   "source": "qwen3.8 in Ollama, f16 cache, one NVIDIA GB10",
+   "kit": "01-kv-cache",
+   "formats": [
+    {
+     "kind": "short",
+     "on": "YouTube",
+     "url": "https://www.youtube.com/shorts/ycC-ZTocZTE",
+     "date": "2026-12-24",
+     "title": "does the kv cache formula match gpu memory use on a local model?"
+    },
+    {
+     "kind": "watch",
+     "on": "The course",
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/05-kv-cache/",
+     "date": "2026-09-24",
+     "len": "3:02",
+     "title": "The KV Cache"
+    },
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/01-kv-cache",
+     "date": "2026-10-22",
+     "title": "Episode 1 kit: why your 8B model runs out of memory"
+    },
+    {
+     "kind": "talk",
+     "on": "LinkedIn",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539145701310545920/",
+     "date": "2026-12-17",
+     "title": "KV cache formula vs GPU memory on a local Qwen3.8 sweep"
+    }
+   ],
+   "date": "2026-12-24"
+  },
+  {
+   "id": "37-bots",
+   "topic": "agents",
+   "track": "signal",
+   "size": "wide",
+   "title": "From 37 bots to 5",
+   "line": "A week of usage was gone in days. Most of it was bots talking to bots.",
+   "say": [
+    [
+     "55%",
+     "of the week went to bots messaging other bots"
+    ],
+    [
+     "31%",
+     "went to the coordinator talking"
+    ],
+    [
+     "14%",
+     "was left for everything else, the work included"
+    ]
+   ],
+   "source": "One week of usage, measured",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/from-37-bots-to-5-the-coordination-tax-nobody-put-on-the-org-chart-b6a11c21f66c",
+     "date": "2026-12-15",
+     "len": "4 min",
+     "title": "From 37 Bots to 5: The Coordination Tax Nobody Put on the Org Chart"
+    }
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "prefix",
+   "topic": "models",
+   "track": "harbor",
+   "size": "wide",
+   "title": "Send the same prompt twice",
+   "line": "The second answer can start sooner. How much depends on what serves the model.",
+   "say": [
+    [
+     "0.62 s to 0.06 s",
+     "is the wait for the first word on SGLang, first time and second"
+    ],
+    [
+     "0.96 s to 0.48 s",
+     "is the same on Ollama"
+    ],
+    [
+     "0",
+     "tokens were reused by vLLM at 256 tokens, because it reuses blocks of 528"
+    ]
+   ],
+   "source": "4,096 shared tokens, one BF16 model, one NVIDIA GB10",
+   "kit": "prefix-reuse-3way",
+   "formats": [
+    {
+     "kind": "watch",
+     "on": "The course",
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/06-prefix-caching/",
+     "date": "2026-09-24",
+     "len": "2:37",
+     "title": "Prefix Caching"
+    },
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/prefix-reuse-3way",
+     "date": "2026-11-24",
+     "title": "Prefix reuse, three ways: vLLM vs SGLang vs Ollama"
+    },
+    {
+     "kind": "talk",
+     "on": "LinkedIn",
+     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539502787282284544/",
+     "date": "2026-12-18",
+     "title": "Prefix reuse on vLLM, SGLang, and Ollama from one BF16 source"
+    }
+   ],
+   "date": "2026-12-18"
+  },
+  {
+   "id": "said-done",
+   "topic": "agents",
+   "track": "signal",
+   "size": "tall",
+   "title": "The agent said done. The log shows the detour.",
+   "line": "909 coding sessions ended with good news. The logs told the rest.",
+   "say": [
+    [
+     "161 of 909",
+     "final messages left out that something failed and was tried again"
+    ]
+   ],
+   "source": "Coding agent sessions, final message against log. It does not judge the finished code.",
+   "kit": "session-logs-replay",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/the-agent-said-done-the-log-shows-the-detour-e4899ec56d76",
+     "date": "2026-11-23",
+     "len": "7 min",
+     "title": "The Agent Said Done. The Log Shows the Detour."
+    },
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/session-logs-replay",
+     "date": "2026-11-17",
+     "title": "Session-log replay kit"
+    }
+   ],
+   "date": "2026-11-23"
+  },
+  {
+   "id": "speed",
+   "topic": "models",
+   "track": "harbor",
+   "size": "tall",
+   "title": "One model, three file sizes",
+   "line": "A smaller file is read faster, so it talks faster. This plays at real speed.",
+   "say": [
+    [
+     "180",
+     "tokens a second from the 4 bit file"
+    ],
+    [
+     "123",
+     "from the 8 bit file"
+    ],
+    [
+     "71",
+     "from the full 16 bit file"
+    ]
+   ],
+   "source": "LFM3 1.7B in llama.cpp, one NVIDIA GB10",
+   "kit": "03-lfm3-tool-loop",
+   "formats": [
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/03-lfm3-tool-loop",
+     "date": "2026-11-10",
+     "title": "LFM3-1.7B tool-loop check"
+    },
+    {
+     "kind": "watch",
+     "on": "The course",
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/04-quantization/",
+     "date": "2026-09-24",
+     "len": "2:43",
+     "title": "Quantization"
+    }
+   ],
+   "date": "2026-11-10"
+  },
+  {
+   "id": "sandcastle",
+   "topic": "agents",
+   "track": "signal",
+   "size": "wide",
+   "title": "The sandbox held. The model was the variable.",
+   "line": "One small coding job in a locked box, tried three ways.",
+   "say": [
+    [
+     "0 of 3",
+     "runs finished with a 7B model"
+    ],
+    [
+     "3 of 3",
+     "with a 27B model"
+    ]
+   ],
+   "source": "Sandcastle 0.14.0, local models, one small task",
+   "kit": "sandcastle",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/the-sandbox-held-the-model-was-the-variable-f4f9bcd77fd7",
+     "date": "2026-11-16",
+     "len": "8 min",
+     "title": "The Sandbox Held. The Model Was the Variable."
+    },
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/sandcastle",
+     "date": "2026-11-15",
+     "title": "Sandcastle 0.14.0, run locally"
+    }
+   ],
+   "date": "2026-11-16"
+  },
+  {
+   "id": "super-agent",
+   "topic": "agents",
+   "track": "signal",
+   "size": "small",
+   "title": "A super-agent against one session",
+   "line": "The same five bug fixes, three times each.",
+   "say": [
+    [
+     "15 of 15",
+     "passed for both"
+    ],
+    [
+     "347 s",
+     "for the super-agent, in the middle run"
+    ],
+    [
+     "181 s",
+     "for one session with one helper"
+    ]
+   ],
+   "source": "A local 27B model, median wall time",
+   "kit": "02-super-agent",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/i-ran-deepseeks-super-agent-prototype-against-a-single-agent-session-55276a7b8927",
+     "date": "2026-11-09",
+     "len": "9 min",
+     "title": "I Ran DeepSeek's Super-agent Prototype Against a Single Agent Session"
+    },
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/02-super-agent",
+     "date": "2026-11-06",
+     "title": "Super-agent prototype vs one session on the same five bug fixes"
+    }
+   ],
+   "date": "2026-11-09"
+  },
+  {
+   "id": "tool-loop",
+   "topic": "agents",
+   "track": "signal",
+   "size": "wide",
+   "title": "How many steps before a small model slips?",
+   "line": "Each step needs the answer from the one before.",
+   "say": [
+    [
+     "11.5",
+     "correct steps in a row, in the middle run"
+    ],
+    [
+     "6 to 25",
+     "from the shortest run to the longest"
+    ]
+   ],
+   "source": "LFM3 1.7B, ten runs",
+   "kit": "03-lfm3-tool-loop",
+   "formats": [
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/03-lfm3-tool-loop",
+     "date": "2026-11-10",
+     "title": "LFM3-1.7B tool-loop check"
+    }
+   ],
+   "date": "2026-11-10"
+  },
+  {
+   "id": "prompt-trim",
+   "topic": "agents",
+   "track": "signal",
+   "size": "small",
+   "title": "How much of the system prompt do you need?",
+   "line": "Cut it down, run the same ten tasks, count again.",
+   "say": [
+    [
+     "10 of 10",
+     "passed with about a quarter of the prompt"
+    ],
+    [
+     "9 of 10",
+     "with 235 characters of it"
+    ]
+   ],
+   "source": "Qwen Code on a local 27B model",
+   "kit": "04-prompt-trim",
+   "formats": [
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/04-prompt-trim",
+     "date": "2026-11-10",
+     "title": "Qwen Code system-prompt trimming"
+    }
+   ],
+   "date": "2026-11-10"
+  },
+  {
+   "id": "redis",
+   "topic": "memory",
+   "track": "loam",
+   "size": "small",
+   "title": "Can a cache answer a question it has not seen?",
+   "line": "Ask the same thing in other words and see if the saved answer turns up.",
+   "say": [
+    [
+     "54 of 240",
+     "reworded questions found a saved answer"
+    ],
+    [
+     "17 of 260",
+     "questions got the wrong one"
+    ]
+   ],
+   "source": "Redis 8, match set at 0.80",
+   "kit": "context-layer/evidence/redis-cache",
+   "formats": [
+    {
+     "kind": "run",
+     "on": "GitHub",
+     "url": "https://github.com/maruthiprithivi/the-local-node/tree/main/episodes/context-layer/evidence/redis-cache",
+     "title": "Redis semantic cache evidence"
+    }
+   ],
+   "date": "2026-11-20"
+  },
+  {
+   "id": "frontier",
+   "topic": "agents",
+   "track": "signal",
+   "size": "small",
+   "title": "When frontier models say no",
+   "line": "The same research questions, put to 19 models.",
+   "say": [
+    [
+     "0.1%",
+     "of questions refused by the least strict model"
+    ],
+    [
+     "94.6%",
+     "refused by the strictest"
+    ]
+   ],
+   "source": "RefusalBench, May 2026, as quoted in the article",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/when-frontier-models-say-no-044300364ebf",
+     "date": "2026-08-12",
+     "len": "10 min",
+     "title": "When Frontier Models Say No"
+    }
+   ],
+   "date": "2026-08-12"
+  },
+  {
+   "id": "context",
+   "topic": "memory",
+   "track": "loam",
+   "size": "small",
+   "title": "Context: yours and theirs",
+   "line": "You remember in layers. A model sees one window.",
+   "say": [],
+   "source": "",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/context-yours-theirs-part-1-3d2a6f5f11ba",
+     "date": "2025-08-02",
+     "len": "7 min",
+     "title": "Context: Yours & Theirs, Part 1"
+    }
+   ],
+   "date": "2025-08-02"
+  },
+  {
+   "id": "rag",
+   "topic": "memory",
+   "track": "loam",
+   "size": "small",
+   "title": "RAG: first steps towards a million-mile journey",
+   "line": "The closest match is not always the right one.",
+   "say": [],
+   "source": "",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/rag-first-steps-towards-a-million-mile-journey-da4a381a686b",
+     "date": "2024-07-02",
+     "len": "6 min",
+     "title": "RAG: First Steps Towards a Million-Mile Journey"
+    }
+   ],
+   "date": "2024-07-02"
+  },
+  {
+   "id": "connected",
+   "topic": "memory",
+   "track": "loam",
+   "size": "small",
+   "title": "Enabling your business with the power of connected data",
+   "line": "The same facts, once you draw the lines between them.",
+   "say": [],
+   "source": "",
+   "formats": [
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/enabling-your-business-with-the-power-of-connected-data-e7fa5534432e",
+     "date": "2022-01-19",
+     "title": "Enabling your business with the power of connected data"
+    }
+   ],
+   "date": "2022-01-19"
+  }
+ ],
+ "videos": [
+  {
+   "id": "inference-101",
+   "file": "01-inference-101",
+   "title": "Inference 101",
+   "len": "3:02",
+   "line": "What happens when you ask a model something",
+   "day": 1,
+   "track": "meadow"
+  },
+  {
+   "id": "serving-stack",
+   "file": "09-serving-stack",
+   "title": "Serving with vLLM",
+   "len": "2:56",
+   "line": "What an inference server really does",
+   "day": 2,
+   "track": "meadow"
+  },
+  {
+   "id": "benchmarking",
+   "file": "10-benchmarking",
+   "title": "Benchmarking properly",
+   "len": "2:22",
+   "line": "The curve, not the number",
+   "day": 3,
+   "track": "harbor"
+  },
+  {
+   "id": "batching",
+   "file": "05-batching",
+   "title": "Batching and scheduling",
+   "len": "2:58",
+   "line": "Keeping expensive silicon busy",
+   "day": 3,
+   "track": "harbor"
+  },
+  {
+   "id": "gpu-bandwidth",
+   "file": "03-gpu-bandwidth",
+   "title": "GPU bandwidth",
+   "len": "3:10",
+   "line": "The number that predicts speed",
+   "day": 3,
+   "track": "harbor"
+  },
+  {
+   "id": "quantization",
+   "file": "04-quantization",
+   "title": "Quantization",
+   "len": "2:43",
+   "line": "Fewer bits, more tokens",
+   "day": 4,
+   "track": "harbor"
+  },
+  {
+   "id": "kv-cache",
+   "file": "02-kv-cache",
+   "title": "The KV cache",
+   "len": "3:02",
+   "line": "Why memory is the whole game",
+   "day": 4,
+   "track": "harbor"
+  },
+  {
+   "id": "prefix-caching",
+   "file": "11-prefix-caching",
+   "title": "Prefix caching",
+   "len": "2:37",
+   "line": "The cheapest win for agents",
+   "day": 5,
+   "track": "harbor"
+  },
+  {
+   "id": "platform",
+   "file": "08-platform",
+   "title": "The platform map",
+   "len": "2:51",
+   "line": "Where managed inference fits",
+   "day": 6,
+   "track": "harbor"
+  },
+  {
+   "id": "training",
+   "file": "06-training",
+   "title": "Training techniques",
+   "len": "3:14",
+   "line": "Four ways to teach a model",
+   "day": 7,
+   "track": "signal"
+  },
+  {
+   "id": "qlora",
+   "file": "12-qlora",
+   "title": "QLoRA on your own box",
+   "len": "2:49",
+   "line": "Fine-tuning without a cluster",
+   "day": 7,
+   "track": "signal"
+  },
+  {
+   "id": "offloading",
+   "file": "07-offloading",
+   "title": "Fitting big models",
+   "len": "3:07",
+   "line": "Sizing, splitting and sharing",
+   "day": 9,
+   "track": "signal"
+  },
+  {
+   "id": "scale-out",
+   "file": "13-scale-out",
+   "title": "Speculation and scale-out",
+   "len": "2:41",
+   "line": "Going faster, and going bigger",
+   "day": 9,
+   "track": "signal"
+  },
+  {
+   "id": "full-finetuning",
+   "file": "14-full-finetuning",
+   "title": "Full fine-tuning",
+   "len": "4:17",
+   "line": "Every weight moves, and what that costs",
+   "day": 11,
+   "track": "sheet"
+  },
+  {
+   "id": "peft",
+   "file": "16-peft",
+   "title": "Parameter-efficient fine-tuning",
+   "len": "3:50",
+   "line": "LoRA and its family",
+   "day": 11,
+   "track": "sheet"
+  },
+  {
+   "id": "sft",
+   "file": "15-sft",
+   "title": "Supervised fine-tuning",
+   "len": "4:02",
+   "line": "Teaching by example",
+   "day": 11,
+   "track": "sheet"
+  },
+  {
+   "id": "rlhf",
+   "file": "17-rlhf",
+   "title": "RLHF",
+   "len": "4:10",
+   "line": "Learning from what people prefer",
+   "day": 12,
+   "track": "sheet"
+  },
+  {
+   "id": "dpo",
+   "file": "18-dpo",
+   "title": "Direct preference optimization",
+   "len": "3:50",
+   "line": "The same result with fewer parts",
+   "day": 12,
+   "track": "sheet"
+  }
+ ],
+ "classes": [
+  {
+   "id": "first-steps",
+   "name": "Your first working model",
+   "track": "meadow",
+   "days": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "serving",
+   "name": "Serving, memory and measurement",
+   "track": "harbor",
+   "days": [
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "id": "adapt",
+   "name": "Adapt a model and scale it",
+   "track": "signal",
+   "days": [
+    7,
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "learn",
+   "name": "How models learn",
+   "track": "sheet",
+   "days": [
+    11,
+    12
+   ]
+  }
+ ],
+ "days": [
+  {
+   "n": 1,
+   "title": "Guardrails and first calls",
+   "cost": "about $0.02",
+   "cls": "first-steps",
+   "track": "meadow",
+   "steps": [
+    {
+     "id": "d1-s1",
+     "title": "Get the code, run it offline",
+     "min": 15,
+     "url": "https://thelocalnode.dev/ai-field-engineer/course/day-1/get-the-code/"
+    },
+    {
+     "id": "d1-s2",
+     "title": "Set up your Mac and the spend cap",
+     "min": 30,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/00-setup/"
+    },
+    {
+     "id": "d1-s3",
+     "title": "Measure TTFT and ITL",
+     "min": 30,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/01-latency-harness/"
+    }
+   ],
+   "videos": [
+    "01-inference-101"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Local stack on the Mac",
+   "cost": "free",
+   "cls": "first-steps",
+   "track": "meadow",
+   "steps": [
+    {
+     "id": "d2-s1",
+     "title": "Serve one model three ways",
+     "min": 35,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/02-three-local-servers/"
+    }
+   ],
+   "videos": [
+    "09-serving-stack"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Benchmark like a field engineer",
+   "cost": "free",
+   "cls": "serving",
+   "track": "harbor",
+   "steps": [
+    {
+     "id": "d3-s1",
+     "title": "Concurrency sweep",
+     "min": 50,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/03-concurrency-sweep/"
+    }
+   ],
+   "videos": [
+    "10-benchmarking",
+    "05-batching",
+    "03-gpu-bandwidth"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Memory levers",
+   "cost": "free",
+   "cls": "serving",
+   "track": "harbor",
+   "steps": [
+    {
+     "id": "d4-s1",
+     "title": "Quantization",
+     "min": 50,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/04-quantization/"
+    },
+    {
+     "id": "d4-s2",
+     "title": "KV cache and context length",
+     "min": 50,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/05-kv-cache/"
+    }
+   ],
+   "videos": [
+    "04-quantization",
+    "02-kv-cache"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Agent workloads",
+   "cost": "about $0.03",
+   "cls": "serving",
+   "track": "harbor",
+   "steps": [
+    {
+     "id": "d5-s1",
+     "title": "Prefix caching",
+     "min": 35,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/06-prefix-caching/"
+    }
+   ],
+   "videos": [
+    "11-prefix-caching"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Structured output and batch",
+   "cost": "about $0.03",
+   "cls": "serving",
+   "track": "harbor",
+   "steps": [
+    {
+     "id": "d6-s1",
+     "title": "Structured output",
+     "min": 30,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/07-structured-output/"
+    },
+    {
+     "id": "d6-s2",
+     "title": "Batch API",
+     "min": 25,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/08-batch-api/"
+    }
+   ],
+   "videos": [
+    "08-platform"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Training day, managed",
+   "cost": "about $5",
+   "cls": "adapt",
+   "track": "signal",
+   "steps": [
+    {
+     "id": "d7-s1",
+     "title": "Eval harness",
+     "min": 60,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/09-eval-harness/"
+    },
+    {
+     "id": "d7-s2",
+     "title": "LoRA on Fireworks",
+     "min": 120,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/10-lora-fireworks/"
+    }
+   ],
+   "videos": [
+    "06-training",
+    "12-qlora"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Training day, local",
+   "cost": "free",
+   "cls": "adapt",
+   "track": "signal",
+   "steps": [
+    {
+     "id": "d8-s1",
+     "title": "The same LoRA on your Mac",
+     "min": 85,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/11-lora-local-mlx/"
+    }
+   ],
+   "videos": []
+  },
+  {
+   "n": 9,
+   "title": "Scale-out",
+   "cost": "about half a GPU-hour",
+   "cls": "adapt",
+   "track": "signal",
+   "steps": [
+    {
+     "id": "d9-s1",
+     "title": "MoE vs dense",
+     "min": 40,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/12-moe-vs-dense/"
+    },
+    {
+     "id": "d9-s2",
+     "title": "Speculative decoding",
+     "min": 50,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/13-speculative-decoding/"
+    },
+    {
+     "id": "d9-s3",
+     "title": "The Spark track",
+     "min": 150,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/14-spark-track/"
+    }
+   ],
+   "videos": [
+    "07-offloading",
+    "13-scale-out"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Capstone and rehearsal",
+   "cost": "free",
+   "cls": "adapt",
+   "track": "signal",
+   "steps": [
+    {
+     "id": "d10-s1",
+     "title": "Sizing memo and 10-minute talk",
+     "min": 120,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/15-capstone/"
+    },
+    {
+     "id": "d10-s2",
+     "title": "One product criticism",
+     "min": 30,
+     "url": "https://thelocalnode.dev/ai-field-engineer/course/day-10/product-criticism/"
+    }
+   ],
+   "videos": []
+  },
+  {
+   "n": 11,
+   "title": "Training methods in miniature",
+   "cost": "free",
+   "cls": "learn",
+   "track": "sheet",
+   "steps": [
+    {
+     "id": "d11-s1",
+     "title": "Training toys, part 1",
+     "min": 30,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/16-training-toy/"
+    },
+    {
+     "id": "d11-s2",
+     "title": "Full vs LoRA vs DoRA",
+     "min": 65,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/17-full-vs-peft-mlx/"
+    }
+   ],
+   "videos": [
+    "14-full-finetuning",
+    "16-peft",
+    "15-sft"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Preference tuning",
+   "cost": "free",
+   "cls": "learn",
+   "track": "sheet",
+   "steps": [
+    {
+     "id": "d12-s1",
+     "title": "Training toys, part 2",
+     "min": 25,
+     "url": "https://thelocalnode.dev/ai-field-engineer/course/day-12/training-toys-part-2/"
+    },
+    {
+     "id": "d12-s2",
+     "title": "Preference tuning with DPO",
+     "min": 80,
+     "url": "https://thelocalnode.dev/ai-field-engineer/lessons/18-preference-dpo/"
+    }
+   ],
+   "videos": [
+    "17-rlhf",
+    "18-dpo"
+   ]
+  }
+ ]
+}

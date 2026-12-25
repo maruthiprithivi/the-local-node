@@ -1,0 +1,407 @@
+{
+ "parts": [
+  {
+   "id": "first-steps",
+   "name": "Your first working model",
+   "track": "meadow",
+   "promise": "A model answering on your own machine, and a clock on it.",
+   "lessons": [
+    {
+     "id": "d1-s1",
+     "title": "Get the code, run it offline",
+     "sub": "The kit on your machine, with nothing sent anywhere.",
+     "min": 15,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/course/day-1/get-the-code/",
+     "day": 1
+    },
+    {
+     "id": "d1-s2",
+     "title": "Set up your Mac and the spend cap",
+     "sub": "Tools in place, and a limit so a mistake stays cheap.",
+     "min": 30,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/00-setup/",
+     "day": 1
+    },
+    {
+     "id": "d1-s3",
+     "title": "Measure TTFT and ITL",
+     "sub": "How long until the first word, and how fast the rest follows.",
+     "min": 30,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/01-latency-harness/",
+     "was": [
+      "prompt-to-token",
+      "the-wait"
+     ],
+     "day": 1
+    },
+    {
+     "id": "d2-s1",
+     "title": "Serve one model three ways",
+     "sub": "Three servers, one model, one question.",
+     "min": 35,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/02-three-local-servers/",
+     "was": [
+      "first-model",
+      "serving-stack",
+      "serving"
+     ],
+     "day": 2
+    }
+   ]
+  },
+  {
+   "id": "serving",
+   "name": "Serving, memory and measurement",
+   "track": "harbor",
+   "promise": "More people, longer conversations, and where the memory goes.",
+   "lessons": [
+    {
+     "id": "d3-s1",
+     "title": "Concurrency sweep",
+     "sub": "Add users one step at a time and watch the slowest one.",
+     "min": 50,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/03-concurrency-sweep/",
+     "was": [
+      "own-numbers",
+      "gpu-bandwidth",
+      "bandwidth"
+     ],
+     "day": 3
+    },
+    {
+     "id": "d4-s1",
+     "title": "Quantization",
+     "sub": "Fewer bits for each weight, and what you give up.",
+     "min": 50,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/04-quantization/",
+     "was": [
+      "model-file"
+     ],
+     "day": 4
+    },
+    {
+     "id": "d4-s2",
+     "title": "KV cache and context length",
+     "sub": "A longer conversation needs more memory. See it grow.",
+     "min": 50,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/05-kv-cache/",
+     "was": [
+      "kv-cache"
+     ],
+     "day": 4
+    },
+    {
+     "id": "d5-s1",
+     "title": "Prefix caching",
+     "sub": "Do not read the same thousand words twice.",
+     "min": 35,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/06-prefix-caching/",
+     "day": 5
+    },
+    {
+     "id": "d6-s1",
+     "title": "Structured output",
+     "sub": "Make the model answer in a shape your code can use.",
+     "min": 30,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/07-structured-output/",
+     "was": [
+      "call-code"
+     ],
+     "day": 6
+    },
+    {
+     "id": "d6-s2",
+     "title": "Batch API",
+     "sub": "Slower answers, at a lower price.",
+     "min": 25,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/08-batch-api/",
+     "day": 6
+    }
+   ]
+  },
+  {
+   "id": "adapt",
+   "name": "Adapt a model and scale it",
+   "track": "signal",
+   "promise": "Teach a model your own examples, then make it faster.",
+   "lessons": [
+    {
+     "id": "d7-s1",
+     "title": "Eval harness",
+     "sub": "Decide what good means before you train.",
+     "min": 60,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/09-eval-harness/",
+     "day": 7
+    },
+    {
+     "id": "d7-s2",
+     "title": "LoRA on Fireworks",
+     "sub": "A small add-on, trained on a rented machine.",
+     "min": 120,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/10-lora-fireworks/",
+     "day": 7
+    },
+    {
+     "id": "d8-s1",
+     "title": "The same LoRA on your Mac",
+     "sub": "The same training, at home.",
+     "min": 85,
+     "level": 2,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/11-lora-local-mlx/",
+     "was": [
+      "own-files"
+     ],
+     "day": 8
+    },
+    {
+     "id": "d9-s1",
+     "title": "MoE vs dense",
+     "sub": "A big model that only uses a part of itself.",
+     "min": 40,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/12-moe-vs-dense/",
+     "day": 9
+    },
+    {
+     "id": "d9-s2",
+     "title": "Speculative decoding",
+     "sub": "A small model guesses, a big one checks.",
+     "min": 50,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/13-speculative-decoding/",
+     "day": 9
+    },
+    {
+     "id": "d9-s3",
+     "title": "The Spark track",
+     "sub": "For a desk with a DGX Spark on it.",
+     "min": 150,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/14-spark-track/",
+     "day": 9
+    },
+    {
+     "id": "d10-s1",
+     "title": "Sizing memo and 10-minute talk",
+     "sub": "What to buy, on one page, and ten minutes to say why.",
+     "min": 120,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/15-capstone/",
+     "day": 10
+    },
+    {
+     "id": "d10-s2",
+     "title": "One product criticism",
+     "sub": "One thing the product should do better.",
+     "min": 30,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/course/day-10/product-criticism/",
+     "day": 10
+    }
+   ]
+  },
+  {
+   "id": "learn",
+   "name": "How models learn",
+   "track": "sheet",
+   "promise": "Training, shrunk until you can see it move.",
+   "lessons": [
+    {
+     "id": "d11-s1",
+     "title": "Training toys, part 1",
+     "sub": "Training small enough to watch.",
+     "min": 30,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/16-training-toy/",
+     "day": 11
+    },
+    {
+     "id": "d11-s2",
+     "title": "Full vs LoRA vs DoRA",
+     "sub": "Three ways to train, side by side.",
+     "min": 65,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/17-full-vs-peft-mlx/",
+     "day": 11
+    },
+    {
+     "id": "d12-s1",
+     "title": "Training toys, part 2",
+     "sub": "Teaching with a choice between two answers.",
+     "min": 25,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/course/day-12/training-toys-part-2/",
+     "day": 12
+    },
+    {
+     "id": "d12-s2",
+     "title": "Preference tuning with DPO",
+     "sub": "The same idea on a real model.",
+     "min": 80,
+     "level": 3,
+     "href": "https://thelocalnode.dev/ai-field-engineer/lessons/18-preference-dpo/",
+     "day": 12
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "wait",
+   "title": "Where does the wait go?",
+   "kind": "lesson",
+   "track": "meadow",
+   "level": 1,
+   "len": "0:47",
+   "href": "https://thelocalnode.dev/ai-field-engineer/lessons/01-latency-harness/",
+   "sub": "One question, 310 milliseconds, and the part nobody looks at."
+  },
+  {
+   "id": "command",
+   "title": "Run a model with one command",
+   "kind": "demo",
+   "track": "signal",
+   "level": 2,
+   "len": "0:45",
+   "sub": "From an empty terminal to an answer with the wifi off."
+  },
+  {
+   "id": "fits",
+   "title": "Same model. It fits.",
+   "kind": "highlight",
+   "track": "harbor",
+   "level": 0,
+   "len": "0:24",
+   "sub": "16.1 GB becomes 4.9 GB, and what you give up for it."
+  },
+  {
+   "id": "loop",
+   "title": "An agent is a loop",
+   "kind": "lesson",
+   "track": "sheet",
+   "level": 1,
+   "len": "3:10",
+   "sub": "Plan, act, check, and when to stop."
+  },
+  {
+   "id": "memory",
+   "title": "What a long chat costs",
+   "kind": "lesson",
+   "track": "harbor",
+   "level": 3,
+   "len": "8:20",
+   "sub": "The arithmetic behind 128 KiB a token."
+  }
+ ],
+ "notes": [
+  {
+   "month": "December 2026",
+   "items": [
+    {
+     "title": "The average hides your slowest users",
+     "sub": "One chart, three numbers, and which one to trust.",
+     "date": "24 Dec",
+     "min": 6,
+     "href": "notes.html"
+    },
+    {
+     "title": "Small models are good at small jobs",
+     "sub": "Where three billion weights is plenty.",
+     "date": "12 Dec",
+     "min": 5
+    }
+   ]
+  },
+  {
+   "month": "November 2026",
+   "items": [
+    {
+     "title": "Reading a model card without getting lost",
+     "sub": "Five lines that matter, and the rest.",
+     "date": "28 Nov",
+     "min": 7
+    },
+    {
+     "title": "Moving your notes off the cloud",
+     "sub": "Search is easy. Sync is not.",
+     "date": "9 Nov",
+     "min": 8
+    }
+   ]
+  }
+ ],
+ "terms": [
+  [
+   "agent",
+   "A model in a loop that can use tools and look at the result.",
+   "call-code"
+  ],
+  [
+   "batch",
+   "Several questions that share one trip through the graphics card.",
+   "serving"
+  ],
+  [
+   "context window",
+   "How much text the model can look at in one go.",
+   "kv-cache"
+  ],
+  [
+   "embedding",
+   "A list of numbers that stands for a piece of text, so that similar texts sit close together.",
+   "own-files"
+  ],
+  [
+   "GGUF",
+   "A file format that keeps a whole model in one file. Ollama and llama.cpp read it.",
+   "model-file"
+  ],
+  [
+   "KV cache",
+   "The notes a model keeps about your chat so that it does not read everything again for each word.",
+   "kv-cache"
+  ],
+  [
+   "p99",
+   "The time that only one request in a hundred goes past.",
+   "own-numbers"
+  ],
+  [
+   "prefill",
+   "The first step, when the model reads your whole question at once.",
+   "prompt-to-token"
+  ],
+  [
+   "quantising",
+   "Storing each number with fewer bits. The file shrinks and the answers get slightly worse.",
+   "model-file"
+  ],
+  [
+   "token",
+   "A piece of a word. Models read and write in tokens.",
+   "prompt-to-token"
+  ],
+  [
+   "VRAM",
+   "The memory on a graphics card. A model runs fastest when all of it fits there.",
+   "bandwidth"
+  ],
+  [
+   "weights",
+   "The numbers a model learned. A model file is mostly weights.",
+   "model-file"
+  ]
+ ]
+}

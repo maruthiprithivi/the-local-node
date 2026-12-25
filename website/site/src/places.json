@@ -1,0 +1,7 @@
+{
+  "own": "https://thelocalnode.dev/rss.xml",
+  "youtube": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvbOUEwm6KnUm0h1Uh3Hx5Q",
+  "medium": "https://blog.graphers.io/feed",
+  "reddit": "https://www.reddit.com/user/thelocalnode/submitted/.rss",
+  "github": "https://api.github.com/repos/maruthiprithivi/the-local-node/contents/episodes"
+}
