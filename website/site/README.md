@@ -15,7 +15,7 @@ node build/covers.mjs        # draw the pictures and link cards again (needs Pla
 | `src/feed.json` | what `pull.mjs` found that has no subject yet. Written by the script |
 | `src/places.json` | the addresses `pull.mjs` asks |
 | `src/course.json` | the 22 steps for the study space, and the glossary |
-| `src/parts.mjs` | one function for each part: header, footer, rows, player, form |
+| `src/parts.mjs` | one function for each part: header, footer, rows, player |
 | `src/pages/*.mjs` | one file for each page |
 | `src/elsewhere.json`, `src/add.mjs` | posts that stand inside an article, and the script that adds one |
 | `plays.js` | the pictures you can press |

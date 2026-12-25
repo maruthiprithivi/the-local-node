@@ -1,4 +1,4 @@
-import { latest, top, line, pager, course, signup, strip, more, inpost, pagesView, byline, share, term, means } from '../parts.mjs';
+import { latest, top, line, pager, course, strip, more, inpost, pagesView, byline, share, term, means } from '../parts.mjs';
 const N = course.notes.flatMap((m) => m.items);
 export default { file: 'blog.html', title: 'The average hides your slowest users', og: 'og-blog.png', desc: 'One chart, three numbers, and which one to trust when you ask if your app is fast.', style: `.chart{display:block;width:100%;height:auto;margin-top:var(--s-4);touch-action:pan-y}.chart text{font-family:var(--font-sans);fill:var(--text-hi)}.chart .hit:focus{outline:none}.chart .b{transition:fill var(--quick)}.chart g.on .b{fill:var(--text-hi)}
 .read{min-height:52px;margin-top:var(--s-1)}.read b{font-family:var(--font-display);font-weight:var(--w-speak);font-size:var(--t-row)}.wide-fig .pick{margin-top:var(--s-5)}.data{margin-top:var(--s-3)}.data summary{cursor:pointer;font-weight:var(--w-name);min-height:var(--ctl-s);display:flex;align-items:center}`, body: `
@@ -25,7 +25,6 @@ export default { file: 'blog.html', title: 'The average hides your slowest users
   ${pagesView('average-pages', ['The average hides your slowest users', 'The same thousand requests: median 171 ms, average 201 ms, p99 587 ms', '18% of pages hit a slow call when 1% of calls are slow and a page makes twenty', 'Change the dashboard: put p50 and p99 side by side, take the average off, look at the queue when the gap grows', 'Ask who it is slow for'])}
   <div class="end">${share()}</div>
   ${pager({ href: 'blog.html', title: N[1].title }, null)}
-  <div style="margin-top:var(--s-8)">${signup('post-email')}</div>
 </article>
 <div class="quiet">${strip('Newest, wherever it was posted', latest(8), more)}</div></main>`, script: `
 { // seeded, so the chart and the words always agree
