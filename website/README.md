@@ -29,7 +29,7 @@ website/
 └── wrangler.jsonc       Cloudflare Worker the-local-node
 ```
 
-Public routes are `/`, `/explore.html`, `/videos.html`, `/notes.html`, `/course.html`, subject pages, `/about.html`, `/privacy.html`, `/rss.xml`, and the course lessons. Old addresses redirect.
+Public routes are `/`, `/explore.html`, `/videos.html`, `/notes.html`, `/course.html`, subject pages, `/about.html`, `/privacy.html`, `/rss.xml`, and the course lessons. Old addresses redirect in `worker.js`, including `/benchmarks/` to `/explore`.
 
 ## Add new posts
 

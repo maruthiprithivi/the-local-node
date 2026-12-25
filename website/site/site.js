@@ -24,11 +24,6 @@
   $$('.code header > button').forEach((x) => x.onclick = async () => { const c = ($('pre:not([hidden]) code', x.closest('.code'))).cloneNode(true); $$('.p,.o', c).forEach((n) => n.remove()); try { await navigator.clipboard.writeText(c.textContent.trim()); x.textContent = 'Copied'; } catch { x.textContent = 'Select and copy'; } setTimeout(() => x.textContent = 'Copy', 1600); });
   // tabs
   $$('[role=tablist]').forEach((l) => { const T = $$('[role=tab]', l), pick = (t, f) => T.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; const p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; if (on && f) x.focus({ preventScroll: true }); }); T.forEach((t, i) => { t.onclick = () => pick(t); t.onkeydown = (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') pick(T[(i + (e.key === 'ArrowRight' ? 1 : -1) + T.length) % T.length], true); }; }); });
-  // email: checks on submit, clears the error as you type. Connect send() to your mailing list.
-  const send = () => new Promise((r) => setTimeout(r, 900));
-  $$('[data-signup]').forEach((f) => { const l = $('.inp', f), i = $('input', f), s = $('small', f), b = $('button', f), rest = s.textContent; const bad = (m) => { l.classList.toggle('bad', !!m); i.setAttribute('aria-invalid', !!m); s.textContent = m || rest; s.style.color = m ? 'var(--warn)' : ''; };
-    i.oninput = () => { if (l.classList.contains('bad')) bad(); };
-    f.onsubmit = async (e) => { e.preventDefault(); const v = i.value.trim(); if (!/^\S+@\S+\.\S+$/.test(v)) { bad(v ? 'That address is missing something. It should look like you@example.com.' : 'Type your email address first.'); i.focus(); return; } b.classList.add('busy'); b.textContent = 'Sending'; await send(v); const p = document.createElement('p'); p.className = 'ok'; p.tabIndex = -1; p.textContent = `Check ${v}. Click the link there and you are on the list.`; f.replaceChildren(p); p.focus({ preventScroll: true }); }; });
   // progress lives in this browser only
   const done = () => new Set(store.get('done', [])); const mark = (id, on) => { const d = done(); on ? d.add(id) : d.delete(id); return store.set('done', [...d]); };
   window.tln.done = done; window.tln.mark = mark;

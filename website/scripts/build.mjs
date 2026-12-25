@@ -147,8 +147,8 @@ const rewriteRoot = (dir) => {
 };
 rewriteRoot(output);
 
-writeBenchmarks();
-
+// Kept as a record of the same rules worker.js applies. Workers Static Assets skip
+// _redirects for requests the Worker script handles, so worker.js is the source of truth.
 const redirects = [
   '/library /explore 301',
   '/library/ /explore 301',
@@ -163,7 +163,8 @@ const redirects = [
   '/ai-field-engineer/ /course 301',
   '/about/ /about 301',
   '/privacy/ /privacy 301',
-  '/benchmarks /benchmarks/ 301',
+  '/benchmarks /explore 301',
+  '/benchmarks/ /explore 301',
 ].join('\n') + '\n';
 fs.writeFileSync(path.join(output, '_redirects'), redirects);
 
@@ -177,31 +178,6 @@ if (fs.existsSync(path.join(output, 'src')) || fs.existsSync(path.join(output, '
 }
 if (errors.length) throw new Error(`Broken local links (${errors.length}):\n${errors.slice(0, 40).join('\n')}`);
 console.log(`Built thelocalnode: ${spine.length} course stops, ${fs.readdirSync(path.join(dest, 'media/videos')).length} videos, SITE_URL=${siteUrl}`);
-
-function writeBenchmarks() {
-  const { benchmarks } = JSON.parse(fs.readFileSync(path.join(root, 'src/data/benchmarks.json'), 'utf8'));
-  const kits = [...new Set(benchmarks.map((b) => b.kit))];
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  const rows = benchmarks.map((b) => `<tr data-kit="${esc(b.kit)}"><td>${esc(b.kit)}</td><td><b>${esc(b.measurement)}</b><br>${esc(b.setup)}</td><td>${esc(b.result)}</td><td>${esc(b.source)}<br><a href="${esc(b.reproUrl)}">Reproduce</a><br><span class="fine">${esc(b.reproduce)}</span></td></tr>`).join('\n');
-  const html = `<!doctype html>
-<html lang="en" data-theme="atlas">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Benchmarks | The Local Node</title><meta name="description" content="Hardware and inference measurements copied from episode results in this repository."><link rel="canonical" href="${siteUrl}/benchmarks/"><link rel="stylesheet" href="../design-system/tokens.css"><link rel="stylesheet" href="../design-system/components/bundle.css"><link rel="stylesheet" href="../site.css"><script>{let t;try{t=localStorage.getItem('tln-theme')}catch{}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'signal':'atlas')}</script></head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="top page"><div class="wrap"><a class="name" href="../index.html" aria-label="thelocalnode, home">thelocaln<i></i>de</a><nav id="nav" aria-label="Main"><a href="../explore.html">Everything</a><a href="../videos.html">Videos</a><a href="../notes.html">Articles</a><a href="../course.html">Course</a></nav></div></header>
-<main id="main" class="wrap band">
-<div class="plain"><h1>Numbers with a <span class="wavy">source</span></h1><p class="lead">Measurements copied from episode RESULTS, README, WRITEUP, and CSV files. Absolute times will differ on other hardware.</p></div>
-<p class="mid">${benchmarks.length} rows from ${kits.length} kits</p>
-<table class="stack"><thead><tr><th>Kit</th><th>Measurement</th><th>Result</th><th>Source and reproduce</th></tr></thead><tbody>
-${rows}
-</tbody></table>
-</main>
-<footer class="foot"><div class="wrap"><div><a class="name" href="../index.html" aria-label="thelocalnode, home">thelocaln<i></i>de</a><p>Learn by building. Data and AI you can run on your own machine.</p></div><div><h2>Site</h2><ul><li><a href="../about.html">About</a></li><li><a href="../privacy.html">Privacy</a></li><li><a href="../rss.xml">RSS</a></li></ul></div></div></footer>
-<script src="../search.js"></script><script src="../site.js"></script>
-</body></html>
-`;
-  fs.mkdirSync(path.join(output, 'benchmarks'), { recursive: true });
-  fs.writeFileSync(path.join(output, 'benchmarks/index.html'), html);
-}
 
 function walkLinks(dir, errors) {
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
