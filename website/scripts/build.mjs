@@ -59,7 +59,10 @@ const spine = JSON.parse(match[1]);
 for (const page of spine) page.r = prefix + page.r;
 fs.writeFileSync(spineFile, spineSource.replace(match[1], JSON.stringify(spine)));
 
-const hubBar = `<nav class="tln-hubbar" aria-label="The Local Node"><strong>The Local Node</strong><a href="/">Home</a><a href="/learnings/">Learnings</a><a href="/library/">Library</a><a href="/benchmarks/">Benchmarks</a><a href="/about/">About</a></nav>`;
+const hubBar = `<nav class="tln-hubbar" aria-label="The Local Node"><strong>The Local Node</strong><a href="/">Home</a><a href="/learnings/">Learnings</a><a href="/benchmarks/">Benchmarks</a><a href="/series/context-engine/">Series</a><a href="/library/">Library</a><a href="/about/">About</a></nav>`;
+const archiveNote = `<p class="archive-note">This course is archived. It may be revisited later.</p>`;
+const archiveStyle = `<style>.archive-note{margin:0;padding:12px max(24px,4vw);background:#FFCB3D;color:#10261C;font:650 16px/1.45 "Atkinson Hyperlegible Next",system-ui,sans-serif;position:sticky;top:calc(var(--sl-nav-height, 3.5rem) + 4.25rem);z-index:7}.tln-hubbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px max(24px,4vw);background:#0E3325;color:#fff;font:650 16px/1.3 "Atkinson Hyperlegible Next",system-ui,sans-serif}.tln-hubbar a{color:#62D68F;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}</style>`;
+const robots = `<meta name="robots" content="noindex, nofollow">`;
 const themeSync = `<script>(()=>{try{const t=localStorage.getItem('tln-theme');if(t==='signal')localStorage.setItem('starlight-theme','dark');if(t==='atlas')localStorage.setItem('starlight-theme','light');}catch{}})();</script>`;
 const addHub = (dir) => {
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -67,11 +70,17 @@ const addHub = (dir) => {
     if (item.isDirectory()) addHub(file);
     else if (item.name.endsWith('.html')) {
       let html = fs.readFileSync(file, 'utf8');
+      if (!html.includes('name="robots"')) html = html.replace('<head>', `<head>${robots}${archiveStyle}`);
       if (!html.includes('tln-theme-sync')) html = html.replace('<head>', `<head>${themeSync.replace('<script>', '<script id="tln-theme-sync">')}`);
-      if (!html.includes('tln-hubbar')) {
+      if (!html.includes('class="tln-hubbar"')) {
         html = html.includes('</header>')
           ? html.replace('</header>', `</header>${hubBar}`)
           : html.replace(/<body([^>]*)>/, `<body$1>${hubBar}`);
+      }
+      if (!html.includes('class="archive-note"')) {
+        html = html.includes(hubBar)
+          ? html.replace(hubBar, `${hubBar}${archiveNote}`)
+          : html.replace(/<body([^>]*)>/, `<body$1>${archiveNote}`);
       }
       fs.writeFileSync(file, html);
     }
@@ -91,7 +100,9 @@ if (fs.existsSync(labDir)) {
       .replaceAll('Bricolage Grotesque', 'Gabarito')
       .replaceAll('IBM Plex Sans', 'Atkinson Hyperlegible Next')
       .replaceAll('IBM Plex Mono', 'Atkinson Hyperlegible Mono');
-    if (!html.includes('tln-hubbar')) html = html.replace(/<body([^>]*)>/, `<body$1>${hubBar}`);
+    if (!html.includes('name="robots"')) html = html.replace(/<head([^>]*)>/, `<head$1>${robots}${archiveStyle}`);
+    if (!html.includes('class="tln-hubbar"')) html = html.replace(/<body([^>]*)>/, `<body$1>${hubBar}${archiveNote}`);
+    else if (!html.includes('class="archive-note"')) html = html.replace(hubBar, `${hubBar}${archiveNote}`);
     fs.writeFileSync(p, html);
   }
 }

@@ -21,10 +21,10 @@ export const CHANNELS = [
 ];
 
 export const NAV = [
-  { href: '/#start-here', label: 'Start Here', match: 'start' },
   { href: '/learnings/', label: 'Learnings', match: '/learnings' },
+  { href: '/benchmarks/', label: 'Benchmarks', match: '/benchmarks' },
+  { href: '/series/context-engine/', label: 'Series', match: '/series' },
   { href: '/library/', label: 'Library', match: '/library' },
-  { href: '/ai-field-engineer/', label: 'Course', match: '/ai-field-engineer' },
   { href: '/about/', label: 'About', match: '/about' },
 ];
 
@@ -257,7 +257,7 @@ export const TRACKS = [
     title: 'Local Inference & KV Cache',
     lede: 'Weights stay one size. The KV cache grows with every token, and again with every parallel chat. Measure it on the machine in front of you.',
     episodeIds: ['01-kv-cache', '05-prefix-reuse', 'prefix-reuse-3way'],
-    course: [COURSE.lessons.kvCache, COURSE.lessons.prefix],
+    course: [],
     featuredLearningIds: ['yt-short-002', 'linkedin-kv-cache', 'linkedin-prefix'],
   },
   {
@@ -266,7 +266,7 @@ export const TRACKS = [
     title: 'Agent Context & Memory Systems',
     lede: 'The Context Engine series: one synthetic join, move, leave workload, a read back after every change, and trap questions a delete cannot answer.',
     episodeIds: ['context-layer', 'loom'],
-    course: [{ href: COURSE.href, title: COURSE.title }, COURSE.lessons.localServers],
+    course: [],
     featuredLearningIds: ['medium-loom-ep2', 'yt-walkthrough-pgvector', 'reddit-pgvector'],
   },
   {
@@ -275,7 +275,7 @@ export const TRACKS = [
     title: 'Sandboxed Local Harnesses',
     lede: 'Coding-agent harnesses, tool loops, and session logs, run locally with the evidence kept in the repo.',
     episodeIds: ['sandcastle', 'session-logs-replay', '02-super-agent', '03-lfm3-tool-loop', '04-prompt-trim'],
-    course: [COURSE.lessons.getCode, COURSE.lessons.setup],
+    course: [],
     featuredLearningIds: [],
   },
 ];

@@ -17,10 +17,10 @@ export const CHANNELS = [
 ];
 
 const NAV = [
-  ['/ai-field-engineer/', 'Course'],
   ['/learnings/', 'Learnings'],
-  ['/library/', 'Library'],
   ['/benchmarks/', 'Benchmarks'],
+  ['/series/context-engine/', 'Series'],
+  ['/library/', 'Library'],
 ];
 
 export const esc = (s) => String(s)
@@ -41,7 +41,7 @@ export const line = (draw, size) => `<svg class="ln" data-draw="${draw}"${size ?
 
 export const top = (nav, page = true) => `<header class="top${page ? ' page' : ''}"><div class="wrap">${name}<nav id="nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${nav === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav><div class="tools"><button class="tool" type="button" data-find aria-label="Search">${icon('search')}</button><button class="tool" type="button" data-theme-switch aria-label="Use dark mode">${icon('sun')}</button><button class="tool burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">${icon('menu')}${icon('close')}</button></div></div></header>`;
 
-export const foot = `<footer class="foot"><div class="wrap"><div>${name}<p>Learn by building. Practical local AI, measured on real hardware.</p></div><div><h2>Learn</h2><ul><li><a href="/ai-field-engineer/">Course</a></li><li><a href="/videos/">Videos</a></li><li><a href="/learnings/">Learnings</a></li><li><a href="/benchmarks/">Benchmarks</a></li><li><a href="/ai-field-engineer/reference/glossary/">Reference</a></li></ul></div><div><h2>Follow</h2><ul>${CHANNELS.map((c) => `<li><a href="${c.href}">${c.label}</a></li>`).join('')}</ul></div><div><h2>Site</h2><ul><li><a href="/about/">About</a></li><li><a href="/channels/">Channels</a></li><li><a href="/library/">Library</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/rss.xml">RSS</a></li></ul></div></div></footer>`;
+export const foot = `<footer class="foot"><div class="wrap"><div>${name}<p>Learn by building. Practical local AI, measured on real hardware.</p></div><div><h2>Explore</h2><ul><li><a href="/learnings/">Learnings</a></li><li><a href="/benchmarks/">Benchmarks</a></li><li><a href="/series/context-engine/">Context Engine</a></li><li><a href="/videos/">Videos</a></li><li><a href="/library/">Library</a></li></ul></div><div><h2>Follow</h2><ul>${CHANNELS.map((c) => `<li><a href="${c.href}">${c.label}</a></li>`).join('')}</ul></div><div><h2>Site</h2><ul><li><a href="/about/">About</a></li><li><a href="/channels/">Channels</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/rss.xml">RSS</a></li></ul></div></div></footer>`;
 
 const PRE = `<script>{let t;try{t=localStorage.getItem('tln-theme')}catch{}if(new URLSearchParams(location.search).has('dark'))t='signal';document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'signal':'atlas')}</script>`;
 
@@ -55,7 +55,7 @@ export function page(p) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(p.desc)}">
-<link rel="canonical" href="${esc(url)}">
+${p.robots ? `<meta name="robots" content="${esc(p.robots)}">\n` : ''}<link rel="canonical" href="${esc(url)}">
 <link rel="alternate" type="application/rss+xml" title="The Local Node" href="${SITE.url}/rss.xml">
 <meta property="og:site_name" content="The Local Node">
 <meta property="og:type" content="website">

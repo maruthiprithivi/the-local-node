@@ -26,7 +26,7 @@ website/
 └── wrangler.jsonc       Cloudflare domain and static asset settings
 ```
 
-The 12-day course stays under `/ai-field-engineer/`. Hub routes are `/`, `/learnings/`, `/library/`, `/benchmarks/`, `/series/context-engine/`, `/videos/`, `/channels/`, `/about/`, `/privacy/`, and `/rss.xml`.
+Hub routes are `/`, `/learnings/`, `/library/`, `/benchmarks/`, `/series/context-engine/`, `/videos/`, `/channels/`, `/about/`, `/privacy/`, and `/rss.xml`. The AI Field Engineer course stays available at `/ai-field-engineer/` as an archived path and is omitted from primary navigation.
 
 ## Publish
 

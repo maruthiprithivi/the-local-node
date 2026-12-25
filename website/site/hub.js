@@ -86,7 +86,7 @@
         apply();
       });
     });
-    for (const key of ['topic', 'series', 'format', 'platform', 'kit']) {
+    for (const key of ['topic', 'series', 'format', 'platform', 'kit', 'kind']) {
       const val = params.get(key);
       if (!val) continue;
       const btn = $(`[data-filter-key="${key}"][data-filter-val="${CSS.escape(val)}"]`, box);
@@ -95,4 +95,63 @@
     document.addEventListener('tln-filter', apply);
     apply();
   }
+
+  $$('[data-carousel]').forEach((root) => {
+    const track = $('.carousel-track', root);
+    const prev = $('[data-carousel-prev]', root);
+    const next = $('[data-carousel-next]', root);
+    const dots = $('[data-carousel-dots]', root);
+    if (!track) return;
+    const slides = () => $$('.carousel-slide', track).filter((s) => !s.hidden);
+    const index = () => {
+      const list = slides();
+      if (!list.length) return 0;
+      const left = track.scrollLeft;
+      let best = 0;
+      let dist = Infinity;
+      list.forEach((slide, i) => {
+        const d = Math.abs(slide.offsetLeft - track.offsetLeft - left);
+        if (d < dist) { dist = d; best = i; }
+      });
+      return best;
+    };
+    const go = (i) => {
+      const list = slides();
+      if (!list.length) return;
+      const n = Math.max(0, Math.min(list.length - 1, i));
+      list[n].scrollIntoView({ inline: 'start', block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const paint = () => {
+      const list = slides();
+      const i = index();
+      if (prev) prev.disabled = i <= 0;
+      if (next) next.disabled = i >= list.length - 1;
+      if (!dots) return;
+      dots.replaceChildren(...list.map((_, k) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `Slide ${k + 1} of ${list.length}`);
+        if (k === i) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', () => go(k));
+        return b;
+      }));
+    };
+    prev?.addEventListener('click', () => go(index() - 1));
+    next?.addEventListener('click', () => go(index() + 1));
+    const onKey = (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); }
+      if (e.key === 'Home') { e.preventDefault(); go(0); }
+      if (e.key === 'End') { e.preventDefault(); go(slides().length - 1); }
+    };
+    track.addEventListener('keydown', onKey);
+    root.addEventListener('keydown', (e) => {
+      if (e.target === track) return;
+      if (e.target.closest('button, a, input')) return;
+      onKey(e);
+    });
+    track.addEventListener('scroll', () => requestAnimationFrame(paint), { passive: true });
+    new ResizeObserver(paint).observe(track);
+    paint();
+  });
 }

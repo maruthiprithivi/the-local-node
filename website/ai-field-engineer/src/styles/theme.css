@@ -232,10 +232,20 @@ h1#_top { letter-spacing: -0.018em; }
   top: var(--sl-nav-height, 3.5rem);
   z-index: 8;
 }
+.archive-note {
+  margin: 0;
+  padding: 12px max(24px, 4vw);
+  background: #FFCB3D;
+  color: #10261C;
+  font: 650 16px/1.45 "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+  position: sticky;
+  top: calc(var(--sl-nav-height, 3.5rem) + 4.25rem);
+  z-index: 7;
+}
 @media (width >= 50rem) {
   :root:has(.tln-hubbar) #starlight__sidebar {
-    inset-block-start: calc(var(--sl-nav-height, 4rem) + 4.25rem);
-    top: calc(var(--sl-nav-height, 4rem) + 4.25rem);
+    inset-block-start: calc(var(--sl-nav-height, 4rem) + 4.25rem + 3rem);
+    top: calc(var(--sl-nav-height, 4rem) + 4.25rem + 3rem);
   }
 }
 .tln-hubbar a { color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
