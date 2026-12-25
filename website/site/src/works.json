@@ -521,6 +521,13 @@
      "url": "https://www.linkedin.com/posts/maruthi-prithivirajan-lokananthan_we-put-a-semantic-cache-in-redis-848-oss-share-7542267318035238912-QA2z/",
      "title": "Building the context engine, Block 3 (Redis 8 OSS): semantic cache that cuts local-model calls",
      "date": "2026-12-26"
+    },
+    {
+     "kind": "read",
+     "on": "Medium",
+     "url": "https://blog.graphers.io/how-many-reworded-questions-can-skip-the-model-8e5442d886f5",
+     "title": "How Many Reworded Questions Can Skip the Model?",
+     "date": "2026-12-26"
     }
    ],
    "date": "2026-12-26"
