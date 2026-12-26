@@ -112,6 +112,16 @@
    "topic": "agents",
    "track": "signal",
    "picture": "feed/1c69119f7dc9.jpg"
+  },
+  {
+   "kind": "short",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/shorts/buCSfGXu4OA",
+   "title": "does prefix caching work the same in vllm, sglang and ollama?",
+   "date": "2026-12-26",
+   "topic": "models",
+   "track": "harbor",
+   "picture": "feed/ed9e1eda97ce.jpg"
   }
  ],
  "pictures": {
