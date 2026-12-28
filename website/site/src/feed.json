@@ -122,6 +122,16 @@
    "topic": "models",
    "track": "harbor",
    "picture": "feed/ed9e1eda97ce.jpg"
+  },
+  {
+   "kind": "short",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/shorts/bisaKSp-Cuo",
+   "title": "can a 7b local model finish a coding task in a docker sandbox?",
+   "date": "2026-12-28",
+   "topic": "agents",
+   "track": "signal",
+   "picture": "feed/838d75b111b5.jpg"
   }
  ],
  "pictures": {
