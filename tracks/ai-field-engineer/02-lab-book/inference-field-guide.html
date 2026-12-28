@@ -1036,9 +1036,8 @@ ol.flow li b{display:block;color:var(--ink);font-size:.9rem;margin-bottom:2px}
 <section id="plan">
   <div class="eyebrow">Schedule</div>
   <h2>A 7-day plan</h2>
-  <p class="lede">About two focused hours a day. Tick days off as you go; your progress stays in this browser.</p>
+  <p class="lede">About two focused hours a day.</p>
   <div class="sec-body">
-    <div class="progress" aria-hidden="true"><i id="planBar"></i></div>
     <div class="plan" id="planList"></div>
   </div>
 </section>
@@ -1670,13 +1669,10 @@ const GPUS=[
   let done=[];try{done=JSON.parse(localStorage.getItem('ifg-plan')||'[]')||[];}catch(e){done=[];}
   const list=$('#planList');
   function save(){try{localStorage.setItem('ifg-plan',JSON.stringify(done));}catch(e){}}
-  function bar(){$('#planBar').style.width=(done.length/D.length*100)+'%';}
   D.forEach((d,i)=>{const r=document.createElement('div');r.className='day'+(done.indexOf(i)>=0?' done':'');
-    r.innerHTML='<div class="d">'+(i+1)+'<small>day</small></div><div><h4></h4><p></p><p style="margin-top:6px;color:var(--ink)"><b>Deliverable:</b> <span class="dl"></span></p><label class="check" for="plan'+i+'"><input type="checkbox" id="plan'+i+'"'+(done.indexOf(i)>=0?' checked':'')+'> Done</label></div>';
+    r.innerHTML='<div class="d">'+(i+1)+'<small>day</small></div><div><h4></h4><p></p><p style="margin-top:6px;color:var(--ink)"><b>Deliverable:</b> <span class="dl"></span></p></div>';
     r.querySelector('h4').textContent=d[0];r.querySelector('p').textContent=d[1];r.querySelector('.dl').textContent=d[2];
-    r.querySelector('input').addEventListener('change',e=>{if(e.target.checked){if(done.indexOf(i)<0)done.push(i);}else{done=done.filter(x=>x!==i);}r.classList.toggle('done',e.target.checked);save();bar();});
     list.appendChild(r);});
-  bar();
 })();
 /* ================= shared SVG diagram renderer ================= */
 let dgSeq=0;

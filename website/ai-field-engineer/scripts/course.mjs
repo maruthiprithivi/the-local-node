@@ -453,7 +453,7 @@ export function loadCourse(ctx) {
   // title names the entry ("Step 2 · KV cache and context length"); label is the text of a Next button
   // that leads to it (spec 5.6). The day overview and wrap-up pages take their Next from the entry after
   // theirs; after the last wrap-up comes home again ("Course complete: back to the start").
-  const spine = [{ route: '/', kind: 'home', id: 'home', title: 'Start here', label: 'Course complete: back to the start', minutes: null }];
+  const spine = [{ route: '/', kind: 'home', id: 'home', title: 'Start here', label: 'Learning path complete: back to the start', minutes: null }];
   for (const d of days) {
     spine.push({ route: d.route, kind: 'day', id: `d${d.n}`, title: `Day ${d.n} · ${d.title}`, label: `${d.n === 1 ? 'Start' : 'Next:'} Day ${d.n} · ${d.title}`, minutes: d.minutes });
     for (const s of d.steps) {

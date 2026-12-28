@@ -1,9 +1,9 @@
 import { top, course, lessons } from '../parts.mjs';
-export default { file: 'study.html', style: '.part{margin:var(--s-7) 0 var(--s-3)}.part:first-child{margin-top:0}', title: 'Study space', desc: 'Your place in the course. It stays in this browser.', body: `
+export default { file: 'study.html', style: '.part{margin:var(--s-7) 0 var(--s-3)}.part:first-child{margin-top:0}', title: 'Study space', desc: 'Your place in my learning path. It stays in this browser.', body: `
 ${top('study.html')}
 <main id="main" class="wrap" style="padding-bottom:var(--s-9)">
 <div class="plain"><h1>Your place on <span class="wavy">the line</span></h1><p class="lead" data-sum></p>
-  <div class="yours" style="margin-top:var(--s-6)" role="img" aria-label="Progress through the course"><div class="f"></div>${course.parts.map((p, i) => { const n = course.parts.slice(0, i).reduce((a, q) => a + q.lessons.length, 0); return `<i style="left:calc(18px + (100% - 36px) * ${n / lessons.length})" data-at="${n}"></i><span style="left:calc(18px + (100% - 36px) * ${n / lessons.length});${i ? '' : 'transform:none;left:0'}">Day ${p.lessons[0].day}</span>`; }).join('')}<div class="me"></div><span style="right:0;transform:none">Done</span></div>
+  <div class="yours" style="margin-top:var(--s-6)" role="img" aria-label="Progress through my learning path"><div class="f"></div>${course.parts.map((p, i) => { const n = course.parts.slice(0, i).reduce((a, q) => a + q.lessons.length, 0); return `<i style="left:calc(18px + (100% - 36px) * ${n / lessons.length})" data-at="${n}"></i><span style="left:calc(18px + (100% - 36px) * ${n / lessons.length});${i ? '' : 'transform:none;left:0'}">Day ${p.lessons[0].day}</span>`; }).join('')}<div class="me"></div><span style="right:0;transform:none">Done</span></div>
   <div class="go" style="margin-top:var(--s-5)"><a class="btn" href="#" data-next></a></div></div>
 <div class="two group"><div><h2>Steps</h2><p class="mid">Tick what you know, even if you learned it somewhere else.</p></div>
   <div>${course.parts.map((p, k) => `<h3 class="part">${p.name}</h3><ul class="rows">${p.lessons.map((l) => `<li><div class="row tick"><label class="done"><input type="checkbox" data-tick="${l.id}">${l.title}</label><a class="e" href="${l.href || '#'}" aria-label="Open ${l.title}">Open</a></div></li>`).join('')}</ul>`).join('')}</div></div>

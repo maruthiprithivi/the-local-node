@@ -12,8 +12,11 @@ const REDIRECTS = {
   '/videos/': '/videos',
   '/about/': '/about',
   '/privacy/': '/privacy',
-  '/ai-field-engineer': '/course',
-  '/ai-field-engineer/': '/course',
+  '/ai-field-engineer': '/learning-path',
+  '/ai-field-engineer/': '/learning-path',
+  '/course': '/learning-path',
+  '/course/': '/learning-path',
+  '/course.html': '/learning-path',
   '/benchmarks': '/explore',
   '/benchmarks/': '/explore',
 };

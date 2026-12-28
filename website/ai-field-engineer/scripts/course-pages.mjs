@@ -200,10 +200,10 @@ function costChip(cost, paid) {
     `${paid && !String(cost).includes('$') ? '<span class="kc-dollar" aria-hidden="true">$</span>' : ''}${esc(costText(cost))}`);
 }
 function doneButton(id) {
-  return `<button type="button" class="kc-btn kc-mark" data-kit-done="${esc(id)}" aria-pressed="false">Mark done</button>`;
+  return '';
 }
 function skipButton(step) {
-  return step.optional ? `<button type="button" class="kc-btn kc-skip" data-kit-skip="${esc(step.id)}">${esc(skipLabel(step.optional))}</button>` : '';
+  return '';
 }
 
 function wordsBlock(words, cls = '') {
@@ -275,7 +275,7 @@ function dayNext(day) {
 }
 function wrapupNext(day, model) {
   const nextDay = model.days.find((d) => d.n === day.n + 1);
-  if (!nextDay) return { target: { route: '/', label: 'Course complete: back to the start' }, sub: '' };
+  if (!nextDay) return { target: { route: '/', label: 'Learning path complete: back to the start' }, sub: '' };
   const sub = `${cap(aboutMin(nextDay.minutes))}, ${costText(nextDay.cost).toLowerCase() === 'free' ? 'free' : nextDay.cost}.`;
   return { target: { route: nextDay.route, label: `Next: Day ${nextDay.n} · ${nextDay.title}` }, sub };
 }
@@ -345,8 +345,8 @@ export function stepHeader(step, model) {
   const smallHtml = small && step.page && lesson.route ? `<a href="${esc(lesson.route)}">${esc(small)}</a>` : esc(small);
   return raw('<div class="kc-head kc-step-head kc not-content">',
     '<div class="kc-head-row">',
-    `<nav class="kc-crumbs" aria-label="Breadcrumb"><a href="/">Course</a><span aria-hidden="true">/</span><a href="${esc(day.route)}">Day ${day.n}</a><span aria-hidden="true">/</span><span aria-current="page">Step ${step.n} of ${step.of}</span></nav>`,
-    step.total ? `<p class="kc-pos"><span>course ${step.pos} of ${step.total}</span><span class="kc-bar" role="progressbar" aria-label="Course position" aria-valuemin="0" aria-valuemax="${step.total}" aria-valuenow="${step.pos}"><span style="width:${pct}%"></span></span></p>` : '',
+    `<nav class="kc-crumbs" aria-label="Breadcrumb"><a href="/">My Learning Path</a><span aria-hidden="true">/</span><a href="${esc(day.route)}">Day ${day.n}</a><span aria-hidden="true">/</span><span aria-current="page">Step ${step.n} of ${step.of}</span></nav>`,
+    step.total ? `<p class="kc-pos"><span>Step ${step.pos} of ${step.total}</span></p>` : '',
     '</div>',
     `<p class="kc-title" aria-hidden="true">${esc(step.title)}</p>`,
     small && `<p class="kc-small">${smallHtml}</p>`,
@@ -682,9 +682,9 @@ function fieldRow(f, prefix, hintText, opts, extra = '') {
 export function spendCapChecklist(items) {
   if (!items?.length) return '';
   return body('## The spend-cap checklist', raw('<div class="kc-card kc-guard kc not-content">',
-    '<p class="kc-intro">From the lab book. Tick each one as you do it; the lab book shows the same ticks.</p>',
+    '<p class="kc-intro">From the lab book. Work through each one before the labs.</p>',
     '<ul class="kc-ticks">',
-    items.map((t, i) => `<li><label><input type="checkbox" data-kit-guard="${i}"><span>${md(t)}</span></label></li>`),
+    items.map((t) => `<li><span>${md(t)}</span></li>`),
     '</ul>',
     '<p class="kc-trap"><strong>The trap:</strong> a LoRA fine-tune can only be served on a dedicated deployment, which bills by the hour whether or not you use it, so delete it in the same sitting.</p>',
     '</div>'));
@@ -700,7 +700,7 @@ export function stepCode(step, model, ctx) {
   if (!docs.length && !code.length) return '';
   const rctx = readmeCtx(step);
   return body('## Code in this step',
-    `<p><a href="${esc(codeUrl(l.rel))}">Open this lesson’s code on GitHub</a>. The folder README links back to this course step.</p>`,
+    `<p><a href="${esc(codeUrl(l.rel))}">Open this lesson’s code on GitHub</a>. The folder README links back to this learning path step.</p>`,
     docs.map((f) => ctx.docBlock(`${l.rel}/${f}`, f, rctx)),
     code.map((f, i) => ctx.fileBlock(`${l.rel}/${f}`, f, i === 0 && 'first', 0.5)));
 }
@@ -790,7 +790,6 @@ export function homePage(model) {
       '<p class="kc-lede">Twelve guided days for new AI engineers and field engineers. Start with one model reply, then learn how to serve, test, improve and recommend a real system. Fireworks is one of the hands-on platforms used in the labs.</p>',
       '<div class="kc-cta">',
       `<a class="kc-big" href="${esc(first?.route ?? '/course/day-1/')}" data-kit-continue>Start Day 1</a>`,
-      `<p class="kc-cta-note"><span data-kit-days-done>0 of ${days.length} days done</span><span class="kc-cta-more">. Your progress is saved on this device.</span></p>`,
       '</div>', '</div>'),
     '## How a day works',
     raw('<div class="kc-how kc not-content">', '<ol>',
@@ -808,17 +807,7 @@ export function homePage(model) {
       '<p class="kc-ref-links"><a href="/videos/">Videos</a><a href="/lessons/">Lessons and code</a>',
       `<a href="${LAB_BOOK}?from=/">Lab book</a><a href="/lab-book/inference-field-guide.html?from=/">Field guide</a>`,
       '<a href="/reference/glossary/">Glossary</a><a href="/reference/troubleshooting/">Troubleshooting</a></p>', '</nav>', '</div>', '</div>'),
-    raw('<details class="kc-sync kc not-content">',
-      '<summary>Move your progress to another device</summary>',
-      '<div class="kc-sync-body">',
-      '<p>Progress lives in this browser only. Copy the code here, then paste it on the other device.</p>',
-      '<label for="kc-export-code">Your progress code</label>',
-      '<textarea id="kc-export-code" data-kit-export readonly rows="2" spellcheck="false"></textarea>',
-      '<p><button type="button" class="kc-btn" data-kit-export>Copy my progress code</button></p>',
-      '<label for="kc-import-code">Paste a progress code</label>',
-      '<textarea id="kc-import-code" data-kit-import rows="2" spellcheck="false" autocomplete="off"></textarea>',
-      '<p><button type="button" class="kc-btn" data-kit-import>Replace my progress with this code</button></p>',
-      '</div>', '</details>'));
+  );
 }
 
 // ---------- day overview ----------
@@ -837,7 +826,7 @@ export function dayPage(day, model) {
   const out = [];
   out.push(raw('<div class="kc-head kc-day-head kc not-content">',
     '<div class="kc-head-row">', `<p class="kc-eyebrow">${esc(dayLabel(day, model))}</p>`,
-    `<p class="kc-pos"><span data-kit-days-done>0 of ${model.days.length} days done</span></p>`, '</div>',
+    '</div>',
     `<p class="kc-title" aria-hidden="true">${esc(day.title)}</p>`,
     '<p class="kc-chips">',
     chip('kc-chip-time', esc(cap(aboutMin(day.minutes)))),
@@ -917,8 +906,7 @@ export function dayPage(day, model) {
   const next = dayNext(day);
   if (next) {
     out.push(raw('<div class="kc-cta kc not-content">',
-      `<a class="kc-big" href="${esc(next.route)}" data-kit-continue="${day.n}">${esc(next.label)}</a>`,
-      '<p class="kc-cta-note">Your progress is saved on this device.</p>', '</div>'));
+      `<a class="kc-big" href="${esc(next.route)}" data-kit-continue="${day.n}">${esc(next.label)}</a>`, "</div>"));
   }
   return body(out);
 }
@@ -933,7 +921,7 @@ export function wrapupPage(day, model) {
   const sayers = day.steps.filter((s) => s.say?.line);
   const out = [];
   out.push(raw('<div class="kc-head kc-wrap-head kc not-content">',
-    `<nav class="kc-crumbs" aria-label="Breadcrumb"><a href="/">Course</a><span aria-hidden="true">/</span><a href="${esc(day.route)}">Day ${day.n} · ${esc(day.title)}</a><span aria-hidden="true">/</span><span aria-current="page">Wrap-up and drill</span></nav>`,
+    `<nav class="kc-crumbs" aria-label="Breadcrumb"><a href="/">My Learning Path</a><span aria-hidden="true">/</span><a href="${esc(day.route)}">Day ${day.n} · ${esc(day.title)}</a><span aria-hidden="true">/</span><span aria-current="page">Wrap-up and drill</span></nav>`,
     `<p class="kc-title" aria-hidden="true">Day ${day.n} wrap-up</p>`,
     '<ol class="kc-stepper" aria-label="Today">',
     `<li><a href="${esc(day.route)}">Overview</a></li>`,
@@ -943,8 +931,7 @@ export function wrapupPage(day, model) {
     '</div>'));
   if (w.done) {
     out.push(raw('<div class="kc-card kc-wrap-done kc not-content">', '<p class="kc-label kc-accent">Done when</p>',
-      `<p class="kc-done-text">${md(capFirst(w.done), opts)}</p>`,
-      `<label class="kc-check-box"><input type="checkbox" data-kit-check="d${day.n}-wrap"><span>I have it</span></label>`, '</div>'));
+      `<p class="kc-done-text">${md(capFirst(w.done), opts)}</p>`, "</div>"));
   }
   if (day.fields?.length) {
     out.push('## Your numbers');
@@ -975,7 +962,7 @@ export function wrapupPage(day, model) {
     out.push(raw('<div class="kc-say-grid kc not-content">',
       '<p class="kc-intro">Under 20 seconds each. Record yourself once and listen back.</p>',
       sayers.map((s) => raw('<article class="kc-card kc-say kc-say-card">',
-        `<div class="kc-say-top"><p class="kc-label kc-accent">Step ${s.n} · ${esc(s.title)}</p><label class="kc-check-box kc-said"><input type="checkbox" data-kit-said="${esc(s.id)}"><span>Said it</span></label></div>`,
+        `<div class="kc-say-top"><p class="kc-label kc-accent">Step ${s.n} · ${esc(s.title)}</p></div>`,
         s.say.ask && `<p class="kc-ask"><span class="kc-label">Question</span> <em>${md(s.say.ask, opts)}</em></p>`,
         `<p class="kc-label kc-warm">One clear answer</p><blockquote class="kc-you-say"><p>${md(s.say.line, opts)}</p></blockquote>`,
         s.say.means?.length && raw('<details class="kc-means-more">', '<summary>What this means</summary>', '<ul>',
@@ -995,7 +982,6 @@ export function wrapupPage(day, model) {
   }
   const nx = wrapupNext(day, model);
   out.push(raw('<div class="kc-done-row kc-wrap-end kc not-content">',
-    `<button type="button" class="kc-btn kc-mark" data-kit-day-done="${day.n}" aria-pressed="false">Mark Day ${day.n} done</button>`,
     nextButton(nx.target, model, { sub: nx.sub }), '</div>'));
   return body(out);
 }
@@ -1069,7 +1055,7 @@ export function videoPageExtras(video, model) {
       video.what && `<p class="kc-what"><strong>What it explains:</strong> ${md(video.what)}</p>`,
       keyPointsBlock(full?.key_points),
       '</div>',
-      uses.length && raw('<div class="kc-card kc-used">', '<p class="kc-label">Used in the course</p>', '<ul>',
+      uses.length && raw('<div class="kc-card kc-used">', '<p class="kc-label">Used in my learning path</p>', '<ul>',
         uses.map((u) => {
           const d = dayOf(u.step, model);
           const range = Number.isFinite(u.from) ? `, ${fmtTime(u.from)} to ${Number.isFinite(u.to) ? fmtTime(u.to) : video.min}` : '';

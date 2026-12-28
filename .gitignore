@@ -30,3 +30,19 @@ episodes/01-kv-cache/runs/
 /tracks/ai-field-engineer/04-video-source/foundations/
 /website/ai-field-engineer/course/content/foundations/
 /website/ai-field-engineer/public/media/foundations/
+
+# Runtime files written by the Agents to Factories labs when they run.
+/tracks/agents-to-factories/codebase/**/.state/
+/tracks/agents-to-factories/codebase/**/.runs/
+/tracks/agents-to-factories/codebase/**/.bench/
+/tracks/agents-to-factories/codebase/**/.deep_workspace/
+/tracks/agents-to-factories/codebase/**/.durable/
+/tracks/agents-to-factories/codebase/**/.factory/
+/tracks/agents-to-factories/codebase/**/.knowledge/
+/website/site/learning-path-code/**/.state/
+/website/site/learning-path-code/**/.runs/
+/website/site/learning-path-code/**/.bench/
+/website/site/learning-path-code/**/.deep_workspace/
+/website/site/learning-path-code/**/.durable/
+/website/site/learning-path-code/**/.factory/
+/website/site/learning-path-code/**/.knowledge/

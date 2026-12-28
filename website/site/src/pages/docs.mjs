@@ -1,7 +1,7 @@
 import { top, course, depth, pager, lesson } from '../parts.mjs';
 const here = 'first-model', links = course.parts.map((p) => `<h2>${p.name}</h2><ul>${p.lessons.map((l) => `<li><a href="${l.href || '#'}"${l.id === here ? ' aria-current="page"' : ''}>${l.title}</a></li>`).join('')}</ul>`).join('');
 export default { file: 'docs.html', title: 'Run your first model', og: 'og-docs.png', desc: 'Install Ollama, run a 3 billion weight model on your laptop, and call it from Python.', body: `
-${top('course.html', true, true)}
+${top('learning-path.html', true, true)}
 <details class="lessons"><summary>All lessons</summary><nav aria-label="Lessons, small screens">${course.parts.flatMap((p) => p.lessons).map((l) => `<a href="${l.href || '#'}"${l.id === here ? ' aria-current="page"' : ''}>${l.title}</a>`).join('')}</nav></details>
 <div class="shell">
 <nav class="side" aria-label="Lessons">${links}<h2><a href="reference.html">Reference</a></h2></nav>

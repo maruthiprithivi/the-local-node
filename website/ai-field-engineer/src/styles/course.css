@@ -1029,3 +1029,10 @@ details[open] > summary .kc-when-closed { display: none; }
   .kc-toggle::after,
   .kc-means-more > summary::before { transition: none; }
 }
+
+/* Editorial learning path: chips read as plain small print, not pills. */
+.kc-chip, a.kc-chip { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; min-height: 0 !important; }
+.kc-chips { gap: 0.25rem 1.25rem; }
+
+/* Editorial: the current step in the day stepper is plain bold text, not a pill. */
+.kc-stepper [aria-current] span { border-radius: 0; background: none; padding: 0 0.3rem; color: var(--sl-color-text); text-decoration: underline; text-underline-offset: 4px; }

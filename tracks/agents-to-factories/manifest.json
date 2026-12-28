@@ -1,0 +1,262 @@
+{
+  "id": "agents-to-factories",
+  "title": "Agents to Software and Knowledge Factories",
+  "lead": "Build 16 lightly abstracted labs from a raw tool-calling loop to deep agents, durable harnesses, and autonomous software and knowledge factories.",
+  "theme": "signal",
+  "overview_diagram": "diagrams/overview-5-layers.svg",
+  "phases": [
+    {
+      "n": 1,
+      "slug": "basic-agents",
+      "title": "Basic Agents from Scratch",
+      "summary": "Build a raw tool-calling loop, ReAct with validated outputs, and disk-backed memory before touching any framework.",
+      "diagram": "diagrams/phase-1-basic-agents.svg",
+      "labs": [
+        {
+          "id": "1.1",
+          "slug": "hello-agent",
+          "title": "Hello World Agent Loop",
+          "minutes": 20,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-1-basic-agents.svg",
+          "summary": "Raw Python while-loop calling local tools until the model stops or hits max_steps.",
+          "code_path": "codebase/phase-1/hello-agent/lab_1_1_hello_agent.py",
+          "run_cmd": "python codebase/phase-1/hello-agent/lab_1_1_hello_agent.py --mock",
+          "expected_output": "Answer: 19 + 23 = 42, and I checked the time in Singapore for you.",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "1.2",
+          "slug": "react-structured",
+          "title": "ReAct + Structured Outputs",
+          "minutes": 25,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-1-basic-agents.svg",
+          "summary": "Reason, act, and observe with a strict schema check on the final answer.",
+          "code_path": "codebase/phase-1/react-structured/lab_1_2_react_structured.py",
+          "run_cmd": "python codebase/phase-1/react-structured/lab_1_2_react_structured.py --mock",
+          "expected_output": "Structured answer: {'answer': 'Kopi and teh cost 3.00 SGD', 'total_sgd': 3.0, 'items': ['kopi', 'teh",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "1.3",
+          "slug": "state-memory",
+          "title": "Session State and Memory",
+          "minutes": 25,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-1-basic-agents.svg",
+          "summary": "Persist conversation history and long-term facts on disk across runs.",
+          "code_path": "codebase/phase-1/state-memory/lab_1_3_state_memory.py",
+          "run_cmd": "python codebase/phase-1/state-memory/lab_1_3_state_memory.py --mock",
+          "expected_output": "Long-term memory on disk: {'name': 'Maruthi'}",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "slug": "agent-harness",
+      "title": "Building an Agent Harness",
+      "summary": "Wrap your agent loop with context compaction, sandboxed permissions, checkpointing, retries, and JSONL tracing.",
+      "diagram": "diagrams/phase-2-agent-harness.svg",
+      "labs": [
+        {
+          "id": "2.1",
+          "slug": "context-compaction",
+          "title": "Context Window Compaction",
+          "minutes": 30,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-2-agent-harness.svg",
+          "summary": "Track token budget and summarize older turns before overflowing context.",
+          "code_path": "codebase/phase-2/context-compaction/lab_2_1_context_compaction.py",
+          "run_cmd": "python codebase/phase-2/context-compaction/lab_2_1_context_compaction.py --mock",
+          "expected_output": "Answer: Summary: all four notes describe agent harness details.",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "2.2",
+          "slug": "sandbox-permissions",
+          "title": "Sandboxed Tools & Permissions",
+          "minutes": 30,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-2-agent-harness.svg",
+          "summary": "Enforce allowlists and workspace path boundaries before running shell or file tools.",
+          "code_path": "codebase/phase-2/sandbox-permissions/lab_2_2_sandbox_permissions.py",
+          "run_cmd": "python codebase/phase-2/sandbox-permissions/lab_2_2_sandbox_permissions.py --mock",
+          "expected_output": "Answer: Listed the workspace and wrote notes.txt. The rm command and the path escape were denied.",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "2.3",
+          "slug": "checkpoint-retry-trace",
+          "title": "Checkpoints, Retries & Traces",
+          "minutes": 35,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-2-agent-harness.svg",
+          "summary": "Save step checkpoints, retry flaky tools, and log structured JSONL traces.",
+          "code_path": "codebase/phase-2/checkpoint-retry-trace/lab_2_3_checkpoint_retry_trace.py",
+          "run_cmd": "python codebase/phase-2/checkpoint-retry-trace/lab_2_3_checkpoint_retry_trace.py --mock",
+          "expected_output": "Trace events: ['retry', 'model', 'tool', 'model', 'tool', 'model']",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "slug": "multi-agent",
+      "title": "Multi-Agent Orchestration",
+      "summary": "Split work across focused subagents, parallel worker queues, and a shared blackboard coordinator.",
+      "diagram": "diagrams/phase-3-multi-agent.svg",
+      "labs": [
+        {
+          "id": "3.1",
+          "slug": "subagents-handoffs",
+          "title": "Subagents and Handoffs",
+          "minutes": 30,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-3-multi-agent.svg",
+          "summary": "Delegate scoped subtasks to specialist subagents and merge their results.",
+          "code_path": "codebase/phase-3/subagents-handoffs/lab_3_1_subagents_handoffs.py",
+          "run_cmd": "python codebase/phase-3/subagents-handoffs/lab_3_1_subagents_handoffs.py --mock",
+          "expected_output": "Final: Harness, in plain words: the car around the engine. It is the loop, tools and memory around a",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "3.2",
+          "slug": "parallel-queue",
+          "title": "Parallel Workers & Task Queue",
+          "minutes": 30,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-3-multi-agent.svg",
+          "summary": "Drain independent agent jobs concurrently using a thread-safe task queue.",
+          "code_path": "codebase/phase-3/parallel-queue/lab_3_2_parallel_queue.py",
+          "run_cmd": "python codebase/phase-3/parallel-queue/lab_3_2_parallel_queue.py --mock",
+          "expected_output": "4 results in 0.20s with 3 workers",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "3.3",
+          "slug": "shared-state-coordinator",
+          "title": "Shared Blackboard Coordinator",
+          "minutes": 35,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-3-multi-agent.svg",
+          "summary": "Coordinate multiple workers reading and writing to a shared state store.",
+          "code_path": "codebase/phase-3/shared-state-coordinator/lab_3_3_shared_state_coordinator.py",
+          "run_cmd": "python codebase/phase-3/shared-state-coordinator/lab_3_3_shared_state_coordinator.py --mock",
+          "expected_output": "Blackboard keys: ['finding:evals', 'finding:memory', 'finding:tools', 'plan']",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "slug": "evals-guardrails",
+      "title": "Harness Management & Evals",
+      "summary": "Measure quality with exact checks, LLM judges, and trajectory benchmarks, then enforce runtime guardrails.",
+      "diagram": "diagrams/phase-4-evals-guardrails.svg",
+      "labs": [
+        {
+          "id": "4.1",
+          "slug": "deterministic-llm-evals",
+          "title": "Exact Checks + LLM Judge",
+          "minutes": 30,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-4-evals-guardrails.svg",
+          "summary": "Combine deterministic assertions with rubric-based LLM-as-judge scoring.",
+          "code_path": "codebase/phase-4/deterministic-llm-evals/lab_4_1_evals.py",
+          "run_cmd": "python codebase/phase-4/deterministic-llm-evals/lab_4_1_evals.py --mock",
+          "expected_output": "Exact checks: 3/3 passed. Average judge score: 4.7/5",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "4.2",
+          "slug": "trajectory-benchmark",
+          "title": "Trajectory Benchmark Harness",
+          "minutes": 35,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-4-evals-guardrails.svg",
+          "summary": "Grade tool-call sequences and pass rates across a small isolated benchmark suite.",
+          "code_path": "codebase/phase-4/trajectory-benchmark/lab_4_2_trajectory_benchmark.py",
+          "run_cmd": "python codebase/phase-4/trajectory-benchmark/lab_4_2_trajectory_benchmark.py --mock",
+          "expected_output": "Benchmark: 2/3 solved, 2/3 with a sound trajectory",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "4.3",
+          "slug": "runtime-guardrails",
+          "title": "Cost, Latency & Safety Guardrails",
+          "minutes": 30,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-4-evals-guardrails.svg",
+          "summary": "Enforce token budgets, timeouts, and secret/injection filters on every run.",
+          "code_path": "codebase/phase-4/runtime-guardrails/lab_4_3_guardrails.py",
+          "run_cmd": "python codebase/phase-4/runtime-guardrails/lab_4_3_guardrails.py --mock",
+          "expected_output": "Answer: Read app.log. Two requests were blocked by guardrails.",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "slug": "factories",
+      "title": "Deep Agents & Factories",
+      "summary": "Combine every layer into deep planning agents, durable resume loops, software factories, and knowledge factories.",
+      "diagram": "diagrams/phase-5-factories.svg",
+      "labs": [
+        {
+          "id": "5.1",
+          "slug": "deep-agent",
+          "title": "Deep Agent (Plan + Filesystem)",
+          "minutes": 40,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-5-factories.svg",
+          "summary": "Manage an explicit todo list, write working files to disk, and delegate subtasks.",
+          "code_path": "codebase/phase-5/deep-agent/lab_5_1_deep_agent.py",
+          "run_cmd": "python codebase/phase-5/deep-agent/lab_5_1_deep_agent.py --mock",
+          "expected_output": "Workspace files: ['notes.md', 'summary.md']",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "5.2",
+          "slug": "durable-agent",
+          "title": "Durable Long-Running Agent",
+          "minutes": 40,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-5-factories.svg",
+          "summary": "Persist progress after every step so a crashed job resumes without redoing work.",
+          "code_path": "codebase/phase-5/durable-agent/lab_5_2_durable_agent.py",
+          "run_cmd": "python codebase/phase-5/durable-agent/lab_5_2_durable_agent.py --mock --fresh",
+          "expected_output": "Job complete. Log: [\"finished 'fetch sources'\", \"finished 'extract notes'\", \"finished 'draft brief'\"",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "5.3",
+          "slug": "software-factory",
+          "title": "Autonomous Software Factory",
+          "minutes": 45,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-5-factories.svg",
+          "summary": "Turn a spec into code, run automated tests, and loop on failures until green.",
+          "code_path": "codebase/phase-5/software-factory/lab_5_3_software_factory.py",
+          "run_cmd": "python codebase/phase-5/software-factory/lab_5_3_software_factory.py --mock",
+          "expected_output": "Shipped -> .factory/solution.py",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "5.4",
+          "slug": "knowledge-factory",
+          "title": "Autonomous Knowledge Factory",
+          "minutes": 45,
+          "cost": "$0 (--mock) / ~$0.01 live",
+          "diagram": "diagrams/phase-5-factories.svg",
+          "summary": "Plan topics, read sources in parallel, synthesize notes, and verify citations.",
+          "code_path": "codebase/phase-5/knowledge-factory/lab_5_4_knowledge_factory.py",
+          "run_cmd": "python codebase/phase-5/knowledge-factory/lab_5_4_knowledge_factory.py --mock",
+          "expected_output": "Brief: A harness is the code around a model [harness.md]. Evals catch regressions [evals.md]. Agents",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        }
+      ]
+    }
+  ]
+}
