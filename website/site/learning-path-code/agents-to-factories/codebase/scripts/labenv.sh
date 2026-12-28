@@ -291,6 +291,9 @@ docker_preflight() {
   log_ok "Preflight [docker] passed."
 }
 
+export LOCALNODE_UID="${LOCALNODE_UID:-$(id -u)}"
+export LOCALNODE_GID="${LOCALNODE_GID:-$(id -g)}"
+
 docker_compose_cmd() {
   local args=(-p "${COMPOSE_PROJECT}" -f "${COMPOSE_FILE}")
   if [[ "${WITH_OSS}" -eq 1 ]]; then

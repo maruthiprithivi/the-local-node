@@ -1,4 +1,4 @@
-"""Verify manifest.json, all 16:9 SVGs, all 16 phase-<n>/<lab-slug> labs, and zero em/en dashes."""
+"""Verify manifest.json, all 16:9 SVGs, all 17 phase-<n>/<lab-slug> labs, and zero em/en dashes."""
 import json
 import subprocess
 import sys
@@ -62,6 +62,7 @@ def main():
                 f"Lab {lab['id']} output mismatch: expected {lab['expected_output']!r} in {proc.stdout!r}"
             )
 
+    assert lab_count == 17, f"Expected 17 labs in manifest, got {lab_count}"
     print(f"Handoff OK: {len(checked_svgs)} SVGs (1280x720), {lab_count} labs executed & verified, 0 em/en dashes.")
 
 if __name__ == "__main__":

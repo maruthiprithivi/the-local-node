@@ -17,6 +17,7 @@ CASES = [
     ("phase-2-agent-harness/lab_2_1_context_compaction.py", [], 0, ["compacted", "Answer: Summary"]),
     ("phase-2-agent-harness/lab_2_2_sandbox_permissions.py", [], 0, ["DENIED: 'rm'", "outside the workspace", "wrote 13 chars"]),
     ("phase-2-agent-harness/lab_2_3_checkpoint_retry_trace.py", [], 0, ["transient error, retry 1", "Answer: The two phrases"]),
+    ("phase-2-agent-harness/lab_2_4_agent_skills.py", [], 0, ["[skills] discovered 2 skills", "matt-pocock-tdd", "pstack-adversarial-review"]),
     ("phase-3-multi-agent/lab_3_1_subagents_handoffs.py", [], 0, ["[subagent:researcher]", "[agent:writer] took over", "Final:"]),
     ("phase-3-multi-agent/lab_3_2_parallel_queue.py", [], 0, ["requeue 1/2", "FAILED after 2 retries", "4 results"]),
     ("phase-3-multi-agent/lab_3_3_shared_state_coordinator.py", [], 0, ["[coordinator] plan", "finding:evals", "Brief:"]),

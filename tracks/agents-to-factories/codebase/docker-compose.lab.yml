@@ -8,6 +8,8 @@ services:
       context: .
       dockerfile: Dockerfile.lab
     image: localnode-agents-lab:latest
+    # Run as the host user so the bind-mounted curriculum stays writable for lab state.
+    user: "${LOCALNODE_UID:-10001}:${LOCALNODE_GID:-10001}"
     working_dir: /curriculum
     volumes:
       - ..:/curriculum

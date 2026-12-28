@@ -1,7 +1,7 @@
 {
   "id": "agents-to-factories",
   "title": "Agents to Software and Knowledge Factories",
-  "lead": "Build 16 lightly abstracted labs from a raw tool-calling loop to deep agents, durable harnesses, and autonomous software and knowledge factories.",
+  "lead": "Build 17 lightly abstracted labs from a raw tool-calling loop to deep agents, durable harnesses, and autonomous software and knowledge factories.",
   "theme": "signal",
   "overview_diagram": "diagrams/overview-5-layers.svg",
   "phases": [
@@ -97,6 +97,19 @@
           "code_path": "codebase/phase-2/checkpoint-retry-trace/lab_2_3_checkpoint_retry_trace.py",
           "run_cmd": "python codebase/phase-2/checkpoint-retry-trace/lab_2_3_checkpoint_retry_trace.py --mock",
           "expected_output": "Trace events: ['retry', 'model', 'tool', 'model', 'tool', 'model']",
+          "test_cmd": "python codebase/tests/test_manifest_handoff.py"
+        },
+        {
+          "id": "2.4",
+          "slug": "agent-skills",
+          "title": "Dynamic Agent Skills Loader (PStack & Matt Pocock)",
+          "minutes": 30,
+          "cost": "$0 (--mock / Ollama / vLLM) / ~$0.01 DeepSeek",
+          "diagram": "diagrams/phase-2-agent-harness.svg",
+          "summary": "Discover SKILL.md frontmatter at startup and load full engineering procedures on demand, inspired by Poteto's PStack and Matt Pocock's skills.",
+          "code_path": "codebase/phase-2/agent-skills/lab_2_4_agent_skills.py",
+          "run_cmd": "python codebase/phase-2/agent-skills/lab_2_4_agent_skills.py --mock",
+          "expected_output": "Answer: Applied matt-pocock-tdd (red-green-refactor vertical slice) and pstack-adversarial-review (boundary invariant check). Ready to ship.",
           "test_cmd": "python codebase/tests/test_manifest_handoff.py"
         }
       ]
