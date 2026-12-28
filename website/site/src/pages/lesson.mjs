@@ -1,9 +1,9 @@
 import { top, crumbs, depth, player, chapters, code, pager, lesson, term, means } from '../parts.mjs';
 const V = { id: 'the-wait', title: 'Where does the wait go?', file: 'lesson', poster: 'poster-wait.png', total: 47, chapters: [[0, 'You press enter'], [6.7, 'The queue'], [14.7, 'The batch'], [21, 'Reading your question'], [27.8, 'The first word'], [32, 'The whole trip']] };
 export default { file: 'lesson.html', title: 'Where the wait goes', og: 'og-lesson.png', desc: 'Follow one question from enter to the first word, and see which part of the wait is the queue.', body: `
-${top('course.html')}
+${top('learning-path.html')}
 <main id="main" class="wrap lesson-top">
-  ${crumbs(['Course', 'course.html'], ['Your first working model', 'course.html#day-1'], ['Day 1'])}
+  ${crumbs(['My Learning Path', 'learning-path.html'], ['Your first working model', 'learning-path.html#day-1'], ['Day 1'])}
   <h1 class="h2">Where the wait goes</h1>
   <div class="meta">${depth(1)}<span>1 minute video, 6 with the exercise</span></div>
   <div class="lesson">${player(V)}<aside><h2>In this video</h2>${chapters(V)}<p><a href="media/lesson.vtt" download>Download the captions</a></p></aside></div>

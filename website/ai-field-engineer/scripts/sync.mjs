@@ -505,11 +505,11 @@ const labsOverview = { label: 'Labs overview', slug: 'toolkit' };
 const sidebar = [
   { label: 'Home', link: '/' },
   ...[...new Set(model.days.map((d) => d.part))].map((part) => ({
-    label: `Course · Part ${part} · ${PART_NAME[part] ?? ''}`.replace(/ · $/, ''),
+    label: `My Learning Path · Part ${part} · ${PART_NAME[part] ?? ''}`.replace(/ · $/, ''),
     items: model.days.filter((d) => d.part === part).map(dayGroup),
   })),
   { label: 'Reference', collapsed: true, items: [
-    { label: 'Videos (in course order)', slug: 'videos' },
+    { label: 'Videos (in learning path order)', slug: 'videos' },
     { label: 'Each video', collapsed: true, items: videosInCourse.map((v) => ({ label: v.title, slug: v.slug })) },
     { label: 'Lessons and code', slug: 'lessons' },
     ...[[LAB_BOOK, 'Lab book'], ['inference-field-guide.html', 'Field guide']]
@@ -636,7 +636,7 @@ for (const v of videos) page(v.slug, { title: v.title, description: v.subtitle, 
     const add = row === 1 ? ' day · step ' : row === 2 ? '---' : ` ${stepCell(line.match(/`(\d\d-[\w-]+)`/)?.[1])} `;
     return `|${[cells[0], add, ...cells.slice(1)].join('|')}|`;
   }).join('\n');
-  page('lessons', { title: 'Lessons and code', description: `All ${lessons.length} lessons: what you do, where it runs and which course step it is.`, tableOfContents: false },
+  page('lessons', { title: 'Lessons and code', description: `All ${lessons.length} lessons: what you do, where it runs and which learning path step it is.`, tableOfContents: false },
     `<p class="kit-intro">All ${lessons.length} lessons, in order. Each one is a step of the course: open it from the Day and Step column, or follow the course from the start.</p>\n\n` +
     rewrite(table, { src: 'README.md', srcDir: '' }));
 }
@@ -668,9 +668,9 @@ page('reference/glossary', { title: 'Glossary', description: `${model.glossary.l
     '',
     `<p class="kit-intro"><a href="${s.route}">Go to the step</a></p>`,
   ].join('\n'));
-  page('reference/troubleshooting', { title: 'Troubleshooting', description: 'Fixes for common problems: the kit README list, then the fixes from each course step.' },
+  page('reference/troubleshooting', { title: 'Troubleshooting', description: 'Fixes for common problems: the kit README list, then the fixes from each learning path step.' },
     ['<p class="kit-intro">The kit’s own list first, then the fixes from each step of the course.</p>', '## From the kit README', kitFixes,
-      ...(stepFixes.length ? ['## From the course steps', ...stepFixes] : [])].join('\n\n'));
+      ...(stepFixes.length ? ['## From the learning path steps', ...stepFixes] : [])].join('\n\n'));
 }
 
 // Kit README (offline start): the old home page. The "unzip the 11 parts" note only applies to the zip
@@ -733,7 +733,7 @@ const PHONE_FIX = '<style>' + [
   '#kit-back a:hover,#kit-back a:focus-visible{background:var(--accent-soft,#d5ece6)}',
   '@media print{#kit-back{display:none}body{padding-bottom:0}}',
 ].join('') + '</style>\n';
-const BACK_BAR = '<nav id="kit-back" aria-label="Course" data-pagefind-ignore><a href="/">Back to the course</a></nav>\n' +
+const BACK_BAR = '<nav id="kit-back" aria-label="My Learning Path" data-pagefind-ignore><a href="/">Back to my learning path</a></nav>\n' +
   '<script>(function(){try{var f=new URLSearchParams(location.search).get("from");' +
   'if(f&&/^\\/[a-z0-9\\/._-]*$/.test(f)&&f.slice(0,2)!=="//")document.querySelector("#kit-back a").setAttribute("href",f);}catch(e){}})();</script>\n';
 const VIEWPORT = '<meta name="viewport" content="width=device-width, initial-scale=1">\n';

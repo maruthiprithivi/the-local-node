@@ -61,7 +61,7 @@ const spine = JSON.parse(match[1]);
 for (const page of spine) page.r = prefix + page.r;
 fs.writeFileSync(spineFile, spineSource.replace(match[1], JSON.stringify(spine)));
 
-const hubBar = `<nav class="tln-hubbar" aria-label="thelocalnode"><strong>thelocalnode</strong><a href="/">Home</a><a href="/explore.html">Everything</a><a href="/videos.html">Videos</a><a href="/notes.html">Articles</a><a href="/course.html">Course</a><a href="/about.html">About</a></nav>`;
+const hubBar = `<nav class="tln-hubbar" aria-label="thelocalnode"><strong>thelocalnode</strong><a href="/">Home</a><a href="/explore.html">Everything</a><a href="/videos.html">Videos</a><a href="/notes.html">Articles</a><a href="/learning-path.html">My Learning Path</a><a href="/about.html">About</a></nav>`;
 const themeSync = `<script>(()=>{try{const t=localStorage.getItem('tln-theme');if(t==='signal')localStorage.setItem('starlight-theme','dark');if(t==='atlas')localStorage.setItem('starlight-theme','light');}catch{}})();</script>`;
 const addHub = (dir) => {
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -159,8 +159,11 @@ const redirects = [
   '/channels /#get-the-next-one 301',
   '/channels/ /#get-the-next-one 301',
   '/videos/ /videos 301',
-  '/ai-field-engineer /course 301',
-  '/ai-field-engineer/ /course 301',
+  '/ai-field-engineer /learning-path 301',
+  '/ai-field-engineer/ /learning-path 301',
+  '/course /learning-path 301',
+  '/course/ /learning-path 301',
+  '/course.html /learning-path 301',
   '/about/ /about 301',
   '/privacy/ /privacy 301',
   '/benchmarks /explore 301',

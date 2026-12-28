@@ -174,7 +174,7 @@
         if (e) label = 'Continue: ' + (/^Day\s/.test(e.t) ? e.t : 'Day ' + e.day + SEP + e.t);
         else {
           // Course complete: return home when there is no next lesson.
-          label = 'Course complete';
+          label = 'Learning path complete';
         }
       }
       const meta = a.querySelector('[data-kit-meta]');

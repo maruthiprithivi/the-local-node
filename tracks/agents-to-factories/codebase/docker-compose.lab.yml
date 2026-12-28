@@ -1,0 +1,64 @@
+# The Local Node - Virtualized Docker backend for Build Lab
+# Managed by: ./scripts/labenv.sh --backend docker
+# Teardown:   ./scripts/labenv.sh teardown --backend docker [--purge]
+
+services:
+  lab:
+    build:
+      context: .
+      dockerfile: Dockerfile.lab
+    image: localnode-agents-lab:latest
+    # Run as the host user so the bind-mounted curriculum stays writable for lab state.
+    user: "${LOCALNODE_UID:-10001}:${LOCALNODE_GID:-10001}"
+    working_dir: /curriculum
+    volumes:
+      - ..:/curriculum
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - OLLAMA_HOST=${OLLAMA_HOST:-http://host.docker.internal:11434}
+      - VLLM_BASE_URL=${VLLM_BASE_URL:-http://host.docker.internal:8000/v1}
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379/0}
+      - NEO4J_URI=${NEO4J_URI:-bolt://neo4j:7687}
+      - NEO4J_USER=${NEO4J_USER:-neo4j}
+      - NEO4J_PASSWORD=${NEO4J_PASSWORD:-localnode}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    labels:
+      com.thelocalnode.track: "agents-to-factories"
+      com.thelocalnode.managed: "true"
+
+  redis:
+    image: redis:7-alpine
+    profiles: ["oss"]
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - localnode_redis_data:/data
+    labels:
+      com.thelocalnode.track: "agents-to-factories"
+      com.thelocalnode.managed: "true"
+
+  neo4j:
+    image: neo4j:5-community
+    profiles: ["oss"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      - NEO4J_AUTH=neo4j/localnode
+    volumes:
+      - localnode_neo4j_data:/data
+    labels:
+      com.thelocalnode.track: "agents-to-factories"
+      com.thelocalnode.managed: "true"
+
+volumes:
+  localnode_redis_data:
+    labels:
+      com.thelocalnode.track: "agents-to-factories"
+      com.thelocalnode.managed: "true"
+  localnode_neo4j_data:
+    labels:
+      com.thelocalnode.track: "agents-to-factories"
+      com.thelocalnode.managed: "true"

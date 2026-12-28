@@ -24,7 +24,10 @@
       "/ai-field-engineer/foundations",
       "/ai-field-engineer/foundations/*",
       "/benchmarks",
-      "/benchmarks/"
+      "/benchmarks/",
+      "/course",
+      "/course/",
+      "/course.html",
     ]
   },
   "routes": [

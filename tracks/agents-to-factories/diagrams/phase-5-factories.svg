@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" role="img" aria-label="Phase 5: Deep, Durable, and Factory Agents">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0E3325"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6F877B"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1280" height="720" fill="#F0F6F2"/>
+  <text x="56" y="64" font-family="'Gabarito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="31" font-weight="700" fill="#0E3325" letter-spacing="-0.4">Phase 5: Deep, Durable, and Factory Agents</text>
+  <path d="M 56 76 Q 65 72.8 74 76 Q 83 79.2 92 76 Q 101 72.8 110 76 Q 119 79.2 128 76 Q 137 72.8 146 76 Q 155 79.2 164 76 Q 173 72.8 182 76 Q 191 79.2 200 76 Q 209 72.8 218 76 Q 227 79.2 236 76 Q 245 72.8 254 76 Q 263 79.2 272 76 Q 281 72.8 290 76 Q 299 79.2 308 76 Q 317 72.8 326 76 Q 335 79.2 344 76 Q 353 72.8 362 76 Q 371 79.2 380 76 Q 389 72.8 398 76 Q 407 79.2 416 76 Q 425 72.8 434 76 Q 443 79.2 452 76 Q 461 72.8 470 76" fill="none" stroke="#FFCB3D" stroke-width="4" stroke-linecap="round"/>
+  <text x="56" y="106" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#3F5348">Local-first factories powered by ClickHouse Loom, Redis OSS, Neo4j Relate, and TDD skills</text>
+  
+  <!-- Top Left: Lab 5.1 Deep Agent (x=56..620, w=564, y=148..366, h=218) -->
+  <rect x="56" y="148" width="564" height="218" rx="12" fill="#FFFFFF"/>
+  <text x="84" y="182" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#56695F" letter-spacing="1.1">CLICKHOUSE LOOM</text>
+  <text x="84" y="214" font-family="'Gabarito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0E3325">Lab 5.1: Deep Agent</text>
+  <text x="84" y="242" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#3F5348">Todos -&gt; Workspace Files -&gt; Subagent -&gt; Loom</text>
+  <text x="84" y="276" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#3F5348">Keeps working notes on disk and symbol-linked lessons in</text>
+  <text x="84" y="298" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#3F5348">ClickHouse Loom so refactors flag stale memory automatically.</text>
+  <text x="84" y="338" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#0E3325">LOOM_URL or .loom_index.json fallback</text>
+
+  <!-- Top Right: Lab 5.2 Durable Agent (x=660..1224, w=564, y=148..366, h=218) -->
+  <rect x="660" y="148" width="564" height="218" rx="12" fill="#D9F3E3"/>
+  <text x="688" y="182" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#3F5348" letter-spacing="1.1">DURABLE STATE</text>
+  <text x="688" y="214" font-family="'Gabarito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#0E3325">Lab 5.2: Long-Running Durable Agent</text>
+  <text x="688" y="242" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#3F5348">Step -&gt; Persist -&gt; Crash -&gt; Resume</text>
+  <text x="688" y="276" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#3F5348">Every step checkpoints cleanly to disk or Redis OSS so</text>
+  <text x="688" y="298" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#3F5348">hours-long jobs restart from the last completed step.</text>
+  <text x="688" y="338" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#0E3325">.durable/job.json + idempotent retries</text>
+
+  <!-- Vertical connectors between top and bottom rows -->
+  <path d="M 338 366 L 338 440" fill="none" stroke="#0E3325" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="352" y="408" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#0E3325">Loom lessons + workspace files</text>
+
+  <path d="M 942 366 L 942 440" fill="none" stroke="#0E3325" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <text x="956" y="408" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#0E3325">durable checkpoints + graph index</text>
+
+  <!-- Bottom Left: Lab 5.3 Software Factory (x=56..620, w=564, y=444..676, h=232) -->
+  <rect x="56" y="444" width="564" height="232" rx="12" fill="#0E3325"/>
+  <text x="84" y="478" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#6EE09A" letter-spacing="1.1">TDD SKILLS + LOOM</text>
+  <text x="84" y="510" font-family="'Gabarito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">Lab 5.3: Software Factory</text>
+  <text x="84" y="538" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#FFCB3D">Spec -&gt; Plan -&gt; Build -&gt; Test -&gt; Review -&gt; Loom</text>
+  <text x="84" y="572" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#C2DACD">Applies Matt Pocock TDD and PStack review skills inside</text>
+  <text x="84" y="594" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#C2DACD">the loop, then stores code-linked lessons in Loom.</text>
+  <text x="84" y="638" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#6EE09A">Ollama / vLLM / DeepSeek + pytest gate</text>
+
+  <!-- Bottom Right: Lab 5.4 Knowledge Factory (x=660..1224, w=564, y=444..676, h=232) -->
+  <rect x="660" y="444" width="564" height="232" rx="12" fill="#FFE9A3"/>
+  <text x="688" y="478" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#10261C" letter-spacing="1.1">NEO4J RELATE</text>
+  <text x="688" y="510" font-family="'Gabarito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#10261C">Lab 5.4: Knowledge Factory</text>
+  <text x="688" y="538" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#0E3325">Plan -&gt; Parallel Read -&gt; Cite -&gt; Relate Graph</text>
+  <text x="688" y="572" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#3F5348">Verifies sentence-level citations and indexes (Claim)-[:CITES]-&gt;(Source)</text>
+  <text x="688" y="594" font-family="'Atkinson Hyperlegible Next', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5" fill="#3F5348">edges in embedded Neo4j Relate (.rl) or Neo4j Community.</text>
+  <text x="688" y="638" font-family="'Atkinson Hyperlegible Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#10261C">RELATE_PATH / NEO4J_URI or memory graph fallback</text>
+  
+</svg>

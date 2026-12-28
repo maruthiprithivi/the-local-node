@@ -167,7 +167,7 @@
     },
     {
      "kind": "watch",
-     "on": "The course",
+     "on": "My learning path",
      "url": "https://thelocalnode.dev/ai-field-engineer/lessons/05-kv-cache/",
      "date": "2026-09-24",
      "len": "3:02",
@@ -250,7 +250,7 @@
    "formats": [
     {
      "kind": "watch",
-     "on": "The course",
+     "on": "My learning path",
      "url": "https://thelocalnode.dev/ai-field-engineer/lessons/06-prefix-caching/",
      "date": "2026-09-24",
      "len": "2:37",
@@ -340,7 +340,7 @@
     },
     {
      "kind": "watch",
-     "on": "The course",
+     "on": "My learning path",
      "url": "https://thelocalnode.dev/ai-field-engineer/lessons/04-quantization/",
      "date": "2026-09-24",
      "len": "2:43",

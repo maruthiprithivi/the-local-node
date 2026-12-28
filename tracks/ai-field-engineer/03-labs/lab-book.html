@@ -645,7 +645,7 @@ ol.steps em{display:block;color:var(--muted);font-style:normal;font-size:.82rem;
     <div class="caution"><b>The trap:</b> a LoRA fine-tune cannot be served on serverless. Fireworks' docs are explicit that trained LoRA models deploy only to on-demand (dedicated) deployments. So the moment you finish a $2 fine-tune, serving it has an $8/hour floor. Deploy it, run your eval, screenshot the numbers, and <span class="mono">firectl deployment delete</span> it in the same sitting.</div>
 
     <div class="lab">
-      <div class="lab-head"><div><div class="t">Checklist · do this first</div><h3>Guardrails, 15 minutes</h3></div><span class="pill acc" id="guardCount">0 / 7</span></div>
+      <div class="lab-head"><div><div class="t">Checklist · do this first</div><h3>Guardrails, 15 minutes</h3></div></div>
       <div class="lab-body">
         <div id="guardList"></div>
         <pre class="code">firectl signin
@@ -991,7 +991,6 @@ npm run render                   # out/&lt;id&gt;.mp4, subtitles burned in</pre>
   <h2>Twelve days, about two hours a day</h2>
   <p class="lede">Days 1–10 cover serving, benchmarking and the capstone. Days 11–12 are the training track (videos 14–18, labs T1–T3), for when you want depth on how models are trained.</p>
   <div class="sec-body">
-    <div class="progress" aria-hidden="true"><i id="planBar"></i></div>
     <div class="plan" id="planList"></div>
   </div>
 </section>
@@ -1503,22 +1502,14 @@ const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStor
   ];
   const box = $('#guardList'); if (!box) return;
   let done = store('flb-guard') || [];
-  const paint = () => $('#guardCount').textContent = done.length + ' / ' + items.length;
   items.forEach((t, i) => {
     const id = 'g' + i;
     const row = document.createElement('label');
-    row.className = 'checkline'; row.setAttribute('for', id);
-    row.innerHTML = '<input type="checkbox" id="' + id + '"><span></span>';
+    row.className = 'checkline';
+    row.innerHTML = '<span></span>';
     row.querySelector('span').textContent = t;
-    const cb = row.querySelector('input');
-    cb.checked = done.indexOf(i) >= 0;
-    cb.addEventListener('change', () => {
-      done = cb.checked ? done.concat([i]) : done.filter(x => x !== i);
-      store('flb-guard', done); paint();
-    });
     box.appendChild(row);
   });
-  paint();
 })();
 
 /* ---------- serverless cost calculator ---------- */
@@ -1698,24 +1689,17 @@ renderLabs('#trLabs', TR_LABS, 'tr');
   ];
   const list = $('#planList'); if (!list) return;
   let done = store('flb-plan') || [];
-  const bar = () => $('#planBar').style.width = (done.length / D.length * 100) + '%';
   D.forEach((d, i) => {
     const row = document.createElement('div');
     row.className = 'day' + (done.indexOf(i) >= 0 ? ' done' : '');
     row.innerHTML = '<div class="d">' + (i + 1) + '<small>day</small></div><div><h4></h4><p></p>' +
       '<p style="margin-top:6px;color:var(--ink)"><b>Done when:</b> <span class="dl"></span></p>' +
-      '<label class="check" for="p' + i + '"><input type="checkbox" id="p' + i + '"' + (done.indexOf(i) >= 0 ? ' checked' : '') + '> Complete</label></div>';
+      '</div>';
     row.querySelector('h4').textContent = d[0];
     row.querySelector('p').textContent = d[1];
     row.querySelector('.dl').textContent = d[2];
-    row.querySelector('input').addEventListener('change', (e) => {
-      done = e.target.checked ? done.concat([i]) : done.filter(x => x !== i);
-      row.classList.toggle('done', e.target.checked);
-      store('flb-plan', done); bar();
-    });
     list.appendChild(row);
   });
-  bar();
 })();
 })();
 
