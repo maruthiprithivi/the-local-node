@@ -1,0 +1,23 @@
+# The Local Node - Isolated Python 3.12 runner for Build Lab (17 OSS labs)
+FROM python:3.12-slim
+
+LABEL org.opencontainers.image.title="The Local Node Build Lab" \
+      com.thelocalnode.track="agents-to-factories" \
+      com.thelocalnode.managed="true"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN groupadd --gid 10001 labuser \
+ && useradd --uid 10001 --gid 10001 --create-home --shell /bin/bash labuser
+
+WORKDIR /curriculum
+
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt \
+ && rm -f /tmp/requirements.txt
+
+USER labuser
+
+CMD ["python", "codebase/tests/test_all_labs.py"]

@@ -258,5 +258,106 @@
         }
       ]
     }
-  ]
+  ],
+  "environments": {
+    "spec": "ENV_SPEC.md",
+    "cli": "codebase/scripts/labenv.sh",
+    "wrappers": {
+      "preflight": "codebase/scripts/preflight.sh",
+      "setup": "codebase/scripts/setup.sh",
+      "verify": "codebase/scripts/verify.sh",
+      "teardown": "codebase/scripts/teardown.sh"
+    },
+    "backends": [
+      {
+        "id": "uv",
+        "label": "uv (Isolated Python Virtualenv)",
+        "platforms": [
+          "macOS",
+          "Linux",
+          "WSL2"
+        ],
+        "preflight_cmd": "bash codebase/scripts/preflight.sh --backend uv",
+        "setup_cmd": "bash codebase/scripts/setup.sh --backend uv",
+        "verify_cmd": "bash codebase/scripts/verify.sh --backend uv",
+        "teardown_cmd": "bash codebase/scripts/teardown.sh --backend uv",
+        "isolation": "An isolated Python 3.12 virtualenv in codebase/.buildlab-venv/.",
+        "needs": "macOS, Linux, or WSL2, with 2 GB of free disk.",
+        "install": "curl -LsSf https://astral.sh/uv/install.sh | sh",
+        "removes": "Removes codebase/.buildlab-venv/ and every lab runtime folder. Add --purge to also clear the uv cache."
+      },
+      {
+        "id": "docker",
+        "label": "Docker (Container + Optional OSS Stack)",
+        "platforms": [
+          "macOS",
+          "Linux",
+          "WSL2"
+        ],
+        "dockerfile": "codebase/Dockerfile.lab",
+        "compose_file": "codebase/docker-compose.lab.yml",
+        "preflight_cmd": "bash codebase/scripts/preflight.sh --backend docker",
+        "setup_cmd": "bash codebase/scripts/setup.sh --backend docker",
+        "setup_oss_cmd": "bash codebase/scripts/setup.sh --backend docker --with-oss",
+        "verify_cmd": "bash codebase/scripts/verify.sh --backend docker",
+        "teardown_cmd": "bash codebase/scripts/teardown.sh --backend docker --purge",
+        "isolation": "A non-root python:3.12-slim container, plus an optional Redis 7 Alpine and Neo4j 5 Community stack with --with-oss.",
+        "needs": "Docker Engine or Docker Desktop with Compose v2, with 5 GB of free disk.",
+        "install": "https://docs.docker.com/get-docker/",
+        "removes": "Runs docker compose down with -v and --remove-orphans for project localnode-agents-lab, and removes every lab runtime folder. Add --purge to also remove the localnode-agents-lab:latest image."
+      },
+      {
+        "id": "cua",
+        "label": "CUA / Lume (Lightweight macOS VM)",
+        "platforms": [
+          "Apple Silicon macOS 13+"
+        ],
+        "provision_script": "codebase/scripts/cua-provision.sh",
+        "docs_url": "https://cua.ai/docs/lume/reference/cli-reference",
+        "preflight_cmd": "bash codebase/scripts/preflight.sh --backend cua",
+        "setup_cmd": "bash codebase/scripts/setup.sh --backend cua",
+        "verify_cmd": "bash codebase/scripts/verify.sh --backend cua",
+        "teardown_cmd": "bash codebase/scripts/teardown.sh --backend cua --purge",
+        "isolation": "A full lightweight macOS VM through the Cua Lume CLI, with a guest virtualenv at /tmp/localnode-lab-venv.",
+        "needs": "An Apple Silicon Mac on macOS 13 or later, with 8 GB of free RAM and 50 GB of free disk.",
+        "install": "/bin/bash -c \"$(curl -fsSL https://cua.ai/lume/install.sh)\"",
+        "removes": "Stops and deletes the Lume VM localnode-agents-lab, and removes every lab runtime folder. Add --purge to also run lume prune.",
+        "fallback": "On Linux or x86_64 hosts, preflight for cua says so and points you to docker or uv."
+      }
+    ],
+    "run_cmd": "bash codebase/scripts/labenv.sh run --backend {backend} -- {code_path} {args}",
+    "stages": [
+      {
+        "id": "preflight",
+        "name": "Preflight",
+        "does": "Checks the OS, CPU, RAM, free disk space, the backend CLI or daemon, and optional service ports before anything is installed. It stops with the exact fix, or installs uv or lume when you add --auto-install."
+      },
+      {
+        "id": "setup",
+        "name": "Setup",
+        "does": "Builds the isolated environment from a clean slate: a Python 3.12 virtualenv with the pinned requirements, the lab container image, or a fresh Lume VM provisioned by cua-provision.sh."
+      },
+      {
+        "id": "verify",
+        "name": "Verify",
+        "does": "Runs the full lab test harness inside the isolated backend, so you know every lab works there. Use run to execute a single lab instead."
+      },
+      {
+        "id": "teardown",
+        "name": "Teardown",
+        "does": "Stops and removes every managed virtualenv, container, network, volume, or Lume VM, and wipes the lab runtime folders, so nothing unmanaged is left behind."
+      }
+    ],
+    "runtime_dirs": [
+      ".state",
+      ".runs",
+      ".bench",
+      ".deep_workspace",
+      ".durable",
+      ".factory",
+      ".knowledge",
+      "__pycache__",
+      ".pytest_cache"
+    ]
+  }
 }
