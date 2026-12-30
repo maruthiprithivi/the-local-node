@@ -132,6 +132,16 @@
    "topic": "agents",
    "track": "signal",
    "picture": "feed/838d75b111b5.jpg"
+  },
+  {
+   "kind": "short",
+   "on": "YouTube",
+   "url": "https://www.youtube.com/shorts/HkMBxpFTHio",
+   "title": "what does pgvector remember after an agent loses access?",
+   "date": "2026-12-30",
+   "topic": "memory",
+   "track": "loam",
+   "picture": "feed/1d82237d207f.jpg"
   }
  ],
  "pictures": {
